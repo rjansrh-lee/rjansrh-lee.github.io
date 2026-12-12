@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeepRate — Creator fee &amp; net-profit calculator (Gumroad vs Paddle vs Stripe)</title>
+<meta name="description" content="See what you actually keep from every sale. Compare Gumroad, Paddle, Stripe and Stripe Managed Payments fees — card processing, international surcharges, VAT-inclusive fee bases and payout costs included. Free, no signup.">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KeepRate — see what you actually keep">
+<meta property="og:description" content="A fee calculator that models the parts most calculators skip: processing on top of platform fees, international surcharges, and merchant-of-record fees charged on the VAT-inclusive amount.">
+<meta property="og:url" content="https://rjansrh-lee.github.io/creator-fee-calculator/">
+<link rel="canonical" href="https://rjansrh-lee.github.io/creator-fee-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KeepRate — see what you actually keep">
+<meta name="twitter:description" content="Gumroad vs Paddle vs Stripe, with the real fee base. Free, no signup.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Crect x='18' y='24' width='7' height='20' rx='2' fill='white'/%3E%3Crect x='29' y='30' width='7' height='14' rx='2' fill='white' opacity='.85'/%3E%3Crect x='40' y='20' width='7' height='24' rx='2' fill='white' opacity='.7'/%3E%3C/svg%3E">
+
+<!--
+  KeepRate — single-file build. No frameworks, no build step, no server.
+  Deploy by uploading this file to any static host (Cloudflare Pages, Netlify, GitHub Pages, S3).
+  Slots to wire later are marked data-slot / data-affiliate-url / data-* attributes. Search for "data-slot".
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the headline percentage the real fee?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Almost never. Gumroad adds card processing of 2.9% + $0.30 on top of its 10% + $0.50, so a $29 direct sale nets about $24.46, a total fee of roughly 15.7%. Paddle and Lemon Squeezy charge their percentage on the amount the buyer pays, VAT included, so 5% becomes about 6% of a price carrying 20% VAT."}
+    },
+    {
+      "@type": "Question",
+      "name": "What is a merchant of record?",
+      "acceptedAnswer": {"@type": "Answer", "text": "A merchant of record (MoR) is the legal seller in the transaction. It calculates, collects, files and remits sales tax and VAT and carries the liability. Paddle, Stripe Managed Payments and Gumroad are merchants of record. Classic Stripe is not: with Stripe you are the merchant of record and the filing is yours."}
+    },
+    {
+      "@type": "Question",
+      "name": "What happened to Lemon Squeezy?",
+      "acceptedAnswer": {"@type": "Answer", "text": "On 16 November 2026 Lemon Squeezy closed new store sign-ups and announced it will stop processing payments on 31 March 2027. Its team now builds Stripe Managed Payments. Existing stores keep selling until the deadline, so Lemon Squeezy stays in the comparison for migration planning but is excluded from the recommendation."}
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Stripe look cheapest?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Because the tax work is yours. The Stripe row includes Stripe Tax at 0.5% per transaction, which calculates tax but does not register you anywhere or file anything. Add an accountant or filing service and the gap with Paddle often disappears."}
+    },
+    {
+      "@type": "Question",
+      "name": "How is VAT handled in the calculation?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Two modes. Tax added at checkout treats your price as pre-tax, so VAT is added for buyers in VAT countries and passes through to the tax authority. Prices include tax treats your price as the final amount and carves VAT out of your revenue. In both modes each provider's fee base follows its own documented rule."}
+    }
+  ]
+}
+</script>
+
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --bg:#f6f7fb; --panel:#ffffff; --panel-2:#fbfbfe; --ink:#0f1220; --muted:#5a6072;
+  --line:#e5e7f0; --line-2:#eef0f7;
+  --brand:#4f46e5; --brand-2:#7c3aed; --brand-soft:#eef0ff; --brand-ink:#312e81;
+  --good:#0e9f6e; --good-soft:#e7f7f1;
+  --warn:#b54708; --warn-soft:#fff4e5;
+  --legacy:#8b90a0;
+  --radius:16px; --radius-sm:11px;
+  --shadow:0 1px 2px rgba(16,20,40,.05), 0 14px 34px -18px rgba(16,20,40,.28);
+  --maxw:1140px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a0b10; --panel:#13151d; --panel-2:#171a24; --ink:#eef0f7; --muted:#9aa2b6;
+    --line:#252938; --line-2:#1e2230;
+    --brand:#8b8cff; --brand-2:#b18cff; --brand-soft:#1b1d2b; --brand-ink:#c7c9ff;
+    --good:#4ade9f; --good-soft:#12251d;
+    --warn:#ffb86b; --warn-soft:#2a2114;
+    --legacy:#7d8398;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 44px -20px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+a{color:var(--brand);text-underline-offset:2px}
+h1,h2,h3{letter-spacing:-.022em;line-height:1.12;margin:0}
+h1{font-size:clamp(2.1rem,4.6vw,3.5rem);font-weight:800}
+h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:750}
+h3{font-size:1.06rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--panel);padding:10px 14px;z-index:99;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:40;background:var(--bg);background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line-2)}
+.site-head .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.brand svg{width:26px;height:26px;border-radius:8px;display:block}
+.brand small{font-weight:600;color:var(--muted);letter-spacing:0;font-size:.78rem;margin-left:2px}
+.nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:8px 10px;border-radius:9px}
+.nav a:hover{color:var(--ink);background:var(--brand-soft)}
+@media (max-width:720px){.nav a.opt{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;
+  font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:12px;cursor:pointer;
+  text-decoration:none;transition:transform .12s ease, box-shadow .18s ease, background .18s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(180deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 22px -10px color-mix(in srgb,var(--brand) 70%, transparent)}
+.btn-primary:hover{box-shadow:0 12px 26px -10px color-mix(in srgb,var(--brand) 80%, transparent)}
+.btn-ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:color-mix(in srgb,var(--brand) 40%, var(--line))}
+.btn-sm{padding:8px 13px;font-size:.86rem;border-radius:10px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,84px) 0 30px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto -10%;height:120%;
+  background:
+    radial-gradient(46% 52% at 18% 8%, color-mix(in srgb,var(--brand) 20%, transparent), transparent 70%),
+    radial-gradient(40% 46% at 82% 0%, color-mix(in srgb,var(--brand-2) 18%, transparent), transparent 70%);
+  pointer-events:none;filter:blur(6px)}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:650;color:var(--brand-ink);
+  background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 22%, transparent);
+  padding:6px 11px;border-radius:999px;margin-bottom:18px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--good)}
+.hero h1{max-width:19ch}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:62ch;font-size:clamp(1.02rem,1.5vw,1.16rem);color:var(--muted);margin:18px 0 24px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.micro{font-size:.82rem;color:var(--muted);margin:14px 0 0}
+
+/* ---------- cards / sections ---------- */
+section{padding:clamp(30px,5vw,54px) 0}
+section[id]{scroll-margin-top:72px}
+.section-head{max-width:70ch;margin-bottom:22px}
+.section-head p{color:var(--muted);margin:10px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:clamp(18px,2.4vw,26px)}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.inputs .field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.field-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
+.field-head label,.field-head .flabel{font-weight:650;font-size:.94rem}
+.field-head .unit{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.field-head output{font-variant-numeric:tabular-nums;font-weight:700;font-size:.94rem;color:var(--brand-ink)}
+.input-wrap{display:flex;align-items:center;gap:0;border:1px solid var(--line);background:var(--panel-2);
+  border-radius:12px;padding:0 12px;height:46px;transition:border-color .15s, box-shadow .15s}
+.input-wrap:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%, transparent)}
+.input-wrap .prefix,.input-wrap .suffix{color:var(--muted);font-size:.95rem;font-weight:650}
+.input-wrap input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;
+  font-size:1.06rem;font-variant-numeric:tabular-nums;padding:0 8px;outline:none}
+.input-wrap input[type=number]{-moz-appearance:textfield}
+.input-wrap input::-webkit-outer-spin-button,.input-wrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.range{width:100%;margin:9px 0 0;accent-color:var(--brand);height:22px;background:transparent}
+.hint{font-size:.78rem;color:var(--muted);margin:7px 0 0;line-height:1.45}
+
+/* segmented */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--brand-soft);padding:4px;border-radius:12px}
+.seg label{position:relative;display:block;cursor:pointer;font-size:.86rem}
+.seg input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.seg span{display:block;text-align:center;padding:8px 8px;border-radius:9px;color:var(--muted);font-weight:600;transition:background .15s,color .15s}
+.seg input:checked + span{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(16,20,40,.12)}
+.seg input:focus-visible + span{outline:2px solid var(--brand);outline-offset:1px}
+
+/* advanced */
+details.adv{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+details.adv > summary{cursor:pointer;font-weight:650;font-size:.9rem;list-style:none;display:flex;align-items:center;gap:8px}
+details.adv > summary::-webkit-details-marker{display:none}
+details.adv > summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;margin-top:-2px}
+details.adv[open] > summary::before{transform:rotate(45deg)}
+details.adv > summary .tag{margin-left:auto;font-size:.74rem;font-weight:600;color:var(--muted)}
+.adv-body{padding-top:16px;display:grid;gap:16px}
+.adv-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.adv-row{grid-template-columns:1fr}}
+select{width:100%;height:42px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);
+  border-radius:11px;padding:0 10px;font:inherit;font-size:.9rem;font-weight:600}
+select:disabled{opacity:.45}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:.88rem;line-height:1.4}
+.check input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--brand);flex:none}
+.check span small{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
+.reset-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+
+/* ---------- results ---------- */
+.results{position:relative}
+.results .res-card{position:sticky;top:76px}
+@media (max-width:900px){.results .res-card{position:static}}
+.res-card{overflow:hidden}
+.res-top{padding:clamp(18px,2.4vw,26px);background:
+  radial-gradient(120% 140% at 100% 0%, color-mix(in srgb,var(--brand) 12%, transparent), transparent 60%),
+  linear-gradient(180deg, var(--panel), var(--panel))}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--good);background:var(--good-soft);border-radius:999px;padding:4px 9px}
+.pill.legacy{color:var(--warn);background:var(--warn-soft)}
+.winner-name{display:flex;align-items:center;gap:10px;margin:12px 0 2px;font-size:1.12rem;font-weight:750}
+.big{font-size:clamp(2.4rem,5.4vw,3.3rem);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.big-label{font-size:.82rem;color:var(--muted);margin-top:4px;font-weight:600;letter-spacing:.02em}
+.win-note{font-size:.86rem;color:var(--muted);margin:14px 0 0;line-height:1.5}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{background:var(--panel);padding:13px 12px;text-align:center}
+.stat b{display:block;font-size:1.02rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat small{display:block;font-size:.71rem;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
+.delta{padding:12px 18px;font-size:.86rem;font-weight:650;background:var(--good-soft);color:color-mix(in srgb,var(--good) 80%, var(--ink));border-bottom:1px solid var(--line)}
+.delta strong{font-variant-numeric:tabular-nums}
+
+.bars{list-style:none;margin:0;padding:16px clamp(14px,2vw,20px) 18px;display:grid;gap:11px}
+.bar-row{display:grid;grid-template-columns:104px 1fr 86px;gap:10px;align-items:center;font-size:.83rem}
+.bar-name{color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:9px;background:var(--line-2);border-radius:999px;overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.bar-row.is-best .bar-name{color:var(--ink)}
+.bar-row.is-best .bar-fill{background:linear-gradient(90deg,var(--good),color-mix(in srgb,var(--good) 60%, var(--brand)))}
+.bar-row.is-legacy{opacity:.5}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.fine{font-size:.75rem;color:var(--muted);padding:0 clamp(14px,2vw,20px) 16px;margin:0;line-height:1.5}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}
+thead th{position:sticky;top:0;background:var(--panel-2);text-align:right;font-size:.73rem;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th:first-child{text-align:left}
+tbody td{padding:13px 14px;border-bottom:1px solid var(--line-2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody td:first-child{text-align:left;white-space:normal;font-variant-numeric:normal}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.is-best td{background:color-mix(in srgb,var(--good) 7%, transparent)}
+tbody tr.is-legacy td{color:var(--muted)}
+tbody tr.is-legacy td:first-child{color:var(--muted)}
+.t-name{font-weight:700;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.t-sub{font-size:.75rem;color:var(--muted);font-weight:500;margin-top:2px}
+.badge{font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--good-soft);color:var(--good)}
+.badge.mor{background:var(--brand-soft);color:var(--brand-ink)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.neg{color:var(--muted)}
+
+/* ---------- work ---------- */
+.work-list{display:grid;gap:10px;margin-top:18px}
+.work-item{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.work-item > summary{cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:650;font-size:.92rem;list-style:none}
+.work-item > summary::-webkit-details-marker{display:none}
+.work-item > summary .total{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--brand-ink)}
+.work-item > summary .caret{width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);margin-top:-3px;flex:none}
+.work-item[open] > summary .caret{transform:rotate(45deg)}
+.work-body{padding:0 16px 16px;border-top:1px solid var(--line-2)}
+.parts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+.part{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:.86rem}
+.part .pl{color:var(--ink)}
+.part .pv{font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
+.part .ph{grid-column:1/-1;font-size:.75rem;color:var(--muted);line-height:1.4;margin-top:-2px}
+.work-foot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;padding-top:11px;border-top:1px dashed var(--line);font-size:.86rem;font-weight:650}
+.work-foot span:last-child{font-variant-numeric:tabular-nums}
+
+/* ---------- assumptions ---------- */
+.rate-table{min-width:720px}
+.rate-table td:first-child{font-weight:650}
+.src-list{font-size:.8rem;color:var(--muted);word-break:break-word}
+.note-box{margin-top:18px;border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:14px 16px;font-size:.88rem}
+.note-box p:last-child{margin-bottom:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+ul.tight{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted)}
+ul.tight li{margin-bottom:7px}
+
+/* ---------- faq ---------- */
+.faq{display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.faq summary{cursor:pointer;padding:15px 18px;font-weight:650;font-size:.95rem;list-style:none;display:flex;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:500;font-size:1.1rem}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 18px 16px;color:var(--muted);font-size:.9rem;line-height:1.6;max-width:76ch}
+.faq .a p:last-child{margin-bottom:0}
+
+/* ---------- tools ---------- */
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:760px){.tools{grid-template-columns:1fr}}
+.tool{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tool-head{display:flex;align-items:center;gap:10px}
+.tool-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;flex:none}
+.tool h3{font-size:1rem}
+.tool .role{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.tool .cost{font-size:.86rem;font-weight:650;color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.tool p{font-size:.85rem;color:var(--muted);margin:0}
+.tool-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-link{font-size:.84rem;font-weight:650;text-decoration:none}
+.tool-link.is-affiliate::after{content:" · affiliate";font-size:.72rem;color:var(--muted);font-weight:500}
+.slot-tag{font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:5px;padding:2px 5px}
+
+/* ---------- waitlist ---------- */
+.waitlist{border-radius:var(--radius);padding:clamp(22px,4vw,38px);background:
+  linear-gradient(180deg,color-mix(in srgb,var(--brand) 9%, var(--panel)),var(--panel));
+  border:1px solid color-mix(in srgb,var(--brand) 22%, var(--line));box-shadow:var(--shadow)}
+.waitlist h2{margin-bottom:5px}
+.wl-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;margin-top:6px}
+@media (max-width:760px){.wl-grid{grid-template-columns:1fr}}
+.wl-form{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.wl-form input{flex:1;min-width:190px;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+  padding:0 13px;font:inherit;font-size:.95rem;color:var(--ink)}
+.wl-form input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%, transparent)}
+.wl-msg{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.wl-msg.ok{color:var(--good);font-weight:600}
+.wl-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.88rem}
+.wl-list li{display:flex;gap:9px;align-items:flex-start;color:var(--muted)}
+.wl-list li::before{content:"✓";color:var(--good);font-weight:800;flex:none}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:30px 0 44px;font-size:.8rem;color:var(--muted)}
+.foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{margin:0 0 6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.85rem;font-weight:650;
+  transition:opacity .2s, transform .2s;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--warn-soft);border-radius:12px;font-size:.88rem}
+@media print{.site-head,.cta-row,.waitlist,.tool-foot{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#4f46e5"/><rect x="18" y="24" width="7" height="20" rx="2" fill="white"/><rect x="29" y="30" width="7" height="14" rx="2" fill="white" opacity=".85"/><rect x="40" y="20" width="7" height="24" rx="2" fill="white" opacity=".7"/></svg>
+      KeepRate <small>fee &amp; net-profit calculator</small>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#comparison" class="opt">Comparison</a>
+      <a href="#assumptions" class="opt">Sources</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> Rates checked 13 Dec 2026 · 5 providers, official rate sheets</span>
+    <h1>You set the price. <em>See what actually lands.</em></h1>
+    <p class="lede">Most fee calculators compare headline percentages. KeepRate models the lines that decide your payout: card processing on top of platform fees, the international card surcharge, and merchant-of-record platforms charging their cut on the VAT-inclusive amount. Five options, one honest net number.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#calculator">Open the calculator</a>
+      <a class="btn btn-ghost" href="#assumptions">See the rate sources</a>
+    </div>
+    <p class="micro">Free · no signup · every number is computed in your browser</p>
+  </div>
+</section>
+
+<section id="calculator" style="padding-top:8px">
+  <div class="wrap">
+    <div class="calc">
+
+      <!-- ================= INPUTS ================= -->
+      <form class="card pad inputs" id="calcForm" autocomplete="off" onsubmit="return false">
+        <h2 style="font-size:1.15rem;margin-bottom:16px">Your numbers</h2>
+
+        <div class="field">
+          <div class="field-head"><label for="price">Product price</label><span class="unit">USD</span></div>
+          <div class="input-wrap"><span class="prefix">$</span><input id="price" type="number" min="1" max="5000" step="1" value="29" inputmode="decimal" aria-describedby="priceHint"></div>
+          <input id="priceRange" class="range" type="range" min="1" max="300" step="1" value="29" aria-label="Product price slider">
+          <p class="hint" id="priceHint">One-time or first payment. Same price on every platform, so the comparison is apples to apples.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><label for="sales">Sales per month</label><span class="unit">units</span></div>
+          <div class="input-wrap"><input id="sales" type="number" min="1" max="1000000" step="1" value="100" inputmode="numeric"></div>
+          <input id="salesRange" class="range" type="range" min="1" max="2000" step="1" value="100" aria-label="Monthly sales slider">
+        </div>
+
+        <div class="field">
+          <div class="field-head"><label for="intl">International buyers</label><output id="intlOut" for="intl">60%</output></div>
+          <input id="intl" class="range" type="range" min="0" max="100" step="5" value="60">
+          <p class="hint">Cards issued outside your home country. Stripe and Lemon Squeezy add 1.5% on these.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><label for="vat">Sales into VAT / GST countries</label><output id="vatOut" for="vat">30%</output></div>
+          <input id="vat" class="range" type="range" min="0" max="100" step="5" value="30">
+          <p class="hint">EU, UK, and other jurisdictions that tax digital goods. This is where the fee base starts to matter.</p>
+        </div>
+
+        <details class="adv">
+          <summary>Advanced assumptions <span class="tag">VAT rate, payout, extras</span></summary>
+          <div class="adv-body">
+            <div class="adv-row">
+              <div>
+                <div class="field-head"><label for="vatRate">VAT / GST rate</label></div>
+                <select id="vatRate">
+                  <option value="0">0% — none</option>
+                  <option value="5">5%</option>
+                  <option value="7">7%</option>
+                  <option value="10">10% — Australia GST</option>
+                  <option value="15">15%</option>
+                  <option value="19">19% — Germany</option>
+                  <option value="20" selected>20% — UK / EU standard</option>
+                  <option value="21">21% — Netherlands, Spain</option>
+                  <option value="25">25% — Denmark, Sweden</option>
+                  <option value="27">27% — Hungary</option>
+                </select>
+              </div>
+              <div>
+                <div class="field-head"><label for="payout">Payout destination</label></div>
+                <select id="payout" disabled>
+                  <option value="bank">Local bank account (US)</option>
+                  <option value="intlBank" selected>Non-US bank account</option>
+                  <option value="paypal">PayPal</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="field-head"><span class="flabel" id="pricingLabel">How your price is treated</span></div>
+              <div class="seg" role="radiogroup" aria-labelledby="pricingLabel">
+                <label><input type="radio" name="pricing" value="exclusive" checked><span>Tax added at checkout</span></label>
+                <label><input type="radio" name="pricing" value="inclusive"><span>Price includes tax</span></label>
+              </div>
+              <p class="hint">"Includes tax" carves VAT out of your revenue instead of adding it on top.</p>
+            </div>
+
+            <div style="display:grid;gap:10px">
+              <label class="check"><input type="checkbox" id="incPayout"><span>Include payout &amp; FX costs<small>Estimates only — published payout rates, applied to net. Varies by country and method.</small></span></label>
+              <label class="check"><input type="checkbox" id="stripeTax" checked><span>Add Stripe Tax to the Stripe row<small>0.5% per transaction — calculation, not registration or filing.</small></span></label>
+              <label class="check"><input type="checkbox" id="discover"><span>Price Gumroad at the Discover rate<small>Flat 30% for sales Gumroad's marketplace brings you.</small></span></label>
+            </div>
+          </div>
+        </details>
+
+        <div class="reset-row">
+          <button class="btn btn-ghost btn-sm" type="button" id="resetBtn">Reset</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="shareBtn">Copy share link</button>
+        </div>
+      </form>
+
+      <!-- ================= RESULTS ================= -->
+      <div class="results">
+        <div class="card res-card">
+          <div class="res-top" aria-live="polite" aria-atomic="true">
+            <span class="pill" id="winnerPill">Best option</span>
+            <div class="winner-name" id="winnerName">—</div>
+            <div class="big" id="winnerNet">$0</div>
+            <div class="big-label">net per year</div>
+            <p class="win-note" id="winNote"></p>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><b id="statPer">—</b><small>per sale</small></div>
+            <div class="stat"><b id="statMonth">—</b><small>per month</small></div>
+            <div class="stat"><b id="statPct">—</b><small>of post-tax price</small></div>
+          </div>
+          <div class="delta" id="delta"></div>
+          <ul class="bars" id="bars"></ul>
+          <p class="fine">Ranking excludes Lemon Squeezy, which stops processing on 31 March 2027. All figures are after platform fees; VAT passes through and never becomes revenue.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARISON ================= -->
+<section id="comparison">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The full comparison</h2>
+      <p>Same price, same buyers, five providers. Sorted by what reaches your account.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="sr">Fee and net revenue comparison by provider</caption>
+        <thead>
+          <tr>
+            <th scope="col">Provider</th>
+            <th scope="col">Fees / sale</th>
+            <th scope="col">Fees / year</th>
+            <th scope="col">You keep / sale</th>
+            <th scope="col">% kept</th>
+            <th scope="col">Net / month</th>
+            <th scope="col">Net / year</th>
+            <th scope="col">vs best</th>
+            <th scope="col">Tax &amp; compliance</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:28px 0 4px">Where the money goes, provider by provider</h3>
+    <p class="muted" style="font-size:.88rem;margin-bottom:4px">Open any row to see every published line we applied, with the actual amounts.</p>
+    <div class="work-list" id="workList"></div>
+  </div>
+</section>
+
+<!-- ================= ASSUMPTIONS ================= -->
+<section id="assumptions">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we assume, and what we leave out</h2>
+      <p>Every rate below comes from the provider's own pricing page or fee documentation, read on 13 December 2026. If a provider changes its sheet, the calculator changes with it — check the linked page before you commit.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="rate-table">
+        <caption class="sr">Official rates applied in the calculator</caption>
+        <thead>
+          <tr><th scope="col">Provider</th><th scope="col">Published rate</th><th scope="col">Fee base</th><th scope="col">Extra lines applied</th><th scope="col">Merchant of record</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Stripe</td>
+            <td>2.9% + $0.30</td>
+            <td>Buyer's total, VAT included</td>
+            <td>+1.5% international cards; Stripe Tax 0.5% (+1% currency conversion not applied — see below)</td>
+            <td>No — you are</td>
+          </tr>
+          <tr>
+            <td>Paddle</td>
+            <td>5% + $0.50</td>
+            <td>Buyer's total (SRP), VAT included</td>
+            <td>None published; currency conversion 2–3% at payout</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>Gumroad</td>
+            <td>10% + $0.50 direct / 30% Discover</td>
+            <td>Your price</td>
+            <td>Card processing 2.9% + $0.30; 5% + $0.50 above $20,000/mo</td>
+            <td>Yes (since Jan 2025)</td>
+          </tr>
+          <tr>
+            <td>Stripe Managed Payments</td>
+            <td>3.5% + standard processing</td>
+            <td>Buyer's total, VAT included</td>
+            <td>2.9% + $0.30; +1.5% international cards</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>Lemon Squeezy <span class="badge warn">closing</span></td>
+            <td>5% + $0.50</td>
+            <td>Order total, VAT included</td>
+            <td>+1.5% international; +1.5% PayPal; +0.5% subscriptions</td>
+            <td>Yes — ends 31 Mar 2027</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <p><strong>The tax base is the hidden line.</strong> A $29 sale to a buyer in Germany at 20% VAT charges $34.80. Paddle takes 5% of $34.80 plus $0.50, which is $2.24 — 7.7% of your price, not 5%. On the same sale Gumroad takes $4.71 (16.2%), Lemon Squeezy $2.76 (9.5%), Stripe $2.01 (6.9%) and Stripe Managed Payments $3.05 (10.5%).</p>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3 style="margin-bottom:9px">Modelled in the math</h3>
+        <ul class="tight">
+          <li>Platform percentage and fixed fee, per each provider's own fee base</li>
+          <li>Card processing where it sits on top of the platform fee (Gumroad)</li>
+          <li>International card surcharges (Stripe, Lemon Squeezy), weighted by your buyer mix</li>
+          <li>VAT treated as pass-through, or carved out when your price includes tax</li>
+          <li>Gumroad's $20,000-per-month high-volume step and its 30% Discover rate</li>
+          <li>Optional payout and FX estimates, on net</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:9px">Deliberately not modelled</h3>
+        <ul class="tight">
+          <li>Refunds and chargeback fees (Paddle: up to $20 per dispute; card networks vary)</li>
+          <li>Lemon Squeezy add-ons: +5% abandoned-cart recovery, +3% affiliate referrals</li>
+          <li>Subscription billing add-ons and minimum payout thresholds</li>
+          <li>Accountants, VAT registration, EU OSS filings, or local tax advice</li>
+          <li>Currency spread when a buyer pays in a currency you don't settle in</li>
+          <li>Payment-method mix beyond cards (PayPal, wallets, local methods)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:26px 0 8px">Sources</h3>
+    <ul class="tight src-list">
+      <li>Gumroad — pricing and fee help: <a href="https://gumroad.com/pricing" target="_blank" rel="noopener">gumroad.com/pricing</a>, <a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener">gumroad.com/help/article/66-gumroads-fees</a></li>
+      <li>Paddle — pricing: <a href="https://www.paddle.com/pricing" target="_blank" rel="noopener">paddle.com/pricing</a> · fee base per Paddle's API documentation (full transaction amount) and MSA (the price the buyer pays, “SRP”); currency conversion and chargeback fees from Paddle's terms</li>
+      <li>Stripe — payments pricing: <a href="https://stripe.com/pricing" target="_blank" rel="noopener">stripe.com/pricing</a>, <a href="https://stripe.com/payments/pricing" target="_blank" rel="noopener">stripe.com/payments/pricing</a> (international +1.5%, conversion +1%, Tax 0.5%)</li>
+      <li>Stripe Managed Payments — <a href="https://stripe.com/managed-payments/pricing" target="_blank" rel="noopener">stripe.com/managed-payments/pricing</a> (3.5% in addition to standard payments pricing)</li>
+      <li>Lemon Squeezy — fees: <a href="https://docs.lemonsqueezy.com/help/getting-started/fees" target="_blank" rel="noopener">docs.lemonsqueezy.com/help/getting-started/fees</a> · wind-down notice: <a href="https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy" target="_blank" rel="noopener">lemonsqueezy.com/blog</a></li>
+      <li>Wise Business — pricing: <a href="https://wise.com/us/pricing/business" target="_blank" rel="noopener">wise.com/us/pricing/business</a></li>
+    </ul>
+    <p class="hint" style="max-width:78ch">Two honest caveats. Gumroad's fee page describes “10% + $0.50 fee + sales tax per transaction”, which is ambiguous about the tax base; we apply the percentage to your pre-tax price, and if Gumroad instead charges on the tax-inclusive amount its cut rises by about 2% of your price on a 20% VAT sale. Paddle's published materials do not all define the fee base identically, so treat the Paddle line as “percentage of what the buyer pays” and confirm in your own contract.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Questions the headline rate never answers</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Is the headline percentage the real fee?</summary>
+        <div class="a"><p>Almost never. Gumroad adds card processing of 2.9% + $0.30 on top of its 10% + $0.50, so a $29 direct sale nets about $24.46 — a 15.7% total fee. Paddle and Lemon Squeezy charge their percentage on the amount the buyer pays, VAT included, so 5% becomes roughly 6% of a price carrying 20% VAT.</p></div>
+      </details>
+      <details>
+        <summary>What is a merchant of record, and why does it matter?</summary>
+        <div class="a"><p>A merchant of record (MoR) is the legal seller in the transaction. It calculates, collects, files and remits sales tax and VAT, and carries the liability if a jurisdiction disagrees. Paddle, Stripe Managed Payments and Gumroad are merchants of record. Classic Stripe is not — you are.</p><p>That is the whole trade: the MoR fee buys you compliance, not just processing.</p></div>
+      </details>
+      <details>
+        <summary>Why does Stripe look cheapest?</summary>
+        <div class="a"><p>Because the tax work is yours. The Stripe row includes Stripe Tax at 0.5% per transaction, which calculates tax but does not register you anywhere or file anything. Add an accountant or a filing service — often a few hundred dollars a year — and the gap with Paddle usually disappears. Stripe is the right answer if you already have the compliance handled, or if your buyers are all in one country.</p></div>
+      </details>
+      <details>
+        <summary>What happened to Lemon Squeezy?</summary>
+        <div class="a"><p>On 16 November 2026 Lemon Squeezy stopped accepting new stores and announced it will stop processing payments — including subscription renewals — on 31 March 2027. Its team now builds Stripe Managed Payments, Stripe's merchant-of-record product. Existing stores keep selling until the deadline.</p><p>We keep Lemon Squeezy in the table so its merchants can size a migration, but it never wins the recommendation.</p></div>
+      </details>
+      <details>
+        <summary>How is VAT handled in the calculation?</summary>
+        <div class="a"><p>Two modes. <strong>Tax added at checkout</strong> treats your price as pre-tax: buyers in VAT countries pay more, and that tax passes straight to the authority. <strong>Price includes tax</strong> treats your price as the final amount, so VAT is carved out of your revenue. In both modes each provider's fee base follows its own documented rule — that is where the differences show up.</p></div>
+      </details>
+      <details>
+        <summary>My buyers are mostly outside the US. How much does that cost?</summary>
+        <div class="a"><p>It is the second-biggest factor after the platform fee. Stripe adds 1.5% when the card is issued outside your country and another 1% if the charge converts currency. Lemon Squeezy adds 1.5% on transactions outside the US, plus 1.5% on PayPal payments. Paddle and Gumroad publish no separate international surcharge — higher headline rate, fewer surprises.</p></div>
+      </details>
+      <details>
+        <summary>What about Gumroad Discover?</summary>
+        <div class="a"><p>Sales that new customers make through gumroad.com are charged a flat 30%, which includes processing — roughly double a direct sale. The advanced toggle switches the Gumroad row to that rate, so you can see what marketplace traffic really costs.</p></div>
+      </details>
+      <details>
+        <summary>What isn't in these numbers?</summary>
+        <div class="a"><p>Refunds, chargebacks, add-on marketing features, subscription billing fees, minimum payout thresholds, and any accountant or registration cost. The payout toggle adds an <em>estimate</em> of payout and FX fees — useful for ranking, not for bookkeeping.</p></div>
+      </details>
+      <details>
+        <summary>My product is under $10. Does this change?</summary>
+        <div class="a"><p>Fixed fees dominate. On a $5 sale, Paddle's 5% + $0.50 is 15% of the price; Gumroad's $0.80 of fixed fees plus percentages are worse. Paddle and Lemon Squeezy both offer custom pricing below $10, so ask before launching a cheap product line.</p></div>
+      </details>
+      <details>
+        <summary>Do I need a US company?</summary>
+        <div class="a"><p>No. All five accept sellers in many countries, though availability differs: Stripe Managed Payments is limited to supported business locations and is the successor to Lemon Squeezy. Payouts to non-US banks carry FX costs — the payout toggle is there for that.</p></div>
+      </details>
+      <details>
+        <summary>Do you store my numbers?</summary>
+        <div class="a"><p>No. Everything runs in your browser: no account, no email, no cookies, no server call. The share link only carries the numbers you typed. Not tax or legal advice.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOOLS ================= -->
+<section id="tools">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Tools that change the number</h2>
+      <p>These are the services we'd point you to for the pieces KeepRate doesn't sell you: tax handling, payouts, and filing.</p>
+    </div>
+    <div class="tools">
+
+      <article class="tool">
+        <div class="tool-head">
+          <span class="tool-mark" style="background:#f59e0b">P</span>
+          <div><h3>Paddle</h3><div class="role">Merchant of record</div></div>
+        </div>
+        <div class="cost">5% + $0.50 per sale</div>
+        <p>The simplest MoR for digital products: VAT and sales tax registered, filed and remitted for you, with no international surcharge on the headline rate.</p>
+        <div class="tool-foot">
+          <!-- data-slot="affiliate:paddle" — put an affiliate/referral URL in data-affiliate-url to activate -->
+          <a class="tool-link" href="https://www.paddle.com/pricing" target="_blank" rel="noopener" data-slot="affiliate:paddle" data-affiliate-url="">Official pricing ↗</a>
+          <span class="slot-tag">no affiliate link</span>
+        </div>
+      </article>
+
+      <article class="tool">
+        <div class="tool-head">
+          <span class="tool-mark" style="background:#635bff">S</span>
+          <div><h3>Stripe Managed Payments</h3><div class="role">Merchant of record on Stripe</div></div>
+        </div>
+        <div class="cost">3.5% + standard processing</div>
+        <p>For teams already on Stripe that want the tax liability off their books and faster payouts than monthly MoR cycles. Costs more than Paddle per sale.</p>
+        <div class="tool-foot">
+          <a class="tool-link" href="https://stripe.com/managed-payments/pricing" target="_blank" rel="noopener" data-slot="affiliate:stripe-managed" data-affiliate-url="">Official pricing ↗</a>
+          <span class="slot-tag">no affiliate link</span>
+        </div>
+      </article>
+
+      <article class="tool">
+        <div class="tool-head">
+          <span class="tool-mark" style="background:#9fe870;color:#163300">W</span>
+          <div><h3>Wise Business</h3><div class="role">Multi-currency payouts</div></div>
+        </div>
+        <div class="cost">$31 one-time · FX from 0.23%</div>
+        <p>Local account details in 22 currencies, free domestic receipts, and mid-market conversion — a cheaper landing spot for USD and EUR payouts than most bank wires.</p>
+        <div class="tool-foot">
+          <a class="tool-link" href="https://wise.com/us/pricing/business" target="_blank" rel="noopener" data-slot="affiliate:wise" data-affiliate-url="">Official pricing ↗</a>
+          <span class="slot-tag">no affiliate link</span>
+        </div>
+      </article>
+
+      <article class="tool">
+        <div class="tool-head">
+          <span class="tool-mark" style="background:#1a73e8">T</span>
+          <div><h3>Stripe Tax</h3><div class="role">Do-it-yourself compliance</div></div>
+        </div>
+        <div class="cost">0.5% per transaction</div>
+        <p>Calculates, collects and reports sales tax in 100+ countries. It does not register you or take the liability — that stays with you as the merchant of record.</p>
+        <div class="tool-foot">
+          <a class="tool-link" href="https://stripe.com/tax" target="_blank" rel="noopener" data-slot="affiliate:stripe-tax" data-affiliate-url="">Official page ↗</a>
+          <span class="slot-tag">no affiliate link</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= WAITLIST ================= -->
+<section id="waitlist">
+  <div class="wrap">
+    <div class="waitlist">
+      <div class="wl-grid">
+        <div>
+          <h2>Want the pro report?</h2>
+          <p class="muted" style="margin:6px 0 0;font-size:.92rem">A paid report is in the works: your exact numbers across every provider, payout timing, and a quarterly tax tracker. Leave an email if you want the first look.</p>
+          <form class="wl-form" id="waitlistForm" data-slot="waitlist:form" data-endpoint="" novalidate>
+            <input type="email" id="wlEmail" name="email" placeholder="you@studio.com" aria-label="Your email address" required>
+            <button class="btn btn-primary" type="submit">Join the early list</button>
+          </form>
+          <p class="wl-msg" id="wlMsg">Preview build: no list is connected yet, so nothing is sent.</p>
+        </div>
+        <ul class="wl-list">
+          <li>Provider-by-provider net for your real product mix</li>
+          <li>Payout timing and FX cost compared side by side</li>
+          <li>Quarterly VAT / sales-tax tracker you can hand to an accountant</li>
+          <li>$9 once, no subscription — free calculator stays free</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p><strong style="color:var(--ink)">KeepRate</strong> — an independent fee calculator. Not affiliated with any provider.</p>
+      <p>Rates read from provider pricing pages on 13 December 2026. Not tax, legal, or financial advice.</p>
+    </div>
+    <div>
+      <p><a href="#assumptions">Sources</a> · <a href="#faq">FAQ</a> · <a href="mailto:mallpara777@gmail.com">mallpara777@gmail.com</a></p>
+      <p class="muted">Provider names are trademarks of their owners.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding-bottom:40px">
+    <div class="ns"><strong>The calculator needs JavaScript.</strong> The rate table and all assumptions are static text on this page — open the "What we assume" section to read the official rates and sources.</div>
+  </div>
+</noscript>
+
+<script>
+/* =======================================================================
+   KeepRate engine — pure functions, no DOM. Kept separate so the math can
+   be unit-tested independently of rendering.
+   ======================================================================= */
+/* ===================== ENGINE:START ===================== */
+var RATES = {
+  checked: '2026-12-13',
+  gumroad:      { platformPct: 0.10, fixed: 0.50, hvPct: 0.05, hvThreshold: 20000, cardPct: 0.029, cardFixed: 0.30, discoverPct: 0.30 },
+  lemonsqueezy: { platformPct: 0.05, fixed: 0.50, intlPct: 0.015, paypalPct: 0.015 },
+  paddle:       { platformPct: 0.05, fixed: 0.50 },
+  stripe:       { cardPct: 0.029, cardFixed: 0.30, intlPct: 0.015, fxPct: 0.01, taxPct: 0.005 },
+  managed:      { morPct: 0.035, cardPct: 0.029, cardFixed: 0.30, intlPct: 0.015 }
+};
+
+/* Payout / FX estimates, applied to net. Published rates where they exist. */
+var PAYOUT_RATES = {
+  gumroad:      { bank: 0, intlBank: 0.02, paypal: 0.02 },
+  lemonsqueezy: { bank: 0, intlBank: 0.01, paypal: 0.03 },
+  paddle:       { bank: 0, intlBank: 0.02, paypal: 0.02 },
+  stripe:       { bank: 0, intlBank: 0.01, paypal: 0 },
+  managed:      { bank: 0, intlBank: 0.01, paypal: 0 }
+};
+
+function num(v, d){ var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : d; }
+function clamp01(v){ return Math.min(1, Math.max(0, v)); }
+function pctLabel(v){ return (v * 100).toFixed(v * 100 < 10 ? 1 : 0).replace(/\.0$/, '') + '%'; }
+
+function normalizeInput(o){
+  o = o || {};
+  return {
+    price: Math.min(5000, Math.max(1, num(o.price, 29))),
+    sales: Math.min(1000000, Math.max(1, Math.round(num(o.sales, 100)))),
+    intl: clamp01(num(o.intl, 0.6)),
+    vatShare: clamp01(num(o.vatShare, 0.3)),
+    vatRate: Math.min(0.5, Math.max(0, num(o.vatRate, 0.2))),
+    inclusive: o.inclusive === true || o.inclusive === 'true',
+    payout: (o.payout === 'intlBank' || o.payout === 'paypal') ? o.payout : 'bank',
+    includePayout: o.includePayout === true || o.includePayout === 'true',
+    stripeTax: !(o.stripeTax === false || o.stripeTax === 'false'),
+    gumroadDiscover: o.gumroadDiscover === true || o.gumroadDiscover === 'true'
+  };
+}
+
+/* Buyer mix: charge (what the card is billed) and tax (what goes to the authority). */
+function buyerMath(inp){
+  var P = inp.price, r = inp.vatRate, v = inp.vatShare;
+  var charge = (1 - v) * P + v * (inp.inclusive ? P : P * (1 + r));
+  var tax = v * (inp.inclusive ? P * r / (1 + r) : P * r);
+  return { charge: charge, tax: tax, revenue: charge - tax };
+}
+
+function platformDefs(){
+  return [
+    { id: 'stripe',       name: 'Stripe',                   short: 'Stripe',        mor: false, legacy: false,
+      role: 'Payment processor', compliance: 'You register & file VAT/GST' },
+    { id: 'paddle',       name: 'Paddle',                   short: 'Paddle',        mor: true,  legacy: false,
+      role: 'Merchant of record', compliance: 'MoR — VAT/GST filed for you' },
+    { id: 'gumroad',      name: 'Gumroad',                  short: 'Gumroad',       mor: true,  legacy: false,
+      role: 'Storefront + MoR', compliance: 'MoR — VAT/GST filed for you' },
+    { id: 'managed',      name: 'Stripe Managed Payments',  short: 'Stripe MP',     mor: true,  legacy: false,
+      role: 'Merchant of record', compliance: 'MoR — VAT/GST filed for you' },
+    { id: 'lemonsqueezy', name: 'Lemon Squeezy',            short: 'Lemon Squeezy', mor: true,  legacy: true,
+      role: 'Closing 31 Mar 2027', compliance: 'MoR — closes 31 Mar 2027' }
+  ];
+}
+
+function feeParts(id, inp, m){
+  var P = inp.price, C = m.charge, parts = [];
+
+  if (id === 'gumroad'){
+    if (inp.gumroadDiscover){
+      parts.push({ label: 'Discover marketplace fee 30% of buyer total',
+        v: RATES.gumroad.discoverPct * C,
+        hint: 'Flat 30% on sales new customers make through gumroad.com; processing included.' });
+    } else {
+      var gross = P * inp.sales, R = RATES.gumroad;
+      var above = gross > R.hvThreshold ? Math.max(0, 1 - R.hvThreshold / gross) : 0;
+      var pct = R.platformPct * (1 - above) + R.hvPct * above;
+      parts.push({ label: 'Platform fee ' + pctLabel(pct) + ' of your price',
+        v: pct * P,
+        hint: above > 0
+          ? '10% until $20,000 of paid sales in a calendar month, 5% on new sales after that (' + Math.round(above * 100) + '% of your sales here).'
+          : 'Direct sales through your profile or links.' });
+      parts.push({ label: 'Platform fixed fee', v: R.fixed });
+      parts.push({ label: 'Card processing 2.9%', v: R.cardPct * C,
+        hint: 'Charged on what the buyer pays, so VAT enlarges this line too.' });
+      parts.push({ label: 'Card fixed fee', v: R.cardFixed });
+    }
+    return parts;
+  }
+
+  if (id === 'lemonsqueezy'){
+    parts.push({ label: 'Platform fee 5% of order total', v: RATES.lemonsqueezy.platformPct * C,
+      hint: 'Lemon Squeezy calculates its fee on the total order value, VAT included.' });
+    parts.push({ label: 'Platform fixed fee', v: RATES.lemonsqueezy.fixed });
+    if (inp.intl > 0){
+      parts.push({ label: 'International surcharge 1.5% on ' + Math.round(inp.intl * 100) + '% of sales',
+        v: RATES.lemonsqueezy.intlPct * C * inp.intl,
+        hint: 'Cards issued outside the US. PayPal payments also add 1.5%.' });
+    }
+    return parts;
+  }
+
+  if (id === 'paddle'){
+    parts.push({ label: 'Platform fee 5% of buyer total', v: RATES.paddle.platformPct * C,
+      hint: 'Paddle is the merchant of record: tax filing, fraud and disputes are inside this rate.' });
+    parts.push({ label: 'Platform fixed fee', v: RATES.paddle.fixed });
+    return parts;
+  }
+
+  if (id === 'stripe'){
+    parts.push({ label: 'Card processing 2.9% of buyer total', v: RATES.stripe.cardPct * C });
+    parts.push({ label: 'Card fixed fee', v: RATES.stripe.cardFixed });
+    if (inp.intl > 0){
+      parts.push({ label: 'International cards +1.5% on ' + Math.round(inp.intl * 100) + '% of sales',
+        v: RATES.stripe.intlPct * C * inp.intl,
+        hint: 'Added when the card is issued outside your Stripe account country.' });
+    }
+    if (inp.stripeTax){
+      parts.push({ label: 'Stripe Tax 0.5%', v: RATES.stripe.taxPct * C,
+        hint: 'Calculation and reporting only — you register, file and carry the liability.' });
+    }
+    return parts;
+  }
+
+  if (id === 'managed'){
+    parts.push({ label: 'Managed Payments 3.5% (MoR)', v: RATES.managed.morPct * C,
+      hint: 'Tax filing, fraud, disputes and buyer support — charged on top of processing.' });
+    parts.push({ label: 'Stripe processing 2.9%', v: RATES.managed.cardPct * C });
+    parts.push({ label: 'Card fixed fee', v: RATES.managed.cardFixed });
+    if (inp.intl > 0){
+      parts.push({ label: 'International cards +1.5% on ' + Math.round(inp.intl * 100) + '% of sales',
+        v: RATES.managed.intlPct * C * inp.intl });
+    }
+    return parts;
+  }
+
+  return parts;
+}
+
+function computePlatform(def, inp, m){
+  var parts = feeParts(def.id, inp, m);
+  var fee = parts.reduce(function(s, p){ return s + p.v; }, 0);
+  var net = m.revenue - fee;
+  var payoutRate = (PAYOUT_RATES[def.id] || {})[inp.payout] || 0;
+  var payout = 0;
+  if (inp.includePayout && payoutRate > 0){
+    payout = net * payoutRate;
+    parts = parts.concat([{ label: 'Payout & FX estimate ' + pctLabel(payoutRate) + ' of net',
+      v: payout, hint: 'Estimate from published payout rates; actual cost depends on country and method.' }]);
+    net = net - payout;
+  }
+  var netMonth = net * inp.sales;
+  return {
+    id: def.id, name: def.name, short: def.short, mor: def.mor, legacy: def.legacy,
+    role: def.role, compliance: def.compliance,
+    fee: fee, payout: payout, net: net,
+    netMonth: netMonth, netYear: netMonth * 12,
+    feeYear: (fee + payout) * inp.sales * 12,
+    pctKept: m.revenue > 0 ? (net / m.revenue) * 100 : 0,
+    feePct: m.revenue > 0 ? ((fee + payout) / m.revenue) * 100 : 0,
+    parts: parts
+  };
+}
+
+function computeAll(raw){
+  var inp = normalizeInput(raw);
+  var m = buyerMath(inp);
+  var platforms = platformDefs().map(function(d){ return computePlatform(d, inp, m); });
+  var ranked = platforms.slice().sort(function(a, b){ return b.netYear - a.netYear; });
+  var eligible = ranked.filter(function(p){ return !p.legacy; });
+  var winner = eligible[0];
+  var second = eligible[1];
+  platforms.forEach(function(p){ p.delta = p.netYear - winner.netYear; });
+  return {
+    input: inp, buyer: m, platforms: platforms, ranked: ranked,
+    winner: winner, second: second, bestNetYear: winner.netYear,
+    monthlyGross: inp.price * inp.sales
+  };
+}
+/* ===================== ENGINE:END ===================== */
+
+/* =======================================================================
+   Rendering
+   ======================================================================= */
+(function(){
+  var nf0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+  var nf1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var nf2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function money0(v){ return (v < 0 ? '-$' : '$') + nf0.format(Math.abs(v)); }
+  function money2(v){ return (v < 0 ? '-$' : '$') + nf2.format(Math.abs(v)); }
+  function pct1(v){ return nf1.format(v) + '%'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]); }); }
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  var WINNER_NOTE = {
+    stripe: 'Lowest fees of the five — but you are the merchant of record. VAT registration, filings and disputes are your job, and the 0.5% Stripe Tax line does not file anything for you.',
+    paddle: 'Merchant of record: Paddle registers, files and remits VAT and sales tax in the countries it covers, and charges no separate international surcharge.',
+    gumroad: 'Simplest setup of the five, with tax handled for you — and the most expensive per sale. The fixed fees hurt most on cheap products.',
+    managed: 'Stripe’s merchant of record, priced on top of standard processing: the highest all-in rate here, in exchange for Stripe-speed payouts and one dashboard.',
+    lemonsqueezy: 'Closing on 31 March 2027 — included for migration planning only.'
+  };
+
+  function readInputs(){
+    var checked = document.querySelector('input[name=pricing]:checked');
+    return {
+      price: $('price').value,
+      sales: $('sales').value,
+      intl: num($('intl').value, 60) / 100,
+      vatShare: num($('vat').value, 30) / 100,
+      vatRate: num($('vatRate').value, 20) / 100,
+      inclusive: checked ? checked.value === 'inclusive' : false,
+      payout: $('payout').value,
+      includePayout: $('incPayout').checked,
+      stripeTax: $('stripeTax').checked,
+      gumroadDiscover: $('discover').checked
+    };
+  }
+
+  var lastRes = null;
+
+  function render(res){
+    lastRes = res;
+    var best = res.winner, second = res.second;
+    var ordered = res.ranked;
+
+    /* headline */
+    $('winnerName').textContent = best.name;
+    $('winnerNet').textContent = money0(best.netYear);
+    $('statPer').textContent = money2(best.net);
+    $('statMonth').textContent = money0(best.netMonth);
+    $('statPct').textContent = pct1(best.pctKept);
+    $('winNote').textContent = WINNER_NOTE[best.id] || '';
+
+    var pill = $('winnerPill');
+    pill.textContent = best.mor ? 'Best merchant of record' : 'Best net, more work';
+    pill.className = 'pill';
+
+    /* savings line */
+    var delta = $('delta');
+    var bits = [];
+    if (second) bits.push('<strong>+' + money0(best.netYear - second.netYear) + '/yr</strong> vs ' + esc(second.name));
+    var gum = res.platforms.filter(function(p){ return p.id === 'gumroad'; })[0];
+    if (gum && gum.id !== best.id){
+      bits.push('<strong>+' + money0(best.netYear - gum.netYear) + '/yr</strong> vs Gumroad');
+    }
+    delta.innerHTML = bits.join(' &nbsp;·&nbsp; ');
+
+    /* bars */
+    var max = Math.max.apply(null, ordered.map(function(p){ return p.netYear; })) || 1;
+    $('bars').innerHTML = ordered.map(function(p){
+      var w = Math.max(2, (p.netYear / max) * 100);
+      return '<li class="bar-row' + (p.id === best.id ? ' is-best' : '') + (p.legacy ? ' is-legacy' : '') + '">' +
+        '<span class="bar-name">' + esc(p.short) + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="width:' + w.toFixed(1) + '%"></span></span>' +
+        '<span class="bar-val">' + money0(p.netYear) + '</span></li>';
+    }).join('');
+
+    /* table */
+    $('tableBody').innerHTML = ordered.map(function(p){
+      var badges = '';
+      if (p.id === best.id) badges += ' <span class="badge">Best</span>';
+      if (p.mor) badges += ' <span class="badge mor">MoR</span>';
+      if (p.legacy) badges += ' <span class="badge warn">Closing</span>';
+      return '<tr class="' + (p.id === best.id ? 'is-best' : '') + (p.legacy ? ' is-legacy' : '') + '">' +
+        '<td><div class="t-name">' + esc(p.name) + badges + '</div><div class="t-sub">' + esc(p.role) + '</div></td>' +
+        '<td>' + money2(p.fee + p.payout) + '</td>' +
+        '<td>' + money0(p.feeYear) + '</td>' +
+        '<td><strong>' + money2(p.net) + '</strong></td>' +
+        '<td>' + pct1(p.pctKept) + '</td>' +
+        '<td>' + money0(p.netMonth) + '</td>' +
+        '<td><strong>' + money0(p.netYear) + '</strong></td>' +
+        '<td class="' + (p.delta < 0 ? 'neg' : '') + '">' + (p.id === best.id ? '—' : (p.delta < 0 ? '−' : '+') + money0(Math.abs(p.delta))) + '</td>' +
+        '<td style="text-align:left;white-space:normal;max-width:190px;font-size:.8rem;color:var(--muted);font-variant-numeric:normal">' + esc(p.compliance) + '</td>' +
+        '</tr>';
+    }).join('');
+
+    /* work list */
+    var open = {};
+    Array.prototype.forEach.call(document.querySelectorAll('#workList details[open]'), function(d){ open[d.dataset.id] = true; });
+    $('workList').innerHTML = ordered.map(function(p){
+      var parts = p.parts.map(function(pt){
+        return '<li class="part"><span class="pl">' + esc(pt.label) + '</span><span class="pv">' + money2(pt.v) + '</span>' +
+          (pt.hint ? '<span class="ph">' + esc(pt.hint) + '</span>' : '') + '</li>';
+      }).join('');
+      return '<details class="work-item"' + (open[p.id] ? ' open' : '') + ' data-id="' + p.id + '">' +
+        '<summary><span class="caret"></span>' + esc(p.name) +
+        '<span class="total">' + money2(p.fee + p.payout) + ' / sale</span></summary>' +
+        '<div class="work-body"><ul class="parts">' + parts + '</ul>' +
+        '<div class="work-foot"><span>You keep per sale</span><span>' + money2(p.net) + '</span></div>' +
+        '<div class="work-foot" style="border-top:0;padding-top:4px;color:var(--muted)"><span>Total fees</span><span>' + money0(p.feeYear / 12) + ' / mo · ' + money0(p.feeYear) + ' / yr</span></div>' +
+        '</div></details>';
+    }).join('');
+
+    syncUrl(res.input);
+  }
+
+  function syncUrl(inp){
+    try {
+      var q = new URLSearchParams();
+      q.set('p', Math.round(inp.price));
+      q.set('n', inp.sales);
+      q.set('i', Math.round(inp.intl * 100));
+      q.set('v', Math.round(inp.vatShare * 100));
+      q.set('r', Math.round(inp.vatRate * 100));
+      if (inp.inclusive) q.set('mode', 'inc');
+      if (inp.payout !== 'bank') q.set('po', inp.payout);
+      if (inp.includePayout) q.set('pay', '1');
+      if (!inp.stripeTax) q.set('tax', '0');
+      if (inp.gumroadDiscover) q.set('disc', '1');
+      history.replaceState(null, '', location.pathname + '?' + q.toString());
+    } catch (e) { /* file:// or restricted context — ignore */ }
+  }
+
+  function applyUrl(){
+    var q = new URLSearchParams(location.search);
+    if (!q.toString()) return;
+    if (q.has('p')) $('price').value = q.get('p');
+    if (q.has('n')) $('sales').value = q.get('n');
+    if (q.has('i')) $('intl').value = q.get('i');
+    if (q.has('v')) $('vat').value = q.get('v');
+    if (q.has('r')) $('vatRate').value = q.get('r');
+    var modeInc = q.get('mode') === 'inc';
+    document.querySelectorAll('input[name=pricing]').forEach(function(r){ r.checked = (r.value === 'inclusive') === modeInc; });
+    if (q.has('po')) $('payout').value = q.get('po');
+    $('incPayout').checked = q.get('pay') === '1';
+    $('stripeTax').checked = q.get('tax') !== '0';
+    $('discover').checked = q.get('disc') === '1';
+  }
+
+  function syncLabels(){
+    $('intlOut').textContent = $('intl').value + '%';
+    $('vatOut').textContent = $('vat').value + '%';
+    var pay = $('incPayout').checked;
+    $('payout').disabled = !pay;
+    $('payout').style.opacity = pay ? '1' : '.55';
+  }
+
+  function update(){
+    syncLabels();
+    render(computeAll(readInputs()));
+  }
+
+  /* price / sales: number input and range stay in sync */
+  function link(numId, rangeId){
+    var n = $(numId), r = $(rangeId);
+    n.addEventListener('input', function(){
+      var v = num(n.value, '');
+      if (v !== '' && v >= Number(r.min) && v <= Number(r.max)) r.value = v;
+      update();
+    });
+    n.addEventListener('blur', function(){
+      var v = num(n.value, '');
+      if (v === '' || v < Number(n.min)) { n.value = r.value; update(); }
+    });
+    r.addEventListener('input', function(){ n.value = r.value; update(); });
+  }
+  link('price', 'priceRange');
+  link('sales', 'salesRange');
+
+  ['intl', 'vat', 'vatRate', 'payout', 'incPayout', 'stripeTax', 'discover'].forEach(function(id){
+    $(id).addEventListener('input', update);
+    $(id).addEventListener('change', update);
+  });
+  document.querySelectorAll('input[name=pricing]').forEach(function(r){ r.addEventListener('change', update); });
+
+  $('resetBtn').addEventListener('click', function(){
+    $('price').value = 29; $('priceRange').value = 29;
+    $('sales').value = 100; $('salesRange').value = 100;
+    $('intl').value = 60; $('vat').value = 30; $('vatRate').value = 20;
+    $('payout').value = 'intlBank'; $('incPayout').checked = false;
+    $('stripeTax').checked = true; $('discover').checked = false;
+    document.querySelector('input[name=pricing][value=exclusive]').checked = true;
+    update();
+  });
+
+  var toastTimer;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  $('shareBtn').addEventListener('click', function(){
+    var url = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('Link copied'); }, function(){ toast(url); });
+    } else { toast(url); }
+  });
+
+  /* waitlist: honest placeholder until a real form endpoint is set */
+  $('waitlistForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var form = e.currentTarget;
+    var email = $('wlEmail').value.trim();
+    var msg = $('wlMsg');
+    if (!email || email.indexOf('@') < 1){
+      msg.textContent = 'Add an email address first.';
+      msg.classList.remove('ok');
+      return;
+    }
+    var endpoint = form.getAttribute('data-endpoint');
+    if (endpoint){
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+        .then(function(){ msg.textContent = 'You are on the list. Check your inbox.'; msg.classList.add('ok'); })
+        .catch(function(){ msg.textContent = 'That did not go through. Try again in a minute.'; msg.classList.remove('ok'); });
+      return;
+    }
+    msg.textContent = 'Preview build: no list is connected, so nothing was sent. (Set data-endpoint to go live.)';
+    msg.classList.remove('ok');
+  });
+
+  /* affiliate slots: activate by filling data-affiliate-url */
+  document.querySelectorAll('[data-affiliate-url]').forEach(function(a){
+    var u = a.getAttribute('data-affiliate-url');
+    if (u){
+      a.href = u;
+      a.classList.add('is-affiliate');
+      var tag = a.parentNode && a.parentNode.querySelector('.slot-tag');
+      if (tag) tag.remove();
+    }
+  });
+
+  /* boot */
+  applyUrl();
+  update();
+})();
+</script>
+</body>
+</html>
