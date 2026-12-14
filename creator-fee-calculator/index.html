@@ -42,7 +42,7 @@
     {
       "@type": "Question",
       "name": "What is a merchant of record?",
-      "acceptedAnswer": {"@type": "Answer", "text": "A merchant of record (MoR) is the legal seller in the transaction. It calculates, collects, files and remits sales tax and VAT and carries the liability. Paddle, Stripe Managed Payments and Gumroad are merchants of record. Classic Stripe is not: with Stripe you are the merchant of record and the filing is yours."}
+      "acceptedAnswer": {"@type": "Answer", "text": "A merchant of record (MoR) is the legal seller in the transaction. It calculates, collects, files and remits sales tax and VAT and carries the liability. Paddle, Stripe Managed Payments, Gumroad and Creem are merchants of record. Classic Stripe is not: with Stripe you are the merchant of record and the filing is yours."}
     },
     {
       "@type": "Question",
@@ -358,9 +358,9 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
 
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span> Rates checked 13 Dec 2026 · 5 providers, official rate sheets</span>
+    <span class="eyebrow"><span class="dot"></span> Rates checked 13 Dec 2026 · 6 providers, official rate sheets</span>
     <h1>You set the price. <em>See what actually lands.</em></h1>
-    <p class="lede">Most fee calculators compare headline percentages. KeepRate models the lines that decide your payout: card processing on top of platform fees, the international card surcharge, and merchant-of-record platforms charging their cut on the VAT-inclusive amount. Five options, one honest net number.</p>
+    <p class="lede">Most fee calculators compare headline percentages. KeepRate models the lines that decide your payout: card processing on top of platform fees, the international card surcharge, and merchant-of-record platforms charging their cut on the VAT-inclusive amount. Six options, one honest net number.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#calculator">Open the calculator</a>
       <a class="btn btn-ghost" href="#assumptions">See the rate sources</a>
@@ -484,7 +484,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
   <div class="wrap">
     <div class="section-head">
       <h2>The full comparison</h2>
-      <p>Same price, same buyers, five providers. Sorted by what reaches your account.</p>
+      <p>Same price, same buyers, six providers. Sorted by what reaches your account.</p>
     </div>
 
     <div class="table-wrap">
@@ -543,6 +543,13 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
             <td>Yes</td>
           </tr>
           <tr>
+            <td>Creem</td>
+            <td>3.9% + $0.40</td>
+            <td>Total order value, VAT included</td>
+            <td>No international card fee; $7/€7 or 1% payout fee (whichever is higher); 2% on USDC payouts</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
             <td>Gumroad</td>
             <td>10% + $0.50 direct / 30% Discover</td>
             <td>Your price</td>
@@ -568,7 +575,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
     </div>
 
     <div class="note-box">
-      <p><strong>The tax base is the hidden line.</strong> A $29 sale to a buyer in Germany at 20% VAT charges $34.80. Paddle takes 5% of $34.80 plus $0.50, which is $2.24 — 7.7% of your price, not 5%. On the same sale Gumroad takes $4.71 (16.2%), Lemon Squeezy $2.76 (9.5%), Stripe $2.01 (6.9%) and Stripe Managed Payments $3.05 (10.5%).</p>
+      <p><strong>The tax base is the hidden line.</strong> A $29 sale to a buyer in Germany at 19% VAT charges $34.51. Paddle takes 5% of $34.51 plus $0.50, which is $2.23 — 7.7% of your price, not 5%. On the same sale Creem takes $1.75 (6.0%), Gumroad $4.70 (16.2%), Lemon Squeezy $2.74 (9.5%), Stripe $1.99 (6.9%) and Stripe Managed Payments $3.03 (10.4%).</p>
     </div>
 
     <div class="cols">
@@ -588,6 +595,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
         <ul class="tight">
           <li>Refunds and chargeback fees (Paddle: up to $20 per dispute; card networks vary)</li>
           <li>Lemon Squeezy add-ons: +5% abandoned-cart recovery, +3% affiliate referrals</li>
+          <li>Creem add-ons: +2% splits, +2% affiliate platform, +5% abandoned-cart recovery</li>
           <li>Subscription billing add-ons and minimum payout thresholds</li>
           <li>Accountants, VAT registration, EU OSS filings, or local tax advice</li>
           <li>Currency spread when a buyer pays in a currency you don't settle in</li>
@@ -600,6 +608,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
     <ul class="tight src-list">
       <li>Gumroad — pricing and fee help: <a href="https://gumroad.com/pricing" target="_blank" rel="noopener">gumroad.com/pricing</a>, <a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener">gumroad.com/help/article/66-gumroads-fees</a></li>
       <li>Paddle — pricing: <a href="https://www.paddle.com/pricing" target="_blank" rel="noopener">paddle.com/pricing</a> · fee base per Paddle's API documentation (full transaction amount) and MSA (the price the buyer pays, “SRP”); currency conversion and chargeback fees from Paddle's terms</li>
+      <li>Creem — pricing: <a href="https://www.creem.io/pricing" target="_blank" rel="noopener">creem.io/pricing</a> (3.9% + $0.40, “no international card fees”) · fee base and add-on fees: <a href="https://docs.creem.io/merchant-of-record/finance/payouts" target="_blank" rel="noopener">docs.creem.io/merchant-of-record/finance/payouts</a> (platform fee on the total order value, $7/€7-or-1% payout fee, 2% USDC) · merchant of record: <a href="https://www.creem.io/terms" target="_blank" rel="noopener">creem.io/terms</a> — read 14 December 2026</li>
       <li>Stripe — payments pricing: <a href="https://stripe.com/pricing" target="_blank" rel="noopener">stripe.com/pricing</a>, <a href="https://stripe.com/payments/pricing" target="_blank" rel="noopener">stripe.com/payments/pricing</a> (international +1.5%, conversion +1%, Tax 0.5%)</li>
       <li>Stripe Managed Payments — <a href="https://stripe.com/managed-payments/pricing" target="_blank" rel="noopener">stripe.com/managed-payments/pricing</a> (3.5% in addition to standard payments pricing)</li>
       <li>Lemon Squeezy — fees: <a href="https://docs.lemonsqueezy.com/help/getting-started/fees" target="_blank" rel="noopener">docs.lemonsqueezy.com/help/getting-started/fees</a> · wind-down notice: <a href="https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy" target="_blank" rel="noopener">lemonsqueezy.com/blog</a></li>
@@ -618,11 +627,11 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
     <div class="faq">
       <details open>
         <summary>Is the headline percentage the real fee?</summary>
-        <div class="a"><p>Almost never. Gumroad adds card processing of 2.9% + $0.30 on top of its 10% + $0.50, so a $29 direct sale nets about $24.46 — a 15.7% total fee. Paddle and Lemon Squeezy charge their percentage on the amount the buyer pays, VAT included, so 5% becomes roughly 6% of a price carrying 20% VAT.</p></div>
+        <div class="a"><p>Almost never. Gumroad adds card processing of 2.9% + $0.30 on top of its 10% + $0.50, so a $29 direct sale nets about $24.46 — a 15.7% total fee. Paddle, Lemon Squeezy and Creem charge their percentage on the amount the buyer pays, VAT included, so 5% becomes roughly 6% of a price carrying 20% VAT.</p></div>
       </details>
       <details>
         <summary>What is a merchant of record, and why does it matter?</summary>
-        <div class="a"><p>A merchant of record (MoR) is the legal seller in the transaction. It calculates, collects, files and remits sales tax and VAT, and carries the liability if a jurisdiction disagrees. Paddle, Stripe Managed Payments and Gumroad are merchants of record. Classic Stripe is not — you are.</p><p>That is the whole trade: the MoR fee buys you compliance, not just processing.</p></div>
+        <div class="a"><p>A merchant of record (MoR) is the legal seller in the transaction. It calculates, collects, files and remits sales tax and VAT, and carries the liability if a jurisdiction disagrees. Paddle, Stripe Managed Payments, Gumroad and Creem are merchants of record. Classic Stripe is not — you are.</p><p>That is the whole trade: the MoR fee buys you compliance, not just processing.</p></div>
       </details>
       <details>
         <summary>Why does Stripe look cheapest?</summary>
@@ -638,7 +647,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
       </details>
       <details>
         <summary>My buyers are mostly outside the US. How much does that cost?</summary>
-        <div class="a"><p>It is the second-biggest factor after the platform fee. Stripe adds 1.5% when the card is issued outside your country and another 1% if the charge converts currency. Lemon Squeezy adds 1.5% on transactions outside the US, plus 1.5% on PayPal payments. Paddle and Gumroad publish no separate international surcharge — higher headline rate, fewer surprises.</p></div>
+        <div class="a"><p>It is the second-biggest factor after the platform fee. Stripe adds 1.5% when the card is issued outside your country and another 1% if the charge converts currency. Lemon Squeezy adds 1.5% on transactions outside the US, plus 1.5% on PayPal payments. Paddle, Gumroad and Creem publish no separate international surcharge — higher headline rate, fewer surprises.</p></div>
       </details>
       <details>
         <summary>What about Gumroad Discover?</summary>
@@ -654,7 +663,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
       </details>
       <details>
         <summary>Do I need a US company?</summary>
-        <div class="a"><p>No. All five accept sellers in many countries, though availability differs: Stripe Managed Payments is limited to supported business locations and is the successor to Lemon Squeezy. Payouts to non-US banks carry FX costs — the payout toggle is there for that.</p></div>
+        <div class="a"><p>No. All six accept sellers in many countries, though availability differs: Stripe Managed Payments is limited to supported business locations and is the successor to Lemon Squeezy. Payouts to non-US banks carry FX costs — the payout toggle is there for that, and Creem's own transfer fee is $7/€7 or 1%, whichever is higher.</p></div>
       </details>
       <details>
         <summary>Do you store my numbers?</summary>
@@ -793,6 +802,7 @@ var RATES = {
   gumroad:      { platformPct: 0.10, fixed: 0.50, hvPct: 0.05, hvThreshold: 20000, cardPct: 0.029, cardFixed: 0.30, discoverPct: 0.30 },
   lemonsqueezy: { platformPct: 0.05, fixed: 0.50, intlPct: 0.015, paypalPct: 0.015 },
   paddle:       { platformPct: 0.05, fixed: 0.50 },
+  creem:        { platformPct: 0.039, fixed: 0.40 },
   stripe:       { cardPct: 0.029, cardFixed: 0.30, intlPct: 0.015, fxPct: 0.01, taxPct: 0.005 },
   managed:      { morPct: 0.035, cardPct: 0.029, cardFixed: 0.30, intlPct: 0.015 }
 };
@@ -803,7 +813,8 @@ var PAYOUT_RATES = {
   lemonsqueezy: { bank: 0, intlBank: 0.01, paypal: 0.03 },
   paddle:       { bank: 0, intlBank: 0.02, paypal: 0.02 },
   stripe:       { bank: 0, intlBank: 0.01, paypal: 0 },
-  managed:      { bank: 0, intlBank: 0.01, paypal: 0 }
+  managed:      { bank: 0, intlBank: 0.01, paypal: 0 },
+  creem:        { bank: 0.01, intlBank: 0.01, paypal: 0.01 }
 };
 
 function num(v, d){ var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : d; }
@@ -843,6 +854,8 @@ function platformDefs(){
     { id: 'gumroad',      name: 'Gumroad',                  short: 'Gumroad',       mor: true,  legacy: false,
       role: 'Storefront + MoR', compliance: 'MoR — VAT/GST filed for you' },
     { id: 'managed',      name: 'Stripe Managed Payments',  short: 'Stripe MP',     mor: true,  legacy: false,
+      role: 'Merchant of record', compliance: 'MoR — VAT/GST filed for you' },
+    { id: 'creem',        name: 'Creem',                    short: 'Creem',         mor: true,  legacy: false,
       role: 'Merchant of record', compliance: 'MoR — VAT/GST filed for you' },
     { id: 'lemonsqueezy', name: 'Lemon Squeezy',            short: 'Lemon Squeezy', mor: true,  legacy: true,
       role: 'Closing 31 Mar 2027', compliance: 'MoR — closes 31 Mar 2027' }
@@ -920,6 +933,13 @@ function feeParts(id, inp, m){
     return parts;
   }
 
+  if (id === 'creem'){
+    parts.push({ label: 'Platform fee 3.9% of order total', v: RATES.creem.platformPct * C,
+      hint: 'Creem is the merchant of record: the fee runs on the total order value, VAT included, and covers card processing, currency conversion, tax and disputes. No international card surcharge.' });
+    parts.push({ label: 'Platform fixed fee', v: RATES.creem.fixed });
+    return parts;
+  }
+
   return parts;
 }
 
@@ -981,10 +1001,11 @@ function computeAll(raw){
   var $ = function(id){ return document.getElementById(id); };
 
   var WINNER_NOTE = {
-    stripe: 'Lowest fees of the five — but you are the merchant of record. VAT registration, filings and disputes are your job, and the 0.5% Stripe Tax line does not file anything for you.',
+    stripe: 'Stripe is the cheapest processor here, but you are the merchant of record. VAT registration, filings and disputes are your job, and the 0.5% Stripe Tax line does not file anything for you.',
     paddle: 'Merchant of record: Paddle registers, files and remits VAT and sales tax in the countries it covers, and charges no separate international surcharge.',
-    gumroad: 'Simplest setup of the five, with tax handled for you — and the most expensive per sale. The fixed fees hurt most on cheap products.',
-    managed: 'Stripe’s merchant of record, priced on top of standard processing: the highest all-in rate here, in exchange for Stripe-speed payouts and one dashboard.',
+    gumroad: 'Simplest setup of the six, with tax handled for you — and the most expensive per sale. The fixed fees hurt most on cheap products.',
+    managed: 'Stripe’s merchant of record, priced on top of standard processing: among the highest all-in rates here, in exchange for Stripe-speed payouts and one dashboard.',
+    creem: 'Merchant of record at a flat 3.9% + $0.40 on the order total, with tax filing, chargebacks and no international card surcharge included. Payouts twice a month, and the $7-or-1% transfer fee is the line to watch.',
     lemonsqueezy: 'Closing on 31 March 2027 — included for migration planning only.'
   };
 
