@@ -177,6 +177,7 @@ section[id]{scroll-margin-top:72px}
 
 /* segmented */
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--brand-soft);padding:4px;border-radius:12px}
+.seg.three{grid-template-columns:repeat(3,1fr)}
 .seg label{position:relative;display:block;cursor:pointer;font-size:.86rem}
 .seg input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
 .seg span{display:block;text-align:center;padding:8px 8px;border-radius:9px;color:var(--muted);font-weight:600;transition:background .15s,color .15s}
@@ -216,7 +217,8 @@ select:disabled{opacity:.45}
 .big{font-size:clamp(2.4rem,5.4vw,3.3rem);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
 .big-label{font-size:.82rem;color:var(--muted);margin-top:4px;font-weight:600;letter-spacing:.02em}
 .win-note{font-size:.86rem;color:var(--muted);margin:14px 0 0;line-height:1.5}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media (max-width:560px){.stat-row{grid-template-columns:repeat(2,1fr)}}
 .stat{background:var(--panel);padding:13px 12px;text-align:center}
 .stat b{display:block;font-size:1.02rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .stat small{display:block;font-size:.71rem;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
@@ -231,6 +233,7 @@ select:disabled{opacity:.45}
 .bar-row.is-best .bar-name{color:var(--ink)}
 .bar-row.is-best .bar-fill{background:linear-gradient(90deg,var(--good),color-mix(in srgb,var(--good) 60%, var(--brand)))}
 .bar-row.is-legacy{opacity:.5}
+.bar-row.is-off{opacity:.45}
 .bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 .fine{font-size:.75rem;color:var(--muted);padding:0 clamp(14px,2vw,20px) 16px;margin:0;line-height:1.5}
 
@@ -251,7 +254,30 @@ tbody tr.is-legacy td:first-child{color:var(--muted)}
 .badge{font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:var(--good-soft);color:var(--good)}
 .badge.mor{background:var(--brand-soft);color:var(--brand-ink)}
 .badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.off{background:var(--warn-soft);color:var(--warn)}
 .neg{color:var(--muted)}
+tbody td .hl{font-size:.74rem;color:var(--muted);font-weight:600;margin-top:1px}
+tbody tr.is-off{opacity:.55}
+tbody tr.is-off .badge.off{opacity:1}
+
+/* Narrow screens: one card per provider instead of a table you have to swipe.
+   You keep and Net / year are moved to the top of each card. */
+@media (max-width:640px){
+  #comparison .table-wrap{overflow:visible;border:0;background:transparent;box-shadow:none;border-radius:0}
+  #comparison table{display:block;min-width:0;font-size:.9rem}
+  #comparison thead{display:none}
+  #comparison tbody{display:grid;gap:12px}
+  #comparison tbody tr{display:grid;grid-template-columns:1fr;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+  #comparison tbody tr.is-best{border-color:color-mix(in srgb,var(--good) 45%, var(--line));background:color-mix(in srgb,var(--good) 4%, var(--panel))}
+  #comparison tbody td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:5px 0;border:0;text-align:left;white-space:normal;max-width:none!important}
+  #comparison tbody td::before{content:attr(data-label);color:var(--muted);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+  #comparison tbody td:first-child{display:block;order:-4;padding:0 0 8px;margin-bottom:6px;border-bottom:1px solid var(--line-2)}
+  #comparison tbody td:first-child::before{display:none}
+  #comparison tbody td:nth-child(4){order:-3}
+  #comparison tbody td:nth-child(7){order:-2}
+  #comparison tbody td:nth-child(4) strong,#comparison tbody td:nth-child(7) strong{font-size:1.05rem}
+  #comparison tbody td .hl{display:inline;margin:0 0 0 4px;font-size:.78rem}
+}
 
 /* ---------- work ---------- */
 .work-list{display:grid;gap:10px;margin-top:18px}
@@ -358,7 +384,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
 
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span> Rates checked 13 Dec 2026 · 6 providers, official rate sheets</span>
+    <span class="eyebrow"><span class="dot"></span> Rates checked 16 Dec 2026 · 6 providers, official rate sheets</span>
     <h1>You set the price. <em>See what actually lands.</em></h1>
     <p class="lede">Most fee calculators compare headline percentages. KeepRate models the lines that decide your payout: card processing on top of platform fees, the international card surcharge, and merchant-of-record platforms charging their cut on the VAT-inclusive amount. Six options, one honest net number.</p>
     <div class="cta-row">
@@ -376,6 +402,16 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
       <!-- ================= INPUTS ================= -->
       <form class="card pad inputs" id="calcForm" autocomplete="off" onsubmit="return false">
         <h2 style="font-size:1.15rem;margin-bottom:16px">Your numbers</h2>
+
+        <div class="field">
+          <div class="field-head"><span class="flabel" id="sellerLabel">You sell from</span><span class="unit">Stripe rates</span></div>
+          <div class="seg three" role="radiogroup" aria-labelledby="sellerLabel">
+            <label><input type="radio" name="seller" value="us" checked><span>US</span></label>
+            <label><input type="radio" name="seller" value="eu"><span>EU</span></label>
+            <label><input type="radio" name="seller" value="uk"><span>UK</span></label>
+          </div>
+          <p class="hint">Stripe prices cards by account country: US 2.9% + $0.30 · EU 1.5% + €0.25 · UK 1.5% + £0.20. Paddle, Gumroad, Creem and Lemon Squeezy charge the same headline everywhere.</p>
+        </div>
 
         <div class="field">
           <div class="field-head"><label for="price">Product price</label><span class="unit">USD</span></div>
@@ -424,10 +460,11 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
               <div>
                 <div class="field-head"><label for="payout">Payout destination</label></div>
                 <select id="payout" disabled>
-                  <option value="bank">Local bank account (US)</option>
-                  <option value="intlBank" selected>Non-US bank account</option>
+                  <option value="bank">Local bank account</option>
+                  <option value="intlBank" selected>Bank account in another country</option>
                   <option value="paypal">PayPal</option>
                 </select>
+                <p class="hint" id="payoutHint">Turn on payout costs to compare destinations.</p>
               </div>
             </div>
 
@@ -467,7 +504,8 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
           <div class="stat-row">
             <div class="stat"><b id="statPer">—</b><small>per sale</small></div>
             <div class="stat"><b id="statMonth">—</b><small>per month</small></div>
-            <div class="stat"><b id="statPct">—</b><small>of post-tax price</small></div>
+            <div class="stat"><b id="statPct">—</b><small>kept, of your price</small></div>
+            <div class="stat"><b id="statFee">—</b><small id="statFeeSmall">real fee</small></div>
           </div>
           <div class="delta" id="delta"></div>
           <ul class="bars" id="bars"></ul>
@@ -484,7 +522,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
   <div class="wrap">
     <div class="section-head">
       <h2>The full comparison</h2>
-      <p>Same price, same buyers, six providers. Sorted by what reaches your account.</p>
+      <p>Same price, same buyers, six providers. Sorted by what reaches your account. <strong>Real fee %</strong> is what you actually pay against your own price, with the provider's headline rate in brackets — the two rarely match.</p>
     </div>
 
     <div class="table-wrap">
@@ -496,7 +534,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
             <th scope="col">Fees / sale</th>
             <th scope="col">Fees / year</th>
             <th scope="col">You keep / sale</th>
-            <th scope="col">% kept</th>
+            <th scope="col">Real fee % <span style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted)">(headline)</span></th>
             <th scope="col">Net / month</th>
             <th scope="col">Net / year</th>
             <th scope="col">vs best</th>
@@ -506,6 +544,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
         <tbody id="tableBody"></tbody>
       </table>
     </div>
+    <p class="hint" id="tableNote" style="max-width:78ch"></p>
 
     <h3 style="margin:28px 0 4px">Where the money goes, provider by provider</h3>
     <p class="muted" style="font-size:.88rem;margin-bottom:4px">Open any row to see every published line we applied, with the actual amounts.</p>
@@ -518,7 +557,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
   <div class="wrap">
     <div class="section-head">
       <h2>What we assume, and what we leave out</h2>
-      <p>Every rate below comes from the provider's own pricing page or fee documentation, read on 13 December 2026. If a provider changes its sheet, the calculator changes with it — check the linked page before you commit.</p>
+      <p>Every rate below comes from the provider's own pricing page or fee documentation, read on 16 December 2026. If a provider changes its sheet, the calculator changes with it — check the linked page before you commit.</p>
     </div>
 
     <div class="table-wrap">
@@ -529,38 +568,45 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
         </thead>
         <tbody>
           <tr>
-            <td>Stripe</td>
+            <td>Stripe <span class="badge mor" style="background:var(--brand-soft);color:var(--brand-ink)">US</span></td>
             <td>2.9% + $0.30</td>
             <td>Buyer's total, VAT included</td>
             <td>+1.5% international cards; Stripe Tax 0.5% (+1% currency conversion not applied — see below)</td>
             <td>No — you are</td>
           </tr>
           <tr>
+            <td>Stripe <span class="badge mor" style="background:var(--brand-soft);color:var(--brand-ink)">EU / UK</span></td>
+            <td>EU 1.5% + €0.25 (EEA) · UK 1.5% + £0.20 (UK)</td>
+            <td>Buyer's total, VAT included</td>
+            <td>UK cards into an EU account and EEA cards into a UK account 2.5%; international cards 3.15%; +2% currency conversion on USD prices; Stripe Tax 0.5%</td>
+            <td>No — you are</td>
+          </tr>
+          <tr>
             <td>Paddle</td>
             <td>5% + $0.50</td>
             <td>Buyer's total (SRP), VAT included</td>
-            <td>None published; currency conversion 2–3% at payout</td>
+            <td>No PayPal payout: wire or Payoneer only; local-currency wires free, up to 1.5% conversion margin otherwise</td>
             <td>Yes</td>
           </tr>
           <tr>
             <td>Creem</td>
             <td>3.9% + $0.40</td>
             <td>Total order value, VAT included</td>
-            <td>No international card fee; $7/€7 or 1% payout fee (whichever is higher); 2% on USDC payouts</td>
+            <td>No international card fee; $7/€7 or 1% per bank payout, whichever is higher, twice a month ($14/month floor), $50 minimum balance; no PayPal; 2% on USDC payouts</td>
             <td>Yes</td>
           </tr>
           <tr>
             <td>Gumroad</td>
             <td>10% + $0.50 direct / 30% Discover</td>
             <td>Your price</td>
-            <td>Card processing 2.9% + $0.30; 5% + $0.50 above $20,000/mo</td>
+            <td>Card processing 2.9% + $0.30; 5% + $0.50 above $20,000/mo; 2% on PayPal payouts</td>
             <td>Yes (since Jan 2025)</td>
           </tr>
           <tr>
             <td>Stripe Managed Payments</td>
             <td>3.5% + standard processing</td>
             <td>Buyer's total, VAT included</td>
-            <td>2.9% + $0.30; +1.5% international cards</td>
+            <td>Stripe processing at the account's own rates (US 2.9% / EU-UK 1.5%); +1.65% international cards in EU/UK; +2% conversion there; no PayPal payout</td>
             <td>Yes</td>
           </tr>
           <tr>
@@ -575,7 +621,11 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
     </div>
 
     <div class="note-box">
-      <p><strong>The tax base is the hidden line.</strong> A $29 sale to a buyer in Germany at 19% VAT charges $34.51. Paddle takes 5% of $34.51 plus $0.50, which is $2.23 — 7.7% of your price, not 5%. On the same sale Creem takes $1.75 (6.0%), Gumroad $4.70 (16.2%), Lemon Squeezy $2.74 (9.5%), Stripe $1.99 (6.9%) and Stripe Managed Payments $3.03 (10.4%).</p>
+      <p><strong>The tax base is the hidden line.</strong> A $29 sale to a buyer in Germany at 19% VAT charges $34.51. Paddle takes 5% of $34.51 plus $0.50, which is $2.23 — 7.7% of your price, not 5%. On the same sale Creem takes $1.75 (6.0%), Gumroad $4.70 (16.2%), Lemon Squeezy $2.74 (9.5%), Stripe $1.99 (6.9%) and Stripe Managed Payments $3.03 (10.4%). Every one of those is the <strong>Real fee %</strong> column, shown beside the headline rate it came from.</p>
+    </div>
+
+    <div class="note-box">
+      <p><strong>Where the money can actually land.</strong> Stripe and Stripe Managed Payments pay out to bank accounts (debit cards for instant payouts), Paddle pays by wire or Payoneer, and Creem pays by bank transfer or USDC. None of them pays out to PayPal — Gumroad and Lemon Squeezy do. So a PayPal destination leaves four rows greyed out and out of the best pick. Creem also charges at least $7/€7 per bank payout on a twice-monthly schedule, which makes two payouts cost at least $14 a month however small the balance; the calculator applies that floor instead of a flat 1%.</p>
     </div>
 
     <div class="cols">
@@ -583,20 +633,23 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
         <h3 style="margin-bottom:9px">Modelled in the math</h3>
         <ul class="tight">
           <li>Platform percentage and fixed fee, per each provider's own fee base</li>
+          <li>Stripe's card sheet for the account country you pick: US, EU or UK, with its own fixed fee and international tier</li>
           <li>Card processing where it sits on top of the platform fee (Gumroad)</li>
           <li>International card surcharges (Stripe, Lemon Squeezy), weighted by your buyer mix</li>
           <li>VAT treated as pass-through, or carved out when your price includes tax</li>
           <li>Gumroad's $20,000-per-month high-volume step and its 30% Discover rate</li>
-          <li>Optional payout and FX estimates, on net</li>
+          <li>Payout cost where published: percentage rates, Creem's $7-per-payout floor over two monthly payouts, Lemon Squeezy's $30-per-payout PayPal cap — and which providers can reach the destination you chose</li>
         </ul>
       </div>
       <div>
         <h3 style="margin-bottom:9px">Deliberately not modelled</h3>
         <ul class="tight">
           <li>Refunds and chargeback fees (Paddle: up to $20 per dispute; card networks vary)</li>
+          <li>Premium business cards (Stripe charges more on them) and the payment-method mix beyond cards</li>
+          <li>Currency conversion for US accounts when a buyer pays in another currency (+1%)</li>
           <li>Lemon Squeezy add-ons: +5% abandoned-cart recovery, +3% affiliate referrals</li>
           <li>Creem add-ons: +2% splits, +2% affiliate platform, +5% abandoned-cart recovery</li>
-          <li>Subscription billing add-ons and minimum payout thresholds</li>
+          <li>Subscription billing add-ons and minimum payout thresholds beyond Creem's $50 balance</li>
           <li>Accountants, VAT registration, EU OSS filings, or local tax advice</li>
           <li>Currency spread when a buyer pays in a currency you don't settle in</li>
           <li>Payment-method mix beyond cards (PayPal, wallets, local methods)</li>
@@ -609,9 +662,13 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
       <li>Gumroad — pricing and fee help: <a href="https://gumroad.com/pricing" target="_blank" rel="noopener">gumroad.com/pricing</a>, <a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener">gumroad.com/help/article/66-gumroads-fees</a></li>
       <li>Paddle — pricing: <a href="https://www.paddle.com/pricing" target="_blank" rel="noopener">paddle.com/pricing</a> · fee base per Paddle's API documentation (full transaction amount) and MSA (the price the buyer pays, “SRP”); currency conversion and chargeback fees from Paddle's terms</li>
       <li>Creem — pricing: <a href="https://www.creem.io/pricing" target="_blank" rel="noopener">creem.io/pricing</a> (3.9% + $0.40, “no international card fees”) · fee base and add-on fees: <a href="https://docs.creem.io/merchant-of-record/finance/payouts" target="_blank" rel="noopener">docs.creem.io/merchant-of-record/finance/payouts</a> (platform fee on the total order value, $7/€7-or-1% payout fee, 2% USDC) · merchant of record: <a href="https://www.creem.io/terms" target="_blank" rel="noopener">creem.io/terms</a> — read 14 December 2026</li>
-      <li>Stripe — payments pricing: <a href="https://stripe.com/pricing" target="_blank" rel="noopener">stripe.com/pricing</a>, <a href="https://stripe.com/payments/pricing" target="_blank" rel="noopener">stripe.com/payments/pricing</a> (international +1.5%, conversion +1%, Tax 0.5%)</li>
+      <li>Stripe — payments pricing: <a href="https://stripe.com/pricing" target="_blank" rel="noopener">stripe.com/pricing</a>, <a href="https://stripe.com/payments/pricing" target="_blank" rel="noopener">stripe.com/payments/pricing</a> (international +1.5%, conversion +1%, Tax 0.5%) · EU and UK sheets: <a href="https://stripe.com/ie/payments/pricing" target="_blank" rel="noopener">stripe.com/ie/payments/pricing</a> (1.5% + €0.25 EEA, 3.15% + €0.25 international, +2% conversion), <a href="https://stripe.com/gb/payments/pricing" target="_blank" rel="noopener">stripe.com/gb/payments/pricing</a> (1.5% + £0.20 UK, 3.15% + £0.20 international, +2% conversion) — read 16 December 2026</li>
+      <li>Stripe — payout methods: <a href="https://docs.stripe.com/payouts" target="_blank" rel="noopener">docs.stripe.com/payouts</a> (bank accounts, instant-payout debit cards; no PayPal)</li>
+      <li>Paddle — payout methods and fees: <a href="https://www.paddle.com/help/manage/get-paid/when-and-how-do-i-get-paid" target="_blank" rel="noopener">paddle.com/help — when and how do I get paid</a> (wire or Payoneer, monthly schedule, $100 threshold), <a href="https://www.paddle.com/help/manage/get-paid/is-there-a-fee-taken-for-payouts" target="_blank" rel="noopener">fees on payouts</a> (conversion margin up to 1.5%)</li>
+      <li>Creem — payout accounts: <a href="https://docs.creem.io/merchant-of-record/finance/payout-accounts" target="_blank" rel="noopener">docs.creem.io — payout accounts</a> (bank transfer, USDC, Alipay; no PayPal)</li>
+      <li>Gumroad — getting paid: <a href="https://gumroad.com/help/article/13-getting-paid" target="_blank" rel="noopener">gumroad.com/help — getting paid</a> (bank payouts, 2% PayPal payouts where banks are not supported)</li>
       <li>Stripe Managed Payments — <a href="https://stripe.com/managed-payments/pricing" target="_blank" rel="noopener">stripe.com/managed-payments/pricing</a> (3.5% in addition to standard payments pricing)</li>
-      <li>Lemon Squeezy — fees: <a href="https://docs.lemonsqueezy.com/help/getting-started/fees" target="_blank" rel="noopener">docs.lemonsqueezy.com/help/getting-started/fees</a> · wind-down notice: <a href="https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy" target="_blank" rel="noopener">lemonsqueezy.com/blog</a></li>
+      <li>Lemon Squeezy — fees: <a href="https://docs.lemonsqueezy.com/help/getting-started/fees" target="_blank" rel="noopener">docs.lemonsqueezy.com/help/getting-started/fees</a> (payout fees: 1% per non-US bank payout, 3% per PayPal payout capped at $30) · getting paid: <a href="https://docs.lemonsqueezy.com/help/getting-started/getting-paid" target="_blank" rel="noopener">getting paid</a> · wind-down notice: <a href="https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy" target="_blank" rel="noopener">lemonsqueezy.com/blog</a></li>
       <li>Wise Business — pricing: <a href="https://wise.com/us/pricing/business" target="_blank" rel="noopener">wise.com/us/pricing/business</a></li>
     </ul>
     <p class="hint" style="max-width:78ch">Two honest caveats. Gumroad's fee page describes “10% + $0.50 fee + sales tax per transaction”, which is ambiguous about the tax base; we apply the percentage to your pre-tax price, and if Gumroad instead charges on the tax-inclusive amount its cut rises by about 2% of your price on a 20% VAT sale. Paddle's published materials do not all define the fee base identically, so treat the Paddle line as “percentage of what the buyer pays” and confirm in your own contract.</p>
@@ -627,7 +684,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
     <div class="faq">
       <details open>
         <summary>Is the headline percentage the real fee?</summary>
-        <div class="a"><p>Almost never. Gumroad adds card processing of 2.9% + $0.30 on top of its 10% + $0.50, so a $29 direct sale nets about $24.46 — a 15.7% total fee. Paddle, Lemon Squeezy and Creem charge their percentage on the amount the buyer pays, VAT included, so 5% becomes roughly 6% of a price carrying 20% VAT.</p></div>
+        <div class="a"><p>Almost never. Gumroad adds card processing of 2.9% + $0.30 on top of its 10% + $0.50, so a $29 direct sale nets about $24.46 — a 15.7% total fee. Paddle, Lemon Squeezy and Creem charge their percentage on the amount the buyer pays, VAT included, so 5% becomes roughly 6% of a price carrying 20% VAT. The comparison table shows that as <strong>Real fee %</strong> next to the headline rate, so 7.7% (5%) is the number your bank balance feels.</p></div>
       </details>
       <details>
         <summary>What is a merchant of record, and why does it matter?</summary>
@@ -636,6 +693,14 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
       <details>
         <summary>Why does Stripe look cheapest?</summary>
         <div class="a"><p>Because the tax work is yours. The Stripe row includes Stripe Tax at 0.5% per transaction, which calculates tax but does not register you anywhere or file anything. Add an accountant or a filing service — often a few hundred dollars a year — and the gap with Paddle usually disappears. Stripe is the right answer if you already have the compliance handled, or if your buyers are all in one country.</p></div>
+      </details>
+      <details>
+        <summary>Which providers can actually pay out to PayPal?</summary>
+        <div class="a"><p>Gumroad and Lemon Squeezy. Stripe and Stripe Managed Payments pay out to bank accounts (debit cards for instant payouts), Paddle pays by wire transfer or Payoneer, and Creem pays by bank transfer or USDC. Pick PayPal as the destination and those four rows grey out, take no payout fee, and drop out of the best pick — because a cheap fee you cannot receive is not cheap.</p><p>Lemon Squeezy stops processing on 31 March 2027, so a creator who needs PayPal should plan to move to a bank account before then.</p></div>
+      </details>
+      <details>
+        <summary>Why do Stripe's numbers change with the country I sell from?</summary>
+        <div class="a"><p>Stripe publishes a different card sheet for each account country. A US account pays 2.9% + $0.30; an EU account pays 1.5% + €0.25 on EEA cards and 3.15% + €0.25 on international cards; a UK account pays 1.5% + £0.20 on UK cards. The MoR platforms — Paddle, Creem, Gumroad, Lemon Squeezy — charge their headline everywhere, which is why the winner can flip between a US and an EU account.</p><p>Because this page prices in USD, an EU or UK account also pays Stripe 2% to convert into its own currency; that line is included and disappears if you charge in EUR or GBP.</p></div>
       </details>
       <details>
         <summary>What happened to Lemon Squeezy?</summary>
@@ -647,7 +712,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
       </details>
       <details>
         <summary>My buyers are mostly outside the US. How much does that cost?</summary>
-        <div class="a"><p>It is the second-biggest factor after the platform fee. Stripe adds 1.5% when the card is issued outside your country and another 1% if the charge converts currency. Lemon Squeezy adds 1.5% on transactions outside the US, plus 1.5% on PayPal payments. Paddle, Gumroad and Creem publish no separate international surcharge — higher headline rate, fewer surprises.</p></div>
+        <div class="a"><p>It is the second-biggest factor after the platform fee. Stripe adds 1.5% when the card is issued outside the US, and on EU and UK accounts an international card costs 3.15% against 1.5% at home. A charge that needs converting adds 1% on a US account and 2% on an EU or UK one. Lemon Squeezy adds 1.5% on transactions outside the US, plus 1.5% on PayPal payments. Paddle, Gumroad and Creem publish no separate international surcharge — higher headline rate, fewer surprises.</p></div>
       </details>
       <details>
         <summary>What about Gumroad Discover?</summary>
@@ -774,7 +839,7 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
   <div class="wrap foot-grid">
     <div>
       <p><strong style="color:var(--ink)">KeepRate</strong> — an independent fee calculator. Not affiliated with any provider.</p>
-      <p>Rates read from provider pricing pages on 13 December 2026. Not tax, legal, or financial advice.</p>
+      <p>Rates read from provider pricing pages on 16 December 2026. Not tax, legal, or financial advice.</p>
     </div>
     <div>
       <p><a href="#assumptions">Sources</a> · <a href="#faq">FAQ</a> · <a href="mailto:mallpara777@gmail.com">mallpara777@gmail.com</a></p>
@@ -798,24 +863,93 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
    ======================================================================= */
 /* ===================== ENGINE:START ===================== */
 var RATES = {
-  checked: '2026-12-13',
+  checked: '2026-12-16',
   gumroad:      { platformPct: 0.10, fixed: 0.50, hvPct: 0.05, hvThreshold: 20000, cardPct: 0.029, cardFixed: 0.30, discoverPct: 0.30 },
   lemonsqueezy: { platformPct: 0.05, fixed: 0.50, intlPct: 0.015, paypalPct: 0.015 },
   paddle:       { platformPct: 0.05, fixed: 0.50 },
   creem:        { platformPct: 0.039, fixed: 0.40 },
-  stripe:       { cardPct: 0.029, cardFixed: 0.30, intlPct: 0.015, fxPct: 0.01, taxPct: 0.005 },
-  managed:      { morPct: 0.035, cardPct: 0.029, cardFixed: 0.30, intlPct: 0.015 }
+  taxPct:       0.005,
+  managedPct:   0.035,
+  /* Stripe publishes a separate card sheet per account country. Its EUR and GBP
+     fixed fees are converted at €1 = $1.09 and £1 = $1.31 so one USD price can be
+     compared across the three; the percentages are the published ones. */
+  stripe: {
+    us: { label: 'US', cardPct: 0.029, fixed: 0.30, fixedLabel: '$0.30',
+          intlPct: 0.015, intlLabel: 'International cards +1.5%',
+          intlHint: 'Added when the card is issued outside the US. Premium cards cost more.',
+          convPct: 0, convLabel: '', convHint: '' },
+    eu: { label: 'EU', cardPct: 0.015, fixed: 0.25 * 1.09, fixedLabel: '€0.25 (≈$0.27)',
+          intlPct: 0.0165, intlLabel: 'Non-EEA cards +1.65%',
+          intlHint: 'An EU account pays 1.5% + €0.25 on EEA cards, 2.5% + €0.25 on UK cards and 3.15% + €0.25 on international cards. This line puts every non-EEA card on the 3.15% tier, so UK buyers are slightly overcharged here.',
+          convPct: 0.02, convLabel: 'USD price → EUR balance',
+          convHint: 'Prices here are in USD and an EU account settles in EUR, so Stripe converts and takes 2%. Price in EUR and this line disappears.' },
+    uk: { label: 'UK', cardPct: 0.015, fixed: 0.20 * 1.31, fixedLabel: '£0.20 (≈$0.26)',
+          intlPct: 0.0165, intlLabel: 'Non-UK cards +1.65%',
+          intlHint: 'A UK account pays 1.5% + £0.20 on UK cards, 2.5% + £0.20 on EEA cards and 3.15% + £0.20 on international cards. This line puts every non-UK card on the 3.15% tier.',
+          convPct: 0.02, convLabel: 'USD price → GBP balance',
+          convHint: 'Prices here are in USD and a UK account settles in GBP, so Stripe converts and takes 2%. Price in GBP and this line disappears.' }
+  }
 };
 
-/* Payout / FX estimates, applied to net. Published rates where they exist. */
-var PAYOUT_RATES = {
-  gumroad:      { bank: 0, intlBank: 0.02, paypal: 0.02 },
-  lemonsqueezy: { bank: 0, intlBank: 0.01, paypal: 0.03 },
-  paddle:       { bank: 0, intlBank: 0.02, paypal: 0.02 },
-  stripe:       { bank: 0, intlBank: 0.01, paypal: 0 },
-  managed:      { bank: 0, intlBank: 0.01, paypal: 0 },
-  creem:        { bank: 0.01, intlBank: 0.01, paypal: 0.01 }
+/* Payout support and cost per provider. A provider that cannot reach the chosen
+   destination is greyed out, is not charged a payout fee, and never wins.
+   Rates are applied to monthly net; `floor` models a per-payout minimum. */
+var PAYOUT = {
+  stripe: { supports: { bank: true, intlBank: true, paypal: false },
+    pct: { bank: 0, intlBank: 0.01 },
+    hint: 'Stripe pays out to bank accounts, and to debit cards for instant payouts — it does not pay out to PayPal.' },
+  managed: { supports: { bank: true, intlBank: true, paypal: false },
+    pct: { bank: 0, intlBank: 0.01 },
+    hint: 'Stripe Managed Payments pays out through Stripe: bank accounts and instant-payout debit cards, not PayPal.' },
+  paddle: { supports: { bank: true, intlBank: true, paypal: false },
+    pct: { bank: 0, intlBank: 0.015 },
+    hint: 'Paddle pays by wire transfer or Payoneer — no PayPal. Local-currency wires are free; a payout in another currency can carry up to 1.5% conversion margin.' },
+  creem: { supports: { bank: true, intlBank: true, paypal: false },
+    floor: { pct: 0.01, flat: 7, payoutsPerMonth: 2 },
+    hint: 'Creem charges $7/€7 or 1% per bank payout, whichever is higher, and pays out twice a month (1st and 15th), so two payouts cost at least $14 a month. Minimum balance $50/€50. No PayPal; USDC payouts cost 2%.' },
+  gumroad: { supports: { bank: true, intlBank: true, paypal: true },
+    pct: { bank: 0, intlBank: 0, paypal: 0.02 },
+    hint: 'Gumroad converts at the time of sale at mid-market, so bank payouts carry no fee of their own. PayPal payouts — offered where bank payouts are not — cost 2% and are paid in USD.' },
+  lemonsqueezy: { supports: { bank: true, intlBank: true, paypal: true },
+    pct: { bank: 0, intlBank: 0.01, paypal: 0.03 }, capPerPayout: 30, payoutsPerMonth: 2,
+    hint: 'Bank payouts are free in the US and 1% per payout outside it; PayPal costs 3% per payout, capped at $30. Paid twice a month.' }
 };
+
+function headlineFor(id, seller){
+  if (id === 'stripe'){
+    if (seller === 'eu') return '1.5% + €0.25';
+    if (seller === 'uk') return '1.5% + £0.20';
+    return '2.9% + $0.30';
+  }
+  if (id === 'managed') return '3.5% + processing';
+  if (id === 'gumroad') return '10% + $0.50';
+  if (id === 'paddle') return '5% + $0.50';
+  if (id === 'creem') return '3.9% + $0.40';
+  if (id === 'lemonsqueezy') return '5% + $0.50';
+  return '';
+}
+
+function payoutFor(id, inp, netMonth){
+  var p = PAYOUT[id];
+  if (!p) return { supported: true, amount: 0, label: '', hint: '' };
+  if (!p.supports[inp.payout]) return { supported: false, amount: 0, label: '', hint: p.hint };
+  if (p.floor){
+    var n = p.floor.payoutsPerMonth, per = netMonth / n;
+    var perFee = Math.max(per * p.floor.pct, p.floor.flat);
+    return { supported: true, amount: perFee * n,
+      label: 'Payout fee max(1%, $7 floor) × 2 payouts', hint: p.hint };
+  }
+  var rate = (p.pct || {})[inp.payout] || 0;
+  if (!rate) return { supported: true, amount: 0, label: '', hint: p.hint };
+  var amount = netMonth * rate;
+  var label = 'Payout estimate ' + pctLabel(rate) + ' of net';
+  if (p.capPerPayout){
+    var cap = p.capPerPayout * (p.payoutsPerMonth || 1);
+    if (amount > cap){ amount = cap; label = 'PayPal payout capped at $' + p.capPerPayout + ' per payout'; }
+    else if (inp.payout === 'paypal') label = 'PayPal payout ' + pctLabel(rate) + ' of net (capped at $' + p.capPerPayout + '/payout)';
+  }
+  return { supported: true, amount: amount, label: label, hint: p.hint };
+}
 
 function num(v, d){ var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : d; }
 function clamp01(v){ return Math.min(1, Math.max(0, v)); }
@@ -831,6 +965,7 @@ function normalizeInput(o){
     vatRate: Math.min(0.5, Math.max(0, num(o.vatRate, 0.2))),
     inclusive: o.inclusive === true || o.inclusive === 'true',
     payout: (o.payout === 'intlBank' || o.payout === 'paypal') ? o.payout : 'bank',
+    seller: (o.seller === 'eu' || o.seller === 'uk') ? o.seller : 'us',
     includePayout: o.includePayout === true || o.includePayout === 'true',
     stripeTax: !(o.stripeTax === false || o.stripeTax === 'false'),
     gumroadDiscover: o.gumroadDiscover === true || o.gumroadDiscover === 'true'
@@ -906,29 +1041,28 @@ function feeParts(id, inp, m){
     return parts;
   }
 
-  if (id === 'stripe'){
-    parts.push({ label: 'Card processing 2.9% of buyer total', v: RATES.stripe.cardPct * C });
-    parts.push({ label: 'Card fixed fee', v: RATES.stripe.cardFixed });
-    if (inp.intl > 0){
-      parts.push({ label: 'International cards +1.5% on ' + Math.round(inp.intl * 100) + '% of sales',
-        v: RATES.stripe.intlPct * C * inp.intl,
-        hint: 'Added when the card is issued outside your Stripe account country.' });
+  if (id === 'stripe' || id === 'managed'){
+    var S = RATES.stripe[inp.seller] || RATES.stripe.us;
+    if (id === 'managed'){
+      parts.push({ label: 'Managed Payments ' + pctLabel(RATES.managedPct) + ' (MoR)', v: RATES.managedPct * C,
+        hint: 'Tax filing, fraud, disputes and buyer support — charged on top of Stripe processing.' });
     }
-    if (inp.stripeTax){
-      parts.push({ label: 'Stripe Tax 0.5%', v: RATES.stripe.taxPct * C,
+    parts.push({ label: 'Card processing ' + pctLabel(S.cardPct) + ' of buyer total', v: S.cardPct * C,
+      hint: 'Stripe ' + S.label + ' standard card rate, charged on what the buyer pays, VAT included.' });
+    parts.push({ label: 'Card fixed fee ' + S.fixedLabel, v: S.fixed });
+    if (inp.intl > 0){
+      parts.push({ label: S.intlLabel + ' on ' + Math.round(inp.intl * 100) + '% of sales',
+        v: S.intlPct * C * inp.intl,
+        hint: S.intlHint });
+    }
+    if (S.convPct > 0){
+      parts.push({ label: 'Currency conversion ' + pctLabel(S.convPct) + ' (' + S.convLabel + ')',
+        v: S.convPct * C,
+        hint: S.convHint });
+    }
+    if (id === 'stripe' && inp.stripeTax){
+      parts.push({ label: 'Stripe Tax 0.5%', v: RATES.taxPct * C,
         hint: 'Calculation and reporting only — you register, file and carry the liability.' });
-    }
-    return parts;
-  }
-
-  if (id === 'managed'){
-    parts.push({ label: 'Managed Payments 3.5% (MoR)', v: RATES.managed.morPct * C,
-      hint: 'Tax filing, fraud, disputes and buyer support — charged on top of processing.' });
-    parts.push({ label: 'Stripe processing 2.9%', v: RATES.managed.cardPct * C });
-    parts.push({ label: 'Card fixed fee', v: RATES.managed.cardFixed });
-    if (inp.intl > 0){
-      parts.push({ label: 'International cards +1.5% on ' + Math.round(inp.intl * 100) + '% of sales',
-        v: RATES.managed.intlPct * C * inp.intl });
     }
     return parts;
   }
@@ -947,19 +1081,24 @@ function computePlatform(def, inp, m){
   var parts = feeParts(def.id, inp, m);
   var fee = parts.reduce(function(s, p){ return s + p.v; }, 0);
   var net = m.revenue - fee;
-  var payoutRate = (PAYOUT_RATES[def.id] || {})[inp.payout] || 0;
-  var payout = 0;
-  if (inp.includePayout && payoutRate > 0){
-    payout = net * payoutRate;
-    parts = parts.concat([{ label: 'Payout & FX estimate ' + pctLabel(payoutRate) + ' of net',
-      v: payout, hint: 'Estimate from published payout rates; actual cost depends on country and method.' }]);
-    net = net - payout;
+  var payout = 0, unavailable = false, payoutNote = '';
+  if (inp.includePayout){
+    var po = payoutFor(def.id, inp, net * inp.sales);
+    if (!po.supported){
+      unavailable = true;
+      payoutNote = inp.payout === 'paypal' ? 'No PayPal payouts' : 'Not available';
+    } else if (po.amount > 0){
+      payout = po.amount / inp.sales;
+      parts = parts.concat([{ label: po.label, v: payout, hint: po.hint }]);
+      net = net - payout;
+    }
   }
   var netMonth = net * inp.sales;
   return {
     id: def.id, name: def.name, short: def.short, mor: def.mor, legacy: def.legacy,
     role: def.role, compliance: def.compliance,
-    fee: fee, payout: payout, net: net,
+    fee: fee, payout: payout, net: net, unavailable: unavailable, payoutNote: payoutNote,
+    headline: headlineFor(def.id, inp.seller),
     netMonth: netMonth, netYear: netMonth * 12,
     feeYear: (fee + payout) * inp.sales * 12,
     pctKept: m.revenue > 0 ? (net / m.revenue) * 100 : 0,
@@ -972,14 +1111,20 @@ function computeAll(raw){
   var inp = normalizeInput(raw);
   var m = buyerMath(inp);
   var platforms = platformDefs().map(function(d){ return computePlatform(d, inp, m); });
-  var ranked = platforms.slice().sort(function(a, b){ return b.netYear - a.netYear; });
-  var eligible = ranked.filter(function(p){ return !p.legacy; });
-  var winner = eligible[0];
-  var second = eligible[1];
+  var ranked = platforms.slice().sort(function(a, b){
+    if (a.unavailable !== b.unavailable) return a.unavailable ? 1 : -1;
+    return b.netYear - a.netYear;
+  });
+  var eligible = ranked.filter(function(p){ return !p.legacy && !p.unavailable; });
+  var fallback = ranked.filter(function(p){ return !p.unavailable; });
+  var winner = eligible[0] || fallback[0] || ranked[0];
+  var second = eligible[1] || fallback[1] || null;
   platforms.forEach(function(p){ p.delta = p.netYear - winner.netYear; });
   return {
     input: inp, buyer: m, platforms: platforms, ranked: ranked,
     winner: winner, second: second, bestNetYear: winner.netYear,
+    paypalOnly: inp.includePayout && inp.payout === 'paypal',
+    excluded: platforms.filter(function(p){ return p.unavailable; }),
     monthlyGross: inp.price * inp.sales
   };
 }
@@ -1005,15 +1150,17 @@ function computeAll(raw){
     paddle: 'Merchant of record: Paddle registers, files and remits VAT and sales tax in the countries it covers, and charges no separate international surcharge.',
     gumroad: 'Simplest setup of the six, with tax handled for you — and the most expensive per sale. The fixed fees hurt most on cheap products.',
     managed: 'Stripe’s merchant of record, priced on top of standard processing: among the highest all-in rates here, in exchange for Stripe-speed payouts and one dashboard.',
-    creem: 'Merchant of record at a flat 3.9% + $0.40 on the order total, with tax filing, chargebacks and no international card surcharge included. Payouts twice a month, and the $7-or-1% transfer fee is the line to watch.',
+    creem: 'Merchant of record at a flat 3.9% + $0.40 on the order total, with tax filing, chargebacks and no international card surcharge included. Payouts run twice a month and carry a $7/€7-or-1% floor, so bank costs at least $14 a month — small creators should price that in.',
     lemonsqueezy: 'Closing on 31 March 2027 — included for migration planning only.'
   };
 
   function readInputs(){
     var checked = document.querySelector('input[name=pricing]:checked');
+    var region = document.querySelector('input[name=seller]:checked');
     return {
       price: $('price').value,
       sales: $('sales').value,
+      seller: region ? region.value : 'us',
       intl: num($('intl').value, 60) / 100,
       vatShare: num($('vat').value, 30) / 100,
       vatRate: num($('vatRate').value, 20) / 100,
@@ -1038,10 +1185,16 @@ function computeAll(raw){
     $('statPer').textContent = money2(best.net);
     $('statMonth').textContent = money0(best.netMonth);
     $('statPct').textContent = pct1(best.pctKept);
+    $('statFee').textContent = pct1(best.feePct);
+    $('statFeeSmall').textContent = 'real fee (' + best.headline + ')';
     $('winNote').textContent = WINNER_NOTE[best.id] || '';
 
     var pill = $('winnerPill');
-    pill.textContent = best.mor ? 'Best merchant of record' : 'Best net, more work';
+    if (res.paypalOnly && res.excluded.length){
+      pill.textContent = 'Only PayPal payout option';
+    } else {
+      pill.textContent = best.mor ? 'Best merchant of record' : 'Best net, more work';
+    }
     pill.className = 'pill';
 
     /* savings line */
@@ -1052,13 +1205,16 @@ function computeAll(raw){
     if (gum && gum.id !== best.id){
       bits.push('<strong>+' + money0(best.netYear - gum.netYear) + '/yr</strong> vs Gumroad');
     }
+    if (res.excluded.length){
+      bits.push(esc(res.excluded.length + ' provider' + (res.excluded.length === 1 ? '' : 's') + ' can’t pay out to PayPal')) ;
+    }
     delta.innerHTML = bits.join(' &nbsp;·&nbsp; ');
 
     /* bars */
     var max = Math.max.apply(null, ordered.map(function(p){ return p.netYear; })) || 1;
     $('bars').innerHTML = ordered.map(function(p){
       var w = Math.max(2, (p.netYear / max) * 100);
-      return '<li class="bar-row' + (p.id === best.id ? ' is-best' : '') + (p.legacy ? ' is-legacy' : '') + '">' +
+      return '<li class="bar-row' + (p.id === best.id ? ' is-best' : '') + (p.legacy ? ' is-legacy' : '') + (p.unavailable ? ' is-off' : '') + '">' +
         '<span class="bar-name">' + esc(p.short) + '</span>' +
         '<span class="bar-track"><span class="bar-fill" style="width:' + w.toFixed(1) + '%"></span></span>' +
         '<span class="bar-val">' + money0(p.netYear) + '</span></li>';
@@ -1070,18 +1226,28 @@ function computeAll(raw){
       if (p.id === best.id) badges += ' <span class="badge">Best</span>';
       if (p.mor) badges += ' <span class="badge mor">MoR</span>';
       if (p.legacy) badges += ' <span class="badge warn">Closing</span>';
-      return '<tr class="' + (p.id === best.id ? 'is-best' : '') + (p.legacy ? ' is-legacy' : '') + '">' +
-        '<td><div class="t-name">' + esc(p.name) + badges + '</div><div class="t-sub">' + esc(p.role) + '</div></td>' +
-        '<td>' + money2(p.fee + p.payout) + '</td>' +
-        '<td>' + money0(p.feeYear) + '</td>' +
-        '<td><strong>' + money2(p.net) + '</strong></td>' +
-        '<td>' + pct1(p.pctKept) + '</td>' +
-        '<td>' + money0(p.netMonth) + '</td>' +
-        '<td><strong>' + money0(p.netYear) + '</strong></td>' +
-        '<td class="' + (p.delta < 0 ? 'neg' : '') + '">' + (p.id === best.id ? '—' : (p.delta < 0 ? '−' : '+') + money0(Math.abs(p.delta))) + '</td>' +
-        '<td style="text-align:left;white-space:normal;max-width:190px;font-size:.8rem;color:var(--muted);font-variant-numeric:normal">' + esc(p.compliance) + '</td>' +
+      if (p.unavailable) badges += ' <span class="badge off">No PayPal payouts</span>';
+      var vs = p.unavailable ? '—' : (p.id === best.id ? '—' : (p.delta < 0 ? '−' : '+') + money0(Math.abs(p.delta)));
+      return '<tr class="' + (p.id === best.id ? 'is-best' : '') + (p.legacy ? ' is-legacy' : '') + (p.unavailable ? ' is-off' : '') + '">' +
+        '<td data-label="Provider"><div class="t-name">' + esc(p.name) + badges + '</div><div class="t-sub">' + esc(p.role) + '</div></td>' +
+        '<td data-label="Fees / sale">' + money2(p.fee + p.payout) + '</td>' +
+        '<td data-label="Fees / year">' + money0(p.feeYear) + '</td>' +
+        '<td data-label="You keep / sale"><strong>' + money2(p.net) + '</strong></td>' +
+        '<td data-label="Real fee %"><strong>' + pct1(p.feePct) + '</strong><div class="hl">(' + esc(p.headline) + ')</div></td>' +
+        '<td data-label="Net / month">' + money0(p.netMonth) + '</td>' +
+        '<td data-label="Net / year"><strong>' + money0(p.netYear) + '</strong></td>' +
+        '<td data-label="vs best" class="' + (p.delta < 0 ? 'neg' : '') + '">' + vs + '</td>' +
+        '<td data-label="Tax & compliance" style="text-align:left;white-space:normal;max-width:190px;font-size:.8rem;color:var(--muted);font-variant-numeric:normal">' + esc(p.compliance) + '</td>' +
         '</tr>';
     }).join('');
+
+    var note = $('tableNote');
+    if (res.excluded.length){
+      note.textContent = 'Greyed rows cannot pay out to PayPal, so they are charged no payout fee and are left out of the best pick: ' +
+        res.excluded.map(function(p){ return p.short; }).join(', ') + '. Switch the payout destination to a bank account to compare them on equal terms.';
+    } else {
+      note.textContent = '';
+    }
 
     /* work list */
     var open = {};
@@ -1112,6 +1278,7 @@ function computeAll(raw){
       q.set('v', Math.round(inp.vatShare * 100));
       q.set('r', Math.round(inp.vatRate * 100));
       if (inp.inclusive) q.set('mode', 'inc');
+      if (inp.seller !== 'us') q.set('sell', inp.seller);
       if (inp.payout !== 'bank') q.set('po', inp.payout);
       if (inp.includePayout) q.set('pay', '1');
       if (!inp.stripeTax) q.set('tax', '0');
@@ -1130,6 +1297,10 @@ function computeAll(raw){
     if (q.has('r')) $('vatRate').value = q.get('r');
     var modeInc = q.get('mode') === 'inc';
     document.querySelectorAll('input[name=pricing]').forEach(function(r){ r.checked = (r.value === 'inclusive') === modeInc; });
+    var sell = q.get('sell');
+    if (sell === 'eu' || sell === 'uk'){
+      document.querySelectorAll('input[name=seller]').forEach(function(r){ r.checked = r.value === sell; });
+    }
     if (q.has('po')) $('payout').value = q.get('po');
     $('incPayout').checked = q.get('pay') === '1';
     $('stripeTax').checked = q.get('tax') !== '0';
@@ -1142,7 +1313,14 @@ function computeAll(raw){
     var pay = $('incPayout').checked;
     $('payout').disabled = !pay;
     $('payout').style.opacity = pay ? '1' : '.55';
+    $('payoutHint').textContent = pay ? PAYOUT_HINTS[$('payout').value] : 'Turn on payout costs to compare destinations.';
   }
+
+  var PAYOUT_HINTS = {
+    bank: 'Local bank account. Stripe, Paddle and Creem pay to a bank account; Gumroad and Lemon Squeezy too.',
+    intlBank: 'A bank account in another country: add conversion and transfer fees. Stripe, Paddle and Creem pay to a bank account only.',
+    paypal: 'Only Gumroad and Lemon Squeezy pay out to PayPal — Stripe, Stripe Managed Payments, Paddle and Creem are greyed out and left out of the best pick.'
+  };
 
   function update(){
     syncLabels();
@@ -1170,7 +1348,7 @@ function computeAll(raw){
     $(id).addEventListener('input', update);
     $(id).addEventListener('change', update);
   });
-  document.querySelectorAll('input[name=pricing]').forEach(function(r){ r.addEventListener('change', update); });
+  document.querySelectorAll('input[name=pricing], input[name=seller]').forEach(function(r){ r.addEventListener('change', update); });
 
   $('resetBtn').addEventListener('click', function(){
     $('price').value = 29; $('priceRange').value = 29;
@@ -1179,6 +1357,7 @@ function computeAll(raw){
     $('payout').value = 'intlBank'; $('incPayout').checked = false;
     $('stripeTax').checked = true; $('discover').checked = false;
     document.querySelector('input[name=pricing][value=exclusive]').checked = true;
+    document.querySelector('input[name=seller][value=us]').checked = true;
     update();
   });
 
