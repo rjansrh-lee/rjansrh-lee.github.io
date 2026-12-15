@@ -1118,7 +1118,7 @@ function computeAll(raw){
   var eligible = ranked.filter(function(p){ return !p.legacy && !p.unavailable; });
   var fallback = ranked.filter(function(p){ return !p.unavailable; });
   var winner = eligible[0] || fallback[0] || ranked[0];
-  var second = eligible[1] || fallback[1] || null;
+  var second = (eligible[1] || fallback.filter(function(p){ return p !== winner; })[0]) || null;
   platforms.forEach(function(p){ p.delta = p.netYear - winner.netYear; });
   return {
     input: inp, buyer: m, platforms: platforms, ranked: ranked,
@@ -1200,7 +1200,10 @@ function computeAll(raw){
     /* savings line */
     var delta = $('delta');
     var bits = [];
-    if (second) bits.push('<strong>+' + money0(best.netYear - second.netYear) + '/yr</strong> vs ' + esc(second.name));
+    if (second && second !== best){
+      var gap = best.netYear - second.netYear;
+      bits.push('<strong>' + (gap >= 0 ? '+' : '−') + money0(Math.abs(gap)) + '/yr</strong> vs ' + esc(second.name));
+    }
     var gum = res.platforms.filter(function(p){ return p.id === 'gumroad'; })[0];
     if (gum && gum.id !== best.id){
       bits.push('<strong>+' + money0(best.netYear - gum.netYear) + '/yr</strong> vs Gumroad');
