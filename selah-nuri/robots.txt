@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 사이트맵 (rjansrh-lee.github.io 공통)
+Sitemap: https://rjansrh-lee.github.io/sitemap.xml

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="셀라누리 로고">
+  <rect width="64" height="64" rx="14" fill="#0e1b33"/>
+  <path d="M52.6 44.5A21.5 21.5 0 1 1 43.5 13.4" fill="none" stroke="#e9c778" stroke-width="3.6" stroke-linecap="round"/>
+  <rect x="18.5" y="27" width="4.6" height="10" rx="2.3" fill="#fbf8f1"/>
+  <rect x="25.2" y="22" width="4.6" height="20" rx="2.3" fill="#fbf8f1"/>
+  <rect x="31.9" y="17.5" width="4.6" height="29" rx="2.3" fill="#fbf8f1"/>
+  <rect x="38.6" y="23.5" width="4.6" height="17" rx="2.3" fill="#fbf8f1"/>
+  <rect x="45.3" y="28.5" width="4.6" height="7" rx="2.3" fill="#fbf8f1"/>
+  <circle cx="49.5" cy="46" r="3.4" fill="#e9c778"/>
+</svg>
