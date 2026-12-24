@@ -33,33 +33,33 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How much does Meta Muse Video 2 cost per second?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Meta's list price is $0.08 per second of 720p video with matching audio (4–30 second clips), billed on output and on any input video you edit or continue. That is $0.80 for 10 seconds, $2.40 for 30 seconds and $4.80 per minute. Runway's API, fal.ai, OpenRouter and Krea list the same $0.08/second; Dropshot posts $0.08/second at 40 credits per second on its $0.002 top-up credit."}
+      "name": "Why is Meta Muse Video 2 suddenly everywhere?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Meta released Muse Video 2 (and Muse Image 2) on Dec 16, 2026. It makes 4–30 second 720p clips with matching dialogue and sound, accepts up to 20 reference images plus reference videos and audio, and went straight to #1 on LMArena’s text-to-video and image-to-video boards. Its $0.08/sec list price makes a typical clip $0.80 on LMArena, against about $2.53–$3.79 for ByteDance Seedance 2.6 — up to four times cheaper. It is sold directly through Meta’s Model API and hosted at the same rate by Runway, fal.ai, OpenRouter, Krea and WaveSpeed; Dropshot carries it at $0.08/sec too."}
     },
     {
       "@type": "Question",
-      "name": "Is Muse Video 2 on Dropshot really half price?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Not on the published rate: Dropshot lists Muse Video 2 at $0.08 per second, the same as Meta, so a $50 top-up (25,000 credits) is about 10.4 minutes. A user-reported field test of $50 producing about 20 minutes of finished footage works out to roughly $0.042 per second — a bonus, promo or pack effect rather than a list price. Check your own credit balance before budgeting."}
+      "name": "Where does the Dropshot $0.042/sec number come from?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It is a field report, not a price list. Dropshot charges zero markup and sells credits at $0.002 each (the listed $0.004 is shown at 50% off), so Muse Video 2 at $0.08/sec is 40 credits/sec. A creator who spent $50 for 25,000 credits on Dec 23–24, 2026 reported generating about 20 minutes of footage from that balance, which works out to about $0.042 per second. That is an observed result from one account, so it is shown separately and never mixed into the ranked list prices."}
     },
     {
       "@type": "Question",
-      "name": "Can I still use Veo 3.1 through the Gemini API?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No. Google shut down the Veo 3.1 preview endpoints on the Gemini API on October 22, 2026. Veo 3.1, Fast and Lite now run on Google Cloud's enterprise platform at $0.40, $0.10 and $0.05 per second with audio at 720p. The Gemini API replacement is Gemini Omni 1.2 Flash, billed by output tokens at about $0.07 per second at 720p (15 second clips, native audio)."}
+      "name": "What happened to Veo on the Gemini API — and to Sora?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Veo 3.1 preview IDs were retired from the Gemini API on Oct 22, 2026. Veo 3.1, Veo 3.1 Fast and Veo 3.1 Lite remain available on Google Cloud’s enterprise platform at $0.40, $0.10 and $0.05 per second with audio at 720p; the Gemini API replacement is Gemini Omni 1.2 Flash, billed by tokens at about $0.07/sec at 720p. OpenAI’s Sora went the other way: the app shut on Apr 26, 2026 and the sora-2 / sora-2-pro API shut on Sep 24, 2026, with no replacement. Its last list prices ($0.10–$0.70/sec) are kept here in grey for reference only."}
     },
     {
       "@type": "Question",
-      "name": "What happened to OpenAI Sora?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Sora was discontinued. The consumer app closed on April 26, 2026 and the sora-2 and sora-2-pro API endpoints shut down on September 24, 2026 with no successor. Its last list prices were $0.10 per second for sora-2 at 720p and $0.30–$0.70 per second for Sora 2 Pro. It is no longer included in ChatGPT Plus or Pro, and it is listed here for reference only."}
+      "name": "Subscription or API — which column should I trust?",
+      "acceptedAnswer": {"@type": "Answer", "text": "API rows are pay-as-you-go list prices, so they are exact. Subscription rows (Google Flow, Runway Max, Luma Plus, Pika Starter, Kling Pro, Dropshot Ultra) are normalised: plan price ÷ monthly credits × credits per second. They are real only if you use every credit before it resets, and plans bundle things besides video (storage, YouTube Premium, stock footage). If you are unsure how much you will generate, the API or a credit top-up is the safer comparison."}
     },
     {
       "@type": "Question",
-      "name": "Why multiply the price by a retry factor?",
-      "acceptedAnswer": {"@type": "Answer", "text": "List prices pay for generated seconds, not finished ones. A clip that misses the prompt, a botched line of dialogue or a rejected take still costs money, and creators commonly generate 1.5 to 3 attempts per usable shot. The retry multiplier (1x, 1.5x, 2x, 3x) applies that overhead to every row so you can budget for usable footage rather than the best case."}
+      "name": "Why does the table show Chinese models if I can filter them out?",
+      "acceptedAnswer": {"@type": "Answer", "text": "So the comparison stays honest. Kling 4.0, MiniMax H3 and Alibaba Wan 3.0 are among the cheapest per second and some of them include native audio; each carries a red CN badge so the origin is never hidden. Switch Origin to Non-China only to rank just US models, or keep All and see exactly what the gap is."}
     },
     {
       "@type": "Question",
-      "name": "Which AI video models include native audio?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Among the routes compared as of December 24, 2026: Meta Muse Video 2, Google Gemini Omni 1.2 Flash, Veo 3.1 tiers, Kling 4.0, MiniMax H3 and Wan 3.0 generate video and sound together. Runway Gen-4.5, Gen-4 Turbo and Luma Ray3.2 produce silent video, so music, voice and effects are extra. Turn on 'Native audio only' to see just the models that generate sound."}
+      "name": "Is anything about my input stored?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. This is one HTML file with no analytics, no cookies, no fonts or scripts loaded from other servers and no sign-up. The settings you choose stay in the address bar of your share link — duration, budget, currency, language, filters, sort and retry multiplier — and everything else is computed in your browser."}
     }
   ]
 }
@@ -209,7 +209,7 @@
   col.c-rank{width:44px} col.c-specs{width:104px} col.c-per{width:108px} col.c-total{width:132px} col.c-budget{width:126px} col.c-src{width:118px}
   thead th{
     text-align:left; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--faint);
-    padding:11px 12px; border-bottom:1px solid var(--line); background:#fbfcfe; white-space:nowrap;
+    padding:11px 12px; border-bottom:1px solid var(--line); background:#fbfcfe; vertical-align:bottom; line-height:1.35;
   }
   thead th.num, td.num{text-align:right; font-variant-numeric:tabular-nums}
   tbody td{padding:12px 12px; border-bottom:1px solid #eef1f5; vertical-align:top}
@@ -256,11 +256,55 @@
   footer{margin:36px 0 30px; padding-top:16px; border-top:1px solid var(--line); color:var(--faint); font-size:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
   footer b{color:var(--muted)}
 
+  :lang(ko){word-break:keep-all}
+
+  /* presets */
+  .presets{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:14px 20px; border-bottom:1px solid var(--line); background:#fbfcfe}
+  .presets .pt{font-size:13px; font-weight:700; color:var(--ink-2)}
+  .presets .chip{padding:8px 13px; font-size:13px}
+  .dur-row.wrapy{flex-wrap:wrap}
+  .dur-row.wrapy input[type=range]{flex:1 1 160px}
+  .numbox .suf{white-space:nowrap}
+  .numbox input.n2{width:44px}
+
+  /* chart */
+  .chartcard{position:relative; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 18px 12px}
+  .chart-leg{display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:10px; font-size:12.5px; color:var(--muted)}
+  .chart-leg i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px}
+  #chart{width:100%; overflow:hidden}
+  #chart svg{display:block; width:100%; height:auto; font-family:inherit}
+  #chart .hit{fill:transparent}
+  #chart g.row:hover .hit{fill:#f3f6fa}
+  .tip{position:absolute; z-index:5; pointer-events:none; width:250px; padding:10px 12px; border-radius:10px; background:var(--ink); color:#fff; font-size:12.5px; line-height:1.45}
+  .tip b{display:block; font-size:13.5px}
+  .tip .r{display:flex; justify-content:space-between; gap:12px; font-variant-numeric:tabular-nums}
+  .tip .r span{color:#b9c3d3}
+  .aff{display:block; margin-top:6px}
+  .aff small{display:block; font-weight:500; font-size:11px; color:var(--muted)}
+  .aff-note{margin:10px 2px 0; font-size:12.5px; color:var(--muted)}
+
+  /* cross-link banner: reads the host page's colour variables, falls back to light */
+  .xl{margin:34px 0 0; padding:20px 22px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px;
+    background:var(--panel,var(--card,#fff)); color:var(--ink,#0b1220);
+    border:1px solid var(--line,#e3e8ef); border-radius:16px; line-height:1.5}
+  .xl-mark{flex:0 0 auto; width:44px; height:44px; display:block; border-radius:12px}
+  .xl-body{flex:1 1 300px; min-width:0}
+  .xl-k{display:block; font-size:12.5px; font-weight:600; color:var(--muted,#5b6577)}
+  .xl-t{display:block; font-size:18px; font-weight:800; letter-spacing:-.015em; line-height:1.3}
+  .xl-p{display:block; margin-top:3px; font-size:14px; color:var(--muted,#5b6577)}
+  .xl a.xl-cta{flex:0 0 auto; padding:11px 18px; border-radius:11px; font-size:14.5px; font-weight:700; text-decoration:none;
+    background:var(--ink,#0b1220); color:var(--bg,#fff)}
+  .xl a.xl-cta:hover{opacity:.88}
+  .xl a:focus-visible{outline:2px solid var(--brand,#0f766e); outline-offset:2px}
+  .xl-more{flex:1 1 100%; display:flex; flex-wrap:wrap; gap:6px 18px; padding-top:12px; border-top:1px solid var(--line,#e3e8ef); font-size:13.5px; font-weight:600}
+  @media (max-width:560px){.xl a.xl-cta{flex:1 1 100%; text-align:center}}
+
   /* mobile cards */
   @media (max-width:820px){
     .panel-grid{grid-template-columns:1fr}
     .ctl:nth-child(odd){border-right:0}
     .cur-note{display:none}
+    .top-ctl{gap:6px}
     .lbl{flex-wrap:wrap}
     .grid2{grid-template-columns:1fr}
   }
@@ -268,6 +312,12 @@
     body{font-size:15px}
     .wrap{padding:0 14px}
     .hero{padding:24px 0 4px}
+    .top-in{height:auto; min-height:60px; padding-top:8px; padding-bottom:8px}
+    .brand span{display:none}
+    .seg button{padding:6px 9px}
+    .presets{padding:14px}
+    .presets .pt{flex:1 1 100%}
+    .chartcard{padding:14px 14px 8px}
     .lede{font-size:15.2px}
     .field .big{font-size:23px}
     thead{display:none}
@@ -313,14 +363,19 @@
       <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>
       <div>
         <b>ClipRate</b>
-        <span>AI video cost calculator · list prices</span>
+        <span data-i18n="brandSub">AI video cost calculator · list prices</span>
       </div>
     </div>
     <div class="top-ctl">
-      <div class="cur-note">Prices in USD. KRW uses 1 USD = 1,338 KRW (broker base rate, Dec 24, 2026).</div>
+      <div class="cur-note" data-i18n="fxNote">Prices in USD. KRW uses 1 USD = 1,338 KRW (broker base rate, Dec 24, 2026).</div>
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="false" aria-label="日本語">JA</button>
+      </div>
       <div class="seg" role="group" aria-label="Currency">
-        <button type="button" data-cur="USD" aria-pressed="true">USD $</button>
-        <button type="button" data-cur="KRW" aria-pressed="false">KRW ₩</button>
+        <button type="button" data-cur="USD" aria-pressed="true" aria-label="USD">$</button>
+        <button type="button" data-cur="KRW" aria-pressed="false" aria-label="KRW">₩</button>
       </div>
     </div>
   </div>
@@ -330,19 +385,25 @@
 
   <section class="hero">
     <div class="eyebrow">
-      <span class="pill">Last verified · Dec 24, 2026</span>
-      <span class="pill gray">24 live routes + 1 retired</span>
-      <span class="pill gray">Free · no signup · runs in your browser</span>
+      <span class="pill" data-i18n="pill1">Last verified · Dec 24, 2026</span>
+      <span class="pill gray" data-i18n="pill2">24 live routes + 1 retired</span>
+      <span class="pill gray" data-i18n="pill3">Free · no signup · runs in your browser</span>
     </div>
-    <h1>What a minute of AI video <em>actually costs</em></h1>
-    <p class="lede">Meta's <b>Muse Video 2</b> lists at <b>$0.08 a second</b> — the same as <b>Gemini Omni</b> at ~$0.07 and a fraction of <b>Veo 3.1</b> at $0.40. But the price on the pricing page is only the starting point: credit plans, top-ups and retries move it a lot. Compare US and Chinese models by the second, see what your runtime really costs, and how many minutes a <b>$50 budget</b> buys.</p>
+    <h1 data-i18n="h1">What a minute of AI video <em>actually costs</em></h1>
+    <p class="lede" data-i18n="lede">Meta's <b>Muse Video 2</b> lists at <b>$0.08 a second</b> — the same as <b>Gemini Omni</b> at ~$0.07 and a fraction of <b>Veo 3.1</b> at $0.40. But the price on the pricing page is only the starting point: credit plans, top-ups and retries move it a lot. Compare US and Chinese models by the second, see what your runtime really costs, and how many minutes a <b>$50 budget</b> buys.</p>
   </section>
 
   <section class="panel" aria-label="Calculator controls">
+    <div class="presets" role="group" aria-labelledby="presetTitle">
+      <span class="pt" id="presetTitle" data-i18n="presetTitle">Project presets</span>
+      <button type="button" class="chip" data-project="1x10" data-i18n="pShorts">10 × 60-sec Shorts</button>
+      <button type="button" class="chip" data-project="10x1" data-i18n="pFilm">One 10-min AI film</button>
+      <button type="button" class="chip" data-project="30x1" data-i18n="pDoc">One 30-min documentary</button>
+    </div>
     <div class="panel-grid">
 
       <div class="ctl">
-        <div class="lbl"><span>1 · Video length you need</span><small id="durEcho">10 min</small></div>
+        <div class="lbl"><span data-i18n="l1">1 · Video length you need</span><small id="durEcho">10 min</small></div>
         <div class="chips" role="group" aria-label="Duration presets">
           <button type="button" class="chip" data-preset="1">1 min</button>
           <button type="button" class="chip" data-preset="5">5 min</button>
@@ -350,15 +411,16 @@
           <button type="button" class="chip" data-preset="20">20 min</button>
           <button type="button" class="chip" data-preset="60">60 min</button>
         </div>
-        <div class="dur-row">
+        <div class="dur-row wrapy">
           <input type="range" id="durRange" min="0.5" max="60" step="0.5" value="10" aria-label="Video length in minutes">
-          <div class="numbox"><input type="number" id="durNum" min="0.1" step="0.5" value="10" inputmode="decimal" aria-label="Video length, minutes"><span class="suf">min</span></div>
+          <div class="numbox"><input type="number" id="durNum" min="0.5" max="600" step="0.5" value="10" inputmode="decimal" aria-label="Video length, minutes"><span class="suf" id="durSuf">min</span></div>
+          <div class="numbox"><span class="pre">×</span><input class="n2" type="number" id="countNum" min="1" max="100" step="1" value="1" inputmode="numeric" aria-label="Number of videos"><span class="suf" id="countSuf">videos</span></div>
         </div>
-        <p class="hint">Drag to any length. Totals below are rounded up to whole clips, because models bill per clip.</p>
+        <p class="hint" data-i18n="hint1">Set the length of one video and how many you need. Totals round up to whole clips for each video, because models bill per clip.</p>
       </div>
 
       <div class="ctl">
-        <div class="lbl"><span>2 · Budget mode</span><small>“With <span id="budgetEcho">$50</span>, how many minutes do I get?”</small></div>
+        <div class="lbl"><span data-i18n="l2">2 · Budget mode</span><small data-i18n="l2s">“With <span id="budgetEcho">$50</span>, how many minutes do I get?”</small></div>
         <div class="dur-row" style="margin-top:2px">
           <div class="numbox"><span class="pre" id="budPre">$</span><input type="number" id="budNum" min="1" step="5" value="50" inputmode="decimal" aria-label="Budget"><span class="suf" id="budSuf"></span></div>
           <div class="chips" role="group" aria-label="Budget presets">
@@ -367,57 +429,57 @@
             <button type="button" class="chip" data-budget="100">$100</button>
           </div>
         </div>
-        <p class="hint">The right-hand column shows how many finished minutes that budget buys at each route’s price (after retries).</p>
+        <p class="hint" data-i18n="hint2">The budget column in the table shows how many finished minutes that budget buys at each route’s price (after retries).</p>
       </div>
 
       <div class="ctl">
-        <div class="lbl"><span>3 · Retry multiplier</span><small>wasted generations</small></div>
+        <div class="lbl"><span data-i18n="l3">3 · Retry multiplier</span><small data-i18n="l3s">wasted generations</small></div>
         <div class="chips" role="group" aria-label="Retry multiplier">
-          <button type="button" class="chip" data-retry="1" aria-pressed="true">1× list price</button>
+          <button type="button" class="chip" data-retry="1" aria-pressed="true" data-i18n="r1">1× list price</button>
           <button type="button" class="chip" data-retry="1.5">1.5×</button>
           <button type="button" class="chip" data-retry="2">2×</button>
           <button type="button" class="chip" data-retry="3">3×</button>
         </div>
-        <p class="hint">A prompt that misses, a botched line or a rejected take still bills. Creators often need 1.5–3 tries per usable shot.</p>
+        <p class="hint" data-i18n="hint3">A prompt that misses, a botched line or a rejected take still bills. Creators often need 1.5–3 tries per usable shot.</p>
       </div>
 
       <div class="ctl">
-        <div class="lbl"><span>4 · Sort &amp; filter</span><small id="countEcho"></small></div>
+        <div class="lbl"><span data-i18n="l4">4 · Sort &amp; filter</span><small id="countEcho"></small></div>
         <div class="filters">
           <div class="fgroup">
-            <span>Origin</span>
+            <span data-i18n="fOrigin">Origin</span>
             <div class="seg" role="group" aria-label="Origin filter">
-              <button type="button" data-origin="all" aria-pressed="true">All</button>
-              <button type="button" data-origin="noncn" aria-pressed="false">Non-China only</button>
+              <button type="button" data-origin="all" aria-pressed="true" data-i18n="oAll">All</button>
+              <button type="button" data-origin="noncn" aria-pressed="false" data-i18n="oNon">Non-China only</button>
             </div>
           </div>
           <div class="fgroup">
-            <span>Buying route</span>
+            <span data-i18n="fRoute">Buying route</span>
             <div class="seg" role="group" aria-label="Route type filter">
-              <button type="button" data-type="all" aria-pressed="true">All</button>
-              <button type="button" data-type="api" aria-pressed="false">API only</button>
-              <button type="button" data-type="platform" aria-pressed="false">Subscriptions &amp; platforms</button>
+              <button type="button" data-type="all" aria-pressed="true" data-i18n="tAll">All</button>
+              <button type="button" data-type="api" aria-pressed="false" data-i18n="tApi">API only</button>
+              <button type="button" data-type="platform" aria-pressed="false" data-i18n="tSub">Subscriptions &amp; platforms</button>
             </div>
           </div>
           <div class="fgroup">
-            <span>Sort by</span>
+            <span data-i18n="fSort">Sort by</span>
             <select id="sortSel" aria-label="Sort">
-              <option value="usd">Cheapest $/sec first</option>
-              <option value="total">Lowest total cost for my length</option>
-              <option value="clip">Longest single clip first</option>
+              <option value="usd" data-i18n="s1">Cheapest $/sec first</option>
+              <option value="total" data-i18n="s2">Lowest total cost for my length</option>
+              <option value="clip" data-i18n="s3">Longest single clip first</option>
             </select>
           </div>
-          <label class="toggle"><input type="checkbox" id="audioOnly"> Native audio only</label>
+          <label class="toggle"><input type="checkbox" id="audioOnly"> <span data-i18n="audioOnly">Native audio only</span></label>
         </div>
       </div>
 
       <div class="ctl full">
         <div class="actions">
-          <div class="fx">Rates are public list prices on Dec 24, 2026, USD before tax. 1 USD = 1,338 KRW.</div>
+          <div class="fx" data-i18n="fxLine">Rates are public list prices on Dec 24, 2026, USD before tax. 1 USD = 1,338 KRW.</div>
           <div class="links">
             <span class="flash" id="flash">Link copied</span>
-            <button type="button" class="btn" id="resetBtn">Reset</button>
-            <button type="button" class="btn primary" id="copyBtn">Copy share link</button>
+            <button type="button" class="btn" id="resetBtn" data-i18n="reset">Reset</button>
+            <button type="button" class="btn primary" id="copyBtn" data-i18n="copy">Copy share link</button>
           </div>
         </div>
       </div>
@@ -427,38 +489,50 @@
 
   <div class="summary" aria-live="polite">
     <div class="stat">
-      <div class="k">Cheapest right now</div>
+      <div class="k" data-i18n="k1">Cheapest right now</div>
       <div class="v" id="sumCheap">—</div>
       <div class="s" id="sumCheapSub"></div>
     </div>
     <div class="stat">
-      <div class="k">Cheapest with native audio</div>
+      <div class="k" data-i18n="k2">Cheapest with native audio</div>
       <div class="v" id="sumAudio">—</div>
       <div class="s" id="sumAudioSub"></div>
     </div>
     <div class="stat">
-      <div class="k">Your length <span id="sumLenTag"></span></div>
+      <div class="k" data-i18n="k3">Your project <span id="sumLenTag"></span></div>
       <div class="v" id="sumRange">—</div>
-      <div class="s">cheapest → priciest route shown</div>
+      <div class="s" data-i18n="k3s">cheapest → priciest route shown</div>
     </div>
   </div>
 
   <div class="field" role="note">
     <div>
-      <span class="tag">Field report · user-reported estimate</span>
-      <div class="big">$50 → ~20 min <small>≈ $0.042/sec</small></div>
+      <span class="tag" data-i18n="fTag">Field report · user-reported estimate</span>
+      <div class="big" data-i18n="fBig">$50 → ~20 min <small>≈ $0.042/sec</small></div>
     </div>
-    <div class="txt">
+    <div class="txt" data-i18n="fTxt">
       <b>Muse Video 2 on Dropshot, Dec 23–24, 2026:</b> a creator topped up <b>$50 (25,000 credits)</b> and got about <b>20 minutes</b> of finished footage — roughly <b>half</b> Meta’s $0.08 list price. Dropshot’s published rate is $0.08/sec (40 credits/sec), which would be ~10.4 min for $50, so the gap is a promo, bonus or pack effect — <b>not an official price</b>. Treat your own credit balance as the source of truth; the table below ranks list prices only.
     </div>
   </div>
 
   <div class="res-head">
     <div>
-      <h2>Compare AI video routes</h2>
+      <h2 data-i18n="chartH">Cost at a glance</h2>
+      <div class="res-sub" id="chartSub">—</div>
+    </div>
+  </div>
+  <div class="chartcard" id="chartCard">
+    <div class="chart-leg" id="chartLeg"></div>
+    <div id="chart"></div>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+
+  <div class="res-head">
+    <div>
+      <h2 data-i18n="h2">Compare AI video routes</h2>
       <div class="res-sub" id="resSub">—</div>
     </div>
-    <div class="legend">
+    <div class="legend" data-i18n="legend">
       <span class="badge us">US</span> US / non-China model
       <span class="badge cn">CN</span> Chinese model
       <span class="badge audio">Audio</span> native sound
@@ -474,33 +548,34 @@
       <thead>
         <tr>
           <th>#</th>
-          <th>Model · provider · route</th>
-          <th>Specs</th>
-          <th class="num">$/sec</th>
+          <th data-i18n="th2">Model · provider · route</th>
+          <th data-i18n="th3">Specs</th>
+          <th class="num" data-i18n="th4">$/sec</th>
           <th class="num" id="thTotal">Cost for 10 min</th>
           <th class="num" id="thBudget">Minutes per $50</th>
-          <th>Source</th>
+          <th data-i18n="th7">Source</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
     </table>
-    <div class="empty" id="emptyMsg" hidden>No route matches these filters. Try “Origin: All” or turn off “Native audio only”.</div>
+    <div class="empty" id="emptyMsg" data-i18n="empty" hidden>No route matches these filters. Try “Origin: All” or turn off “Native audio only”.</div>
   </div>
+  <p class="aff-note" id="affNote" data-i18n="affNote" hidden>Some “Try it” links are affiliate links. If you sign up, the site owner may earn a commission at no extra cost to you. Prices and rankings are never affected.</p>
 
   <section class="block grid2">
     <div class="card">
-      <h3>What this calculator models</h3>
-      <ul>
+      <h3 data-i18n="c1h">What this calculator models</h3>
+      <ul data-i18n="c1">
         <li><b>List price per second</b> from each provider’s own pricing page on <b>Dec 24, 2026</b>, at the listed resolution and with audio when the model generates it.</li>
-        <li><b>Whole clips.</b> If a model caps clips at 8 seconds and you need 10 minutes, the total bills 75 × 8 s clips. No pro-rated seconds.</li>
+        <li><b>Whole clips.</b> If a model caps clips at 8 seconds and you need 10 minutes, the total bills 75 × 8 s clips. No pro-rated seconds. Several videos round up one by one.</li>
         <li><b>Retry multiplier</b> ×1, ×1.5, ×2 or ×3 on every second generated — the cost of takes that don’t make the cut.</li>
         <li><b>Subscription rows</b> divide the plan price by its monthly credits, then multiply by the credits a second of that model burns. They assume every credit is spent on video.</li>
-        <li><b>Budget mode</b> flips it around: your budget ÷ effective $/sec ÷ 60 = finished minutes, in the last column.</li>
+        <li><b>Budget mode</b> flips it around: your budget ÷ effective $/sec ÷ 60 = finished minutes, in the budget column.</li>
       </ul>
     </div>
     <div class="card">
-      <h3>What it leaves out</h3>
-      <ul>
+      <h3 data-i18n="c2h">What it leaves out</h3>
+      <ul data-i18n="c2">
         <li><b>Failed or rejected generations.</b> Policies differ: Google only bills successful videos; Dropshot refunds failed jobs automatically; others bill every request. Retry multiplier is your buffer.</li>
         <li><b>Prompt, audio and edit rework.</b> Re-generating a line of dialogue, re-doing a continuation or reworking audio can double or triple real cost — that is the 1.5×–3× range.</li>
         <li><b>Silent models still need sound.</b> Runway Gen-4.5, Gen-4 Turbo and Luma Ray3.2 output no audio: budget voice, music and effects separately.</li>
@@ -513,36 +588,36 @@
   </section>
 
   <section class="block">
-    <h2 style="margin-bottom:10px">Questions people ask</h2>
+    <h2 style="margin-bottom:10px" data-i18n="faqH">Questions people ask</h2>
     <details class="faq" open>
-      <summary>Why is Meta Muse Video 2 suddenly everywhere?</summary>
-      <div class="a">Meta released Muse Video 2 (and Muse Image 2) on Dec 16, 2026. It makes 4–30 second 720p clips with matching dialogue and sound, accepts up to 20 reference images plus reference videos and audio, and went straight to #1 on LMArena’s text-to-video and image-to-video boards. Its $0.08/sec list price makes a typical clip $0.80 on LMArena, against about $2.53–$3.79 for ByteDance Seedance 2.6 — up to four times cheaper. It is sold directly through Meta’s Model API and hosted at the same rate by Runway, fal.ai, OpenRouter, Krea and WaveSpeed; Dropshot carries it at $0.08/sec too.</div>
+      <summary data-i18n="q1">Why is Meta Muse Video 2 suddenly everywhere?</summary>
+      <div class="a" data-i18n="a1">Meta released Muse Video 2 (and Muse Image 2) on Dec 16, 2026. It makes 4–30 second 720p clips with matching dialogue and sound, accepts up to 20 reference images plus reference videos and audio, and went straight to #1 on LMArena’s text-to-video and image-to-video boards. Its $0.08/sec list price makes a typical clip $0.80 on LMArena, against about $2.53–$3.79 for ByteDance Seedance 2.6 — up to four times cheaper. It is sold directly through Meta’s Model API and hosted at the same rate by Runway, fal.ai, OpenRouter, Krea and WaveSpeed; Dropshot carries it at $0.08/sec too.</div>
     </details>
     <details class="faq">
-      <summary>Where does the Dropshot $0.042/sec number come from?</summary>
-      <div class="a">It is a field report, not a price list. Dropshot charges zero markup and sells credits at $0.002 each (the listed $0.004 is shown at 50% off), so Muse Video 2 at $0.08/sec is 40 credits/sec. A creator who spent $50 for 25,000 credits on Dec 23–24, 2026 reported generating about 20 minutes of footage from that balance, which works out to about $0.042 per second. That is an observed result from one account, so it is shown separately and never mixed into the ranked list prices.</div>
+      <summary data-i18n="q2">Where does the Dropshot $0.042/sec number come from?</summary>
+      <div class="a" data-i18n="a2">It is a field report, not a price list. Dropshot charges zero markup and sells credits at $0.002 each (the listed $0.004 is shown at 50% off), so Muse Video 2 at $0.08/sec is 40 credits/sec. A creator who spent $50 for 25,000 credits on Dec 23–24, 2026 reported generating about 20 minutes of footage from that balance, which works out to about $0.042 per second. That is an observed result from one account, so it is shown separately and never mixed into the ranked list prices.</div>
     </details>
     <details class="faq">
-      <summary>What happened to Veo on the Gemini API — and to Sora?</summary>
-      <div class="a">Veo 3.1 preview IDs were retired from the Gemini API on Oct 22, 2026. Veo 3.1, Veo 3.1 Fast and Veo 3.1 Lite remain available on Google Cloud’s enterprise platform at $0.40, $0.10 and $0.05 per second with audio at 720p; the Gemini API replacement is Gemini Omni 1.2 Flash, billed by tokens at about $0.07/sec at 720p. OpenAI’s Sora went the other way: the app shut on Apr 26, 2026 and the sora-2 / sora-2-pro API shut on Sep 24, 2026, with no replacement. Its last list prices ($0.10–$0.70/sec) are kept here in grey for reference only.</div>
+      <summary data-i18n="q3">What happened to Veo on the Gemini API — and to Sora?</summary>
+      <div class="a" data-i18n="a3">Veo 3.1 preview IDs were retired from the Gemini API on Oct 22, 2026. Veo 3.1, Veo 3.1 Fast and Veo 3.1 Lite remain available on Google Cloud’s enterprise platform at $0.40, $0.10 and $0.05 per second with audio at 720p; the Gemini API replacement is Gemini Omni 1.2 Flash, billed by tokens at about $0.07/sec at 720p. OpenAI’s Sora went the other way: the app shut on Apr 26, 2026 and the sora-2 / sora-2-pro API shut on Sep 24, 2026, with no replacement. Its last list prices ($0.10–$0.70/sec) are kept here in grey for reference only.</div>
     </details>
     <details class="faq">
-      <summary>Subscription or API — which column should I trust?</summary>
-      <div class="a">API rows are pay-as-you-go list prices, so they are exact. Subscription rows (Google Flow, Runway Max, Luma Plus, Pika Starter, Kling Pro, Dropshot Ultra) are normalised: plan price ÷ monthly credits × credits per second. They are real only if you use every credit before it resets, and plans bundle things besides video (storage, YouTube Premium, stock footage). If you are unsure how much you will generate, the API or a credit top-up is the safer comparison.</div>
+      <summary data-i18n="q4">Subscription or API — which column should I trust?</summary>
+      <div class="a" data-i18n="a4">API rows are pay-as-you-go list prices, so they are exact. Subscription rows (Google Flow, Runway Max, Luma Plus, Pika Starter, Kling Pro, Dropshot Ultra) are normalised: plan price ÷ monthly credits × credits per second. They are real only if you use every credit before it resets, and plans bundle things besides video (storage, YouTube Premium, stock footage). If you are unsure how much you will generate, the API or a credit top-up is the safer comparison.</div>
     </details>
     <details class="faq">
-      <summary>Why does the table show Chinese models if I can filter them out?</summary>
-      <div class="a">So the comparison stays honest. Kling 4.0, MiniMax H3 and Alibaba Wan 3.0 are among the cheapest per second and some of them include native audio; each carries a red CN badge so the origin is never hidden. Switch <b>Origin</b> to <b>Non-China only</b> to rank just US models, or keep All and see exactly what the gap is.</div>
+      <summary data-i18n="q5">Why does the table show Chinese models if I can filter them out?</summary>
+      <div class="a" data-i18n="a5">So the comparison stays honest. Kling 4.0, MiniMax H3 and Alibaba Wan 3.0 are among the cheapest per second and some of them include native audio; each carries a red CN badge so the origin is never hidden. Switch <b>Origin</b> to <b>Non-China only</b> to rank just US models, or keep All and see exactly what the gap is.</div>
     </details>
     <details class="faq">
-      <summary>Is anything about my input stored?</summary>
-      <div class="a">No. This is one HTML file with no analytics, no cookies, no fonts or scripts loaded from other servers and no sign-up. The settings you choose stay in the address bar of your share link — duration, budget, currency, filters, sort and retry multiplier — and everything else is computed in your browser.</div>
+      <summary data-i18n="q6">Is anything about my input stored?</summary>
+      <div class="a" data-i18n="a6">No. This is one HTML file with no analytics, no cookies, no fonts or scripts loaded from other servers and no sign-up. The settings you choose stay in the address bar of your share link — duration, budget, currency, language, filters, sort and retry multiplier — and everything else is computed in your browser.</div>
     </details>
   </section>
 
   <section class="block">
     <div class="card">
-      <h3>Sources — read Dec 24, 2026</h3>
+      <h3 data-i18n="srcH">Sources — read Dec 24, 2026</h3>
       <ul class="sources">
         <li>Meta — Muse Video 2 <span class="u">https://dev.meta.ai/models/muse-video</span></li>
         <li>Runway Dev API pricing <span class="u">https://docs.dev.runwayml.com/guides/pricing/</span> · Runway plans <span class="u">https://runway.com/pricing</span></li>
@@ -555,14 +630,28 @@
         <li>Kling API pricing <span class="u">https://kling.ai/dev/pricing</span> · Kling plans <span class="u">https://kling.ai/app/membership/membership-plans</span></li>
         <li>MiniMax API pricing <span class="u">https://platform.minimax.io/docs/pricing/overview</span></li>
         <li>Alibaba Cloud Model Studio — Wan 3.0 <span class="u">https://www.alibabacloud.com/help/en/model-studio/wan3-0-video</span></li>
-        <li>KRW reference rate: Korea FX broker base rate, Dec 24, 2026 — 1,338.20 KRW per USD</li>
+        <li data-i18n="srcFx">KRW reference rate: Korea FX broker base rate, Dec 24, 2026 — 1,338.20 KRW per USD</li>
       </ul>
     </div>
   </section>
 
+  <aside class="xl" aria-label="Related free tools">
+    <svg class="xl-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#4f46e5"/><rect x="18" y="24" width="7" height="20" rx="2" fill="#fff"/><rect x="29" y="30" width="7" height="14" rx="2" fill="#fff" opacity=".85"/><rect x="40" y="20" width="7" height="24" rx="2" fill="#fff" opacity=".7"/></svg>
+    <div class="xl-body">
+      <span class="xl-k" data-i18n="xlK">Next step · KeepRate</span>
+      <span class="xl-t" data-i18n="xlT">Selling what you made? See what you keep.</span>
+      <span class="xl-p" data-i18n="xlP">Real fees at Creem, Paddle, Stripe and Gumroad compared, with VAT counted in.</span>
+    </div>
+    <a class="xl-cta" href="https://rjansrh-lee.github.io/creator-fee-calculator/" data-i18n="xlC">Compare seller fees</a>
+    <div class="xl-more">
+      <a href="https://rjansrh-lee.github.io/break-even-calculator/" data-i18n="xlB">Find your break-even point</a>
+      <a href="https://rjansrh-lee.github.io/tools/" data-i18n="xlA">See all free tools</a>
+    </div>
+  </aside>
+
   <footer>
-    <div><b>ClipRate</b> — AI video cost calculator · list prices verified Dec 24, 2026 · no tracking, no signup</div>
-    <div>Found a wrong rate? Tell <a href="https://x.com/smixdown3">@smixdown3</a> and it gets fixed.</div>
+    <div data-i18n="foot1"><b>ClipRate</b> — AI video cost calculator · list prices verified Dec 24, 2026 · no tracking, no signup</div>
+    <div data-i18n="foot2">Found a wrong rate? Tell <a href="https://x.com/smixdown3">@smixdown3</a> and it gets fixed.</div>
   </footer>
 
 </main>
@@ -577,139 +666,437 @@
   const VERIFIED = "Dec 24, 2026";
 
   // Each row: provider, model, route, origin, res, audio(true|false|null), maxClip(sec|null), type(api|platform|retired),
-  // usd (list price per second), basis (how usd was obtained), source, sourceName, notes
+  // usd (list price per second), basis (how usd was obtained), source, sourceName, notes, affiliateUrl
+  //
+  // PRICES: usd, basis, notes and source are kept exactly as verified on VERIFIED. Never estimate or fill them in from memory.
+  //   To change one: open its `source` page, copy the listed price, update basis + notes (EN here, KO/JA in T_ROUTES), then VERIFIED.
+  //   To add a route: leave it out of ROUTES until its official price page exists. Do not ship a placeholder price.
+  // AFFILIATE: `source` is always the official, non-affiliate price page. Put a referral link in `affiliateUrl` only.
+  //   affiliateUrl:"" shows nothing. affiliateUrl:"https://PARTNER-LINK-HERE" adds a labelled "Try it" link with
+  //   rel="sponsored nofollow noopener" and turns on the disclosure under the table. Only https:// is accepted. Ranking ignores it.
   const ROUTES = [
     { id:"muse2-meta", provider:"Meta", model:"Muse Video 2", route:"Meta Model API (direct)", origin:"US", res:"720p", audio:true, maxClip:30, type:"api", usd:0.08,
       basis:"$0.08 per second, video with audio",
       source:"https://dev.meta.ai/models/muse-video", sourceName:"Meta · Muse Video 2",
-      notes:"Released Dec 16, 2026. 4–30s clips, 24 fps, matching dialogue & sound; refs: 20 images, 5 videos, 5 audio. Edits and continuations also bill input video at $0.08/s. Same $0.08 list rate at Runway Dev API, fal.ai, OpenRouter, Krea and WaveSpeed." },
+      notes:"Released Dec 16, 2026. 4–30s clips, 24 fps, matching dialogue & sound; refs: 20 images, 5 videos, 5 audio. Edits and continuations also bill input video at $0.08/s. Same $0.08 list rate at Runway Dev API, fal.ai, OpenRouter, Krea and WaveSpeed.",
+      affiliateUrl:"" },
 
     { id:"muse2-runway-api", provider:"Runway (hosts Meta’s model)", model:"Muse Video 2", route:"Runway Dev API", origin:"US", res:"720p", audio:true, maxClip:30, type:"api", usd:0.08,
       basis:"8 credits/s × $0.01 per credit",
       source:"https://docs.dev.runwayml.com/guides/pricing/", sourceName:"Runway Dev API pricing",
-      notes:"Reference videos and audio clips included at no extra charge since Dec 22, 2026. API credits are prepaid at $0.01 and separate from Runway plan credits." },
+      notes:"Reference videos and audio clips included at no extra charge since Dec 22, 2026. API credits are prepaid at $0.01 and separate from Runway plan credits.",
+      affiliateUrl:"" },
 
     { id:"muse2-dropshot-topup", provider:"Dropshot — US aggregator", model:"Muse Video 2", route:"Dropshot credit top-up", origin:"US", res:"720p", audio:true, maxClip:30, type:"platform", usd:0.08,
       basis:"$0.08/s posted = 40 credits/s × $0.002 per top-up credit",
       source:"https://aistudio.dropshot.io/pricing", sourceName:"Dropshot pricing",
-      notes:"Zero-markup US platform (Burlingame, CA). $50 buys 25,000 credits → 625 s (≈10.4 min) at list; top-ups last 365 days; new accounts get 300 free credits. Failed jobs are refunded automatically. See the field report above for the observed ~$0.042/s." },
+      notes:"Zero-markup US platform (Burlingame, CA). $50 buys 25,000 credits → 625 s (≈10.4 min) at list; top-ups last 365 days; new accounts get 300 free credits. Failed jobs are refunded automatically. See the field report above for the observed ~$0.042/s.",
+      affiliateUrl:"" },
 
     { id:"muse2-dropshot-ultra", provider:"Dropshot — US aggregator", model:"Muse Video 2", route:"Dropshot Ultra (annual)", origin:"US", res:"720p", audio:true, maxClip:30, type:"platform", usd:0.048,
       basis:"$792/yr ÷ 660,000 credits/yr × 40 credits/s",
       source:"https://aistudio.dropshot.io/pricing/compare", sourceName:"Dropshot price comparison",
-      notes:"Assumes every credit is spent on Muse Video 2. Ultra monthly is $99 (55,000 credits → $0.072/s). Subscription credits reset monthly; unused credits do not roll over." },
+      notes:"Assumes every credit is spent on Muse Video 2. Ultra monthly is $99 (55,000 credits → $0.072/s). Subscription credits reset monthly; unused credits do not roll over.",
+      affiliateUrl:"" },
 
     { id:"omni12-gemini-api", provider:"Google", model:"Gemini Omni 1.2 Flash", route:"Gemini API", origin:"US", res:"720p", audio:true, maxClip:15, type:"api", usd:0.07,
       basis:"5,792 video tokens/s × $12 / 1M output tokens ≈ $0.0695/s",
       source:"https://ai.google.dev/gemini-api/docs/pricing", sourceName:"Gemini API pricing",
-      notes:"360p ≈ $0.023/s · 1080p ≈ $0.104/s · 4K ≈ $0.209/s. Up to 15 s, native audio always on, text/image/video in. This is the model that replaced Veo on the Gemini API." },
+      notes:"360p ≈ $0.023/s · 1080p ≈ $0.104/s · 4K ≈ $0.209/s. Up to 15 s, native audio always on, text/image/video in. This is the model that replaced Veo on the Gemini API.",
+      affiliateUrl:"" },
 
     { id:"veo31-cloud", provider:"Google", model:"Veo 3.1", route:"Google Cloud (Vertex AI platform)", origin:"US", res:"720p", audio:true, maxClip:8, type:"api", usd:0.40,
       basis:"$0.40/s with audio at 720p/1080p ($0.60/s 4K; $0.20/s video-only)",
       source:"https://cloud.google.com/vertex-ai/generative-ai/pricing", sourceName:"Google Cloud generative AI pricing",
-      notes:"4, 6 or 8 s clips only. Retired from the Gemini API on Oct 22, 2026; now on Google Cloud with per-project quota. Turning audio off roughly halves the price." },
+      notes:"4, 6 or 8 s clips only. Retired from the Gemini API on Oct 22, 2026; now on Google Cloud with per-project quota. Turning audio off roughly halves the price.",
+      affiliateUrl:"" },
 
     { id:"veo31-fast-cloud", provider:"Google", model:"Veo 3.1 Fast", route:"Google Cloud (Vertex AI platform)", origin:"US", res:"720p", audio:true, maxClip:8, type:"api", usd:0.10,
       basis:"$0.10/s with audio at 720p ($0.12/s 1080p; $0.08/s 720p video-only)",
       source:"https://cloud.google.com/vertex-ai/generative-ai/pricing", sourceName:"Google Cloud generative AI pricing",
-      notes:"Same 4/6/8 s clips. The model page lists 720p and 1080p outputs. 1080p clips must be 8 s." },
+      notes:"Same 4/6/8 s clips. The model page lists 720p and 1080p outputs. 1080p clips must be 8 s.",
+      affiliateUrl:"" },
 
     { id:"veo31-lite-cloud", provider:"Google", model:"Veo 3.1 Lite", route:"Google Cloud (Vertex AI platform)", origin:"US", res:"720p", audio:true, maxClip:8, type:"api", usd:0.05,
       basis:"$0.05/s with audio at 720p ($0.08/s 1080p)",
       source:"https://cloud.google.com/vertex-ai/generative-ai/pricing", sourceName:"Google Cloud generative AI pricing",
-      notes:"Preview tier; no reference images; 4/6/8 s in 720p. Cheapest Google Cloud route." },
+      notes:"Preview tier; no reference images; 4/6/8 s in 720p. Cheapest Google Cloud route.",
+      affiliateUrl:"" },
 
     { id:"flow-pro-omni", provider:"Google", model:"Gemini Omni 1.2 Flash", route:"Google Flow — Google AI Pro", origin:"US", res:"720p", audio:true, maxClip:15, type:"platform", usd:0.06,
       basis:"3 credits/s × $0.02 per Flow credit ($19.99/mo ÷ 1,000 credits)",
       source:"https://support.google.com/flow/answer/16526234", sourceName:"Google Flow credits help",
-      notes:"720p is 3 credits/s for the first 10 s and 6 credits/s for 11–15 s (subscribers only); 360p is 1 credit/s. Every account also gets 50 free Flow credits a day. Ultra 20x ($199.99, 25,000 credits) → $0.024/s." },
+      notes:"720p is 3 credits/s for the first 10 s and 6 credits/s for 11–15 s (subscribers only); 360p is 1 credit/s. Every account also gets 50 free Flow credits a day. Ultra 20x ($199.99, 25,000 credits) → $0.024/s.",
+      affiliateUrl:"" },
 
     { id:"flow-pro-veo-lite", provider:"Google", model:"Veo 3.1 Lite", route:"Google Flow — Google AI Pro", origin:"US", res:"720p", audio:true, maxClip:8, type:"platform", usd:0.025,
       basis:"10 credits per 4/6/8 s clip × $0.02 = $0.20 per 8 s clip → $0.025/s",
       source:"https://support.google.com/flow/answer/16526234", sourceName:"Google Flow credits help",
-      notes:"Flat per-clip price, so an 8 s clip gives the lowest $/s. On Google AI Ultra it is 5 credits/clip → ≈ $0.008/s (Ultra 5x) or ≈ $0.005/s (Ultra 20x)." },
+      notes:"Flat per-clip price, so an 8 s clip gives the lowest $/s. On Google AI Ultra it is 5 credits/clip → ≈ $0.008/s (Ultra 5x) or ≈ $0.005/s (Ultra 20x).",
+      affiliateUrl:"" },
 
     { id:"runway-gen45-api", provider:"Runway", model:"Gen-4.5", route:"Runway Dev API", origin:"US", res:"720p", audio:false, maxClip:10, type:"api", usd:0.12,
       basis:"12 credits/s × $0.01 per credit",
       source:"https://docs.dev.runwayml.com/guides/pricing/", sourceName:"Runway Dev API pricing",
-      notes:"720p, 2–10 s, 24/25 fps. Silent — Gen-4.5 has no native audio. HDR/ProRes outputs add 5–40 credits/s on top." },
+      notes:"720p, 2–10 s, 24/25 fps. Silent — Gen-4.5 has no native audio. HDR/ProRes outputs add 5–40 credits/s on top.",
+      affiliateUrl:"" },
 
     { id:"runway-gen4turbo-api", provider:"Runway", model:"Gen-4 Turbo", route:"Runway Dev API", origin:"US", res:"720p", audio:false, maxClip:10, type:"api", usd:0.05,
       basis:"5 credits/s × $0.01 per credit",
       source:"https://docs.dev.runwayml.com/guides/pricing/", sourceName:"Runway Dev API pricing",
-      notes:"Image-to-video (needs an input image). Silent. On Runway web plans the app rate works out to ~6 credits/s." },
+      notes:"Image-to-video (needs an input image). Silent. On Runway web plans the app rate works out to ~6 credits/s.",
+      affiliateUrl:"" },
 
     { id:"runway-gen45-max", provider:"Runway", model:"Gen-4.5", route:"Runway Max (annual)", origin:"US", res:"720p", audio:false, maxClip:10, type:"platform", usd:0.096,
       basis:"$76/mo × 12 ÷ 114,000 credits/yr × 12 credits/s",
       source:"https://runway.com/pricing", sourceName:"Runway plans",
-      notes:"Pro annual ($28/mo, 2,250 credits → $0.0124/credit) = $0.149/s; Standard annual ($12/mo, 625 credits) = $0.230/s. Monthly prices are higher. Max rolls over 1 month of unused credits." },
+      notes:"Pro annual ($28/mo, 2,250 credits → $0.0124/credit) = $0.149/s; Standard annual ($12/mo, 625 credits) = $0.230/s. Monthly prices are higher. Max rolls over 1 month of unused credits.",
+      affiliateUrl:"" },
 
     { id:"openai-sora2", provider:"OpenAI", model:"Sora 2", route:"OpenAI Videos API — retired", origin:"US", res:"720p", audio:true, maxClip:null, type:"retired", usd:0.10,
       basis:"last list price $0.10/s at 720p; sora-2-pro $0.30/s 720p · $0.50/s 1024p · $0.70/s 1080p",
       source:"https://platform.openai.com/docs/deprecations", sourceName:"OpenAI API deprecations",
-      notes:"Discontinued: Sora app shut Apr 26, 2026; sora-2 and sora-2-pro API endpoints shut Sep 24, 2026 with no successor. Removed from ChatGPT Plus/Pro on Apr 26, 2026. Shown for reference only — excluded from rankings." },
+      notes:"Discontinued: Sora app shut Apr 26, 2026; sora-2 and sora-2-pro API endpoints shut Sep 24, 2026 with no successor. Removed from ChatGPT Plus/Pro on Apr 26, 2026. Shown for reference only — excluded from rankings.",
+      affiliateUrl:"" },
 
     { id:"luma-ray32-api", provider:"Luma AI", model:"Ray3.2", route:"Luma API", origin:"US", res:"720p", audio:false, maxClip:10, type:"api", usd:0.06,
       basis:"100 credits per 5 s (20 credits/s) × $0.003 per credit",
       source:"https://lumalabs.ai/api", sourceName:"Luma API pricing",
-      notes:"540p $0.03/s · 1080p $0.24/s. The API prices a 10 s clip at 3× the 5 s clip, so 5 s pieces are cheaper per second. No native audio; HDR is 2× and HDR+EXR 3×." },
+      notes:"540p $0.03/s · 1080p $0.24/s. The API prices a 10 s clip at 3× the 5 s clip, so 5 s pieces are cheaper per second. No native audio; HDR is 2× and HDR+EXR 3×.",
+      affiliateUrl:"" },
 
     { id:"luma-ray32-plus", provider:"Luma AI", model:"Ray3.2", route:"Dream Machine Plus (annual)", origin:"US", res:"720p", audio:false, maxClip:10, type:"platform", usd:0.05,
       basis:"$25/mo (billed $300/yr) ÷ 10,000 credits × 20 credits/s",
       source:"https://lumalabs.ai/pricing", sourceName:"Luma plans & pricing",
-      notes:"Monthly Plus is $30 ($0.003/credit → $0.06/s, same as API). Pro annual ($75/mo, 40,000 credits) = $0.0375/s; Ultra annual ($250/mo, 150,000) = $0.033/s. No free plan; monthly credits don’t roll over." },
+      notes:"Monthly Plus is $30 ($0.003/credit → $0.06/s, same as API). Pro annual ($75/mo, 40,000 credits) = $0.0375/s; Ultra annual ($250/mo, 150,000) = $0.033/s. No free plan; monthly credits don’t roll over.",
+      affiliateUrl:"" },
 
     { id:"pika-25-starter", provider:"Pika", model:"Pika 2.5", route:"Pika Starter (monthly)", origin:"US", res:"720p", audio:null, maxClip:null, type:"platform", usd:0.0667,
       basis:"20 credits per 5 s 720p clip (4 credits/s) × $0.01667/credit ($10 ÷ 600 credits)",
       source:"https://pika.art/pricing", sourceName:"Pika pricing",
-      notes:"Multi-model app on one credit balance (also runs Seedance 2.5, Kling 4.0, Wan 3.0, Veo). Creator $35 (2,600 credits) → $0.054/s; Fancy $95 (8,550 credits) → $0.044/s; annual −20%. Top-ups: 60 credits per $1. Audio not stated for Pika 2.5." },
+      notes:"Multi-model app on one credit balance (also runs Seedance 2.5, Kling 4.0, Wan 3.0, Veo). Creator $35 (2,600 credits) → $0.054/s; Fancy $95 (8,550 credits) → $0.044/s; annual −20%. Top-ups: 60 credits per $1. Audio not stated for Pika 2.5.",
+      affiliateUrl:"" },
 
     { id:"kling-40-api", provider:"Kuaishou — Kling AI", model:"Kling 4.0", route:"Kling API (direct)", origin:"CN", res:"720p", audio:true, maxClip:30, type:"api", usd:0.157,
       basis:"1.0 unit/s × $0.157 per unit (720p, no input video)",
       source:"https://kling.ai/dev/pricing", sourceName:"Kling API pricing",
-      notes:"Includes native stereo audio. With an input video the rate drops to 0.6 units/s but billed seconds double. 1080p $0.235/s · 4K $0.549/s. Kling 4.5 Preview: 480p draft $0.066/s, 1080p $0.246/s. Also $0.157/s at 720p on fal.ai." },
+      notes:"Includes native stereo audio. With an input video the rate drops to 0.6 units/s but billed seconds double. 1080p $0.235/s · 4K $0.549/s. Kling 4.5 Preview: 480p draft $0.066/s, 1080p $0.246/s. Also $0.157/s at 720p on fal.ai.",
+      affiliateUrl:"" },
 
     { id:"kling-40-flash-api", provider:"Kuaishou — Kling AI", model:"Kling 4.0 Flash", route:"Kling API (direct)", origin:"CN", res:"720p", audio:null, maxClip:20, type:"api", usd:0.094,
       basis:"0.6 units/s × $0.157 per unit",
       source:"https://kling.ai/dev/pricing", sourceName:"Kling API pricing",
-      notes:"Cheaper, faster 720p tier, up to ~20 s. Audio not stated for Flash." },
+      notes:"Cheaper, faster 720p tier, up to ~20 s. Audio not stated for Flash.",
+      affiliateUrl:"" },
 
     { id:"kling-40-pro", provider:"Kuaishou — Kling AI", model:"Kling 4.0", route:"Kling Pro plan (monthly list)", origin:"CN", res:"720p", audio:true, maxClip:30, type:"platform", usd:0.123,
       basis:"10 credits/s × $0.01233/credit ($37/mo ÷ 3,000 credits)",
       source:"https://kling.ai/app/membership/membership-plans", sourceName:"Kling membership plans",
-      notes:"Kling 4.0 needs Pro or above. Premier monthly ($92, 8,000 credits → $0.0115) = $0.115/s; Ultra ($180, 26,000 credits → $0.0069) = $0.069/s. Yearly ≈34% off; first month $25.99. Credits per second read from the app’s generate button." },
+      notes:"Kling 4.0 needs Pro or above. Premier monthly ($92, 8,000 credits → $0.0115) = $0.115/s; Ultra ($180, 26,000 credits → $0.0069) = $0.069/s. Yearly ≈34% off; first month $25.99. Credits per second read from the app’s generate button.",
+      affiliateUrl:"" },
 
     { id:"minimax-h3", provider:"MiniMax", model:"MiniMax H3 (Hailuo 3)", route:"MiniMax API", origin:"CN", res:"768p", audio:true, maxClip:15, type:"api", usd:0.08,
       basis:"$0.08 per output second at 768p",
       source:"https://platform.minimax.io/docs/pricing/overview", sourceName:"MiniMax API pricing",
-      notes:"2K $0.13/s. 4–15 s at 24 fps with native 32 kHz stereo audio (dialogue in 11+ languages). First 5 reference images free, then $0.04 each; reference video billed at input length." },
+      notes:"2K $0.13/s. 4–15 s at 24 fps with native 32 kHz stereo audio (dialogue in 11+ languages). First 5 reference images free, then $0.04 each; reference video billed at input length.",
+      affiliateUrl:"" },
 
     { id:"minimax-h3-highspeed", provider:"MiniMax", model:"MiniMax H3 Highspeed", route:"MiniMax API", origin:"CN", res:"768p", audio:true, maxClip:15, type:"api", usd:0.06,
       basis:"$0.06/s at 768p (480p $0.04/s)",
       source:"https://platform.minimax.io/docs/pricing/overview", sourceName:"MiniMax API pricing",
-      notes:"Faster, cheaper H3 tier for everyday generation; same omni-modal inputs and native audio." },
+      notes:"Faster, cheaper H3 tier for everyday generation; same omni-modal inputs and native audio.",
+      affiliateUrl:"" },
 
     { id:"minimax-h3-lite", provider:"MiniMax", model:"MiniMax H3 Lite", route:"MiniMax API", origin:"CN", res:"480p", audio:true, maxClip:15, type:"api", usd:0.025,
       basis:"$0.025/s at 480p (768p $0.04/s)",
       source:"https://platform.minimax.io/docs/pricing/overview", sourceName:"MiniMax API pricing",
-      notes:"Lowest H3 tier for batch and exploration. Output is 480p — not a like-for-like swap for 1080p rows." },
+      notes:"Lowest H3 tier for batch and exploration. Output is 480p — not a like-for-like swap for 1080p rows.",
+      affiliateUrl:"" },
 
     { id:"minimax-hailuo23-fast", provider:"MiniMax", model:"Hailuo 2.3 Fast", route:"MiniMax API (legacy)", origin:"CN", res:"768p", audio:null, maxClip:10, type:"api", usd:0.0317,
       basis:"$0.19 per 6 s 768p clip → $0.0317/s ($0.32 per 10 s clip)",
       source:"https://platform.minimax.io/docs/pricing/overview", sourceName:"MiniMax API pricing",
-      notes:"Legacy model priced per clip, not per second; 1080p 6 s is $0.33 ($0.055/s). Hailuo 2.3 (higher quality) is $0.28 per 6 s → $0.0467/s. Audio not stated." },
+      notes:"Legacy model priced per clip, not per second; 1080p 6 s is $0.33 ($0.055/s). Hailuo 2.3 (higher quality) is $0.28 per 6 s → $0.0467/s. Audio not stated.",
+      affiliateUrl:"" },
 
     { id:"wan-30-cloud", provider:"Alibaba Cloud", model:"Wan 3.0", route:"Alibaba Cloud Model Studio", origin:"CN", res:"720p", audio:true, maxClip:30, type:"api", usd:0.0825,
       basis:"$0.082513/s at 720p (Global deployment); 480p $0.0413/s · 1080p $0.165/s",
       source:"https://www.alibabacloud.com/help/en/model-studio/wan3-0-video", sourceName:"Alibaba Cloud · Wan 3.0",
-      notes:"The Singapore ‘International’ endpoint lists $0.10/s at 720p. 2–30 s; audio on by default; input video seconds are billed too (input + output)." }
+      notes:"The Singapore ‘International’ endpoint lists $0.10/s at 720p. 2–30 s; audio on by default; input video seconds are billed too (input + output).",
+      affiliateUrl:"" }
   ];
 
-  const DEFAULTS = { dur:10, budgetUSD:50, cur:"USD", origin:"all", type:"all", sort:"usd", retry:1, audioOnly:false };
-  const state = Object.assign({}, DEFAULTS);
+  /* ---------- languages ----------
+     English static copy lives in the HTML (elements with data-i18n) and is captured on load.
+     KO / JA below must carry the same figures as the English text. When a price changes, change all three. */
+  const T_DYN = {
+    en: {
+      min:" min", sec:" s", videos:"videos",
+      live:(a,b)=>a + " of " + b + " live routes",
+      showing:n=>"Showing " + n + " live route" + (n === 1 ? "" : "s"),
+      nonCn:"non-China only", allOrigins:"all origins", nativeAudio:"native audio", apiOnly:"API only", subs:"subscriptions & platforms",
+      sortUsd:"sorted by $/sec", sortTotal:p=>"sorted by total for " + p, sortClip:"sorted by longest clip",
+      costFor:p=>"Cost for " + p, minPer:b=>"Minutes per " + b,
+      plan:"plan credits", payg:"pay-as-you-go API", forP:(m,p)=>m + " for " + p, retries:r=>" (×" + r + " retries)",
+      noAudio:"no native-audio route in this filter",
+      audio:"Audio", silent:"Silent", audioNa:"Audio n/a", clip:s=>"≤ " + s + "s clip", clipNa:"clip length n/a",
+      clips:(n,s)=>n.toLocaleString("en-US") + " × " + s + "s clips",
+      historical:"historical", list:"list price", how:"How $/sec is worked out:", retired:"Retired",
+      pricing:"Pricing ↗", tryIt:"Try it ↗", affiliate:"affiliate link",
+      cnTitle:"Chinese model", usTitle:"US / non-China model", cheapest:"Cheapest in this view",
+      perSec:"$ / sec", copied:"Link copied", copyThis:"Copy this link: ",
+      legUs:"US / non-China model", legCn:"Chinese model", legRetry:r=>"lighter part = extra cost of ×" + r + " retries",
+      chartSub:p=>"Total for " + p, chartAria:(p,a,b)=>"Bar chart: total cost for " + p + " by route, from " + a + " to " + b + ". The table below lists the same values.",
+      tipList:"List price", tipRetry:"Retries", tipTotal:"Total", tipBudget:b=>b + " buys"
+    },
+    ko: {
+      title:"AI 영상 비용 계산기: 모델별 초당 단가 비교 (2026년 12월)",
+      min:"분", sec:"초", videos:"편",
+      live:(a,b)=>"현재 판매 중 " + b + "개 중 " + a + "개",
+      showing:n=>"판매 중인 경로 " + n + "개 표시",
+      nonCn:"비중국 모델만", allOrigins:"전체 국가", nativeAudio:"자체 오디오", apiOnly:"API만", subs:"구독·플랫폼",
+      sortUsd:"초당 단가순", sortTotal:p=>p + " 총비용순", sortClip:"긴 클립순",
+      costFor:p=>p + " 비용", minPer:b=>b + "로 만드는 분량",
+      plan:"구독 크레딧", payg:"종량제 API", forP:(m,p)=>p + "에 " + m, retries:r=>" (재시도 ×" + r + ")",
+      noAudio:"이 필터에는 자체 오디오 경로가 없습니다",
+      audio:"오디오", silent:"무음", audioNa:"오디오 미표기", clip:s=>"클립 ≤ " + s + "초", clipNa:"클립 길이 미표기",
+      clips:(n,s)=>s + "초 클립 × " + n.toLocaleString("en-US"),
+      historical:"과거 가격", list:"정가", how:"초당 단가 계산:", retired:"종료",
+      pricing:"공식 가격 ↗", tryIt:"사용해 보기 ↗", affiliate:"제휴 링크",
+      cnTitle:"중국 모델", usTitle:"미국 / 비중국 모델", cheapest:"현재 조건에서 최저가",
+      perSec:"초당 단가", copied:"링크를 복사했습니다", copyThis:"이 링크를 복사하세요: ",
+      legUs:"미국 / 비중국 모델", legCn:"중국 모델", legRetry:r=>"옅은 부분 = 재시도 ×" + r + "로 늘어난 비용",
+      chartSub:p=>p + " 총비용", chartAria:(p,a,b)=>"막대 차트: 경로별 " + p + " 총비용, " + a + "부터 " + b + "까지. 아래 표에 같은 값이 있습니다.",
+      tipList:"정가", tipRetry:"재시도", tipTotal:"총비용", tipBudget:b=>b + "로 만드는 분량"
+    },
+    ja: {
+      title:"AI動画コスト計算機：モデル別の秒単価を比較（2026年12月）",
+      min:"分", sec:"秒", videos:"本",
+      live:(a,b)=>"提供中 " + b + " 件のうち " + a + " 件",
+      showing:n=>"提供中のルート " + n + " 件を表示",
+      nonCn:"中国以外のみ", allOrigins:"すべての国", nativeAudio:"音声つき", apiOnly:"APIのみ", subs:"サブスク・プラットフォーム",
+      sortUsd:"秒単価の安い順", sortTotal:p=>p + "の総額順", sortClip:"クリップの長い順",
+      costFor:p=>p + "の費用", minPer:b=>b + "で作れる長さ",
+      plan:"プランのクレジット", payg:"従量課金API", forP:(m,p)=>p + "で " + m, retries:r=>"（リトライ ×" + r + "）",
+      noAudio:"この条件に音声つきのルートはありません",
+      audio:"音声あり", silent:"無音", audioNa:"音声の記載なし", clip:s=>"クリップ ≤ " + s + "秒", clipNa:"クリップ長の記載なし",
+      clips:(n,s)=>s + "秒クリップ × " + n.toLocaleString("en-US"),
+      historical:"過去の価格", list:"定価", how:"秒単価の計算:", retired:"終了",
+      pricing:"公式価格 ↗", tryIt:"試してみる ↗", affiliate:"アフィリエイトリンク",
+      cnTitle:"中国のモデル", usTitle:"米国 / 中国以外のモデル", cheapest:"この条件で最安",
+      perSec:"秒単価", copied:"リンクをコピーしました", copyThis:"このリンクをコピーしてください: ",
+      legUs:"米国 / 中国以外のモデル", legCn:"中国のモデル", legRetry:r=>"薄い部分 = リトライ ×" + r + " で増えた費用",
+      chartSub:p=>p + "の総額", chartAria:(p,a,b)=>"棒グラフ：ルート別の" + p + "の総額、" + a + " から " + b + " まで。同じ値は下の表にあります。",
+      tipList:"定価", tipRetry:"リトライ", tipTotal:"総額", tipBudget:b=>b + "で作れる長さ"
+    }
+  };
+
+  const T_STATIC = {
+    ko: {
+      brandSub:"AI 영상 비용 계산기 · 정가 기준",
+      fxNote:"가격은 USD 기준입니다. 원화는 1 USD = 1,338 KRW(2026년 12월 24일 매매기준율)로 환산합니다.",
+      pill1:"최종 확인 · 2026년 12월 24일",
+      pill2:"판매 중 24개 경로 + 종료 1개",
+      pill3:"무료 · 가입 없음 · 브라우저에서만 계산",
+      h1:"AI 영상 1분, <em>실제로 얼마일까</em>",
+      lede:"Meta <b>Muse Video 2</b>의 정가는 <b>초당 $0.08</b>입니다. 약 $0.07인 <b>Gemini Omni</b>와 비슷하고, $0.40인 <b>Veo 3.1</b>보다 훨씬 쌉니다. 하지만 가격표는 출발점일 뿐입니다. 구독 크레딧, 충전 방식, 재시도 횟수에 따라 실제 비용은 크게 달라집니다. 미국과 중국 모델을 초 단위로 비교하고, 필요한 길이의 실제 비용과 <b>$50 예산</b>으로 만들 수 있는 분량을 확인하세요.",
+      presetTitle:"프로젝트 프리셋",
+      pShorts:"60초 쇼츠 10편", pFilm:"10분 AI 영화 1편", pDoc:"30분 다큐 1편",
+      l1:"1 · 필요한 영상 길이",
+      hint1:"편당 길이와 편수를 정하세요. 모델은 클립 단위로 과금하므로 총비용은 편마다 클립 수를 올림해 계산합니다.",
+      l2:"2 · 예산 모드", l2s:"“<span id=\"budgetEcho\">$50</span>로 몇 분을 만들 수 있을까?”",
+      hint2:"표의 예산 열에 각 경로의 가격(재시도 반영)으로 만들 수 있는 완성본 분량이 나옵니다.",
+      l3:"3 · 재시도 배수", l3s:"버리는 생성분", r1:"1× 정가",
+      hint3:"프롬프트가 빗나가거나, 대사가 어색하거나, 컷을 버려도 비용은 나갑니다. 쓸 만한 컷 하나에 1.5–3번 시도하는 경우가 흔합니다.",
+      l4:"4 · 정렬과 필터", fOrigin:"개발 국가", oAll:"전체", oNon:"비중국 모델만",
+      fRoute:"구매 방식", tAll:"전체", tApi:"API만", tSub:"구독·플랫폼",
+      fSort:"정렬", s1:"초당 단가 낮은 순", s2:"내 길이 기준 총비용 낮은 순", s3:"한 클립이 긴 순",
+      audioOnly:"자체 오디오만",
+      fxLine:"2026년 12월 24일 공개 정가, 세전 USD 기준. 1 USD = 1,338 KRW.",
+      reset:"초기화", copy:"공유 링크 복사",
+      k1:"현재 최저가", k2:"자체 오디오 포함 최저가", k3:"내 프로젝트 <span id=\"sumLenTag\"></span>", k3s:"표시된 경로의 최저가 → 최고가",
+      fTag:"사용 후기 · 사용자 제보 추정치",
+      fBig:"$50 → 약 20분 <small>≈ 초당 $0.042</small>",
+      fTxt:"<b>Dropshot의 Muse Video 2, 2026년 12월 23–24일:</b> 한 크리에이터가 <b>$50(25,000크레딧)</b>를 충전해 완성본 약 <b>20분</b>을 만들었습니다. Meta 정가 $0.08의 <b>절반</b> 수준입니다. Dropshot 공시 가격은 초당 $0.08(초당 40크레딧)이라 $50이면 약 10.4분이어야 합니다. 차이는 프로모션, 보너스, 패키지 효과이며 <b>공식 가격이 아닙니다</b>. 본인 계정의 크레딧 잔액을 기준으로 판단하세요. 아래 표는 정가만으로 순위를 매깁니다.",
+      chartH:"한눈에 보는 비용",
+      h2:"AI 영상 경로 비교",
+      legend:"<span class=\"badge us\">US</span> 미국 / 비중국 모델 <span class=\"badge cn\">CN</span> 중국 모델 <span class=\"badge audio\">오디오</span> 자체 사운드 <span class=\"badge retired\">종료</span> 참고용",
+      th2:"모델 · 제공사 · 경로", th3:"사양", th4:"초당 단가", th7:"출처",
+      empty:"조건에 맞는 경로가 없습니다. 개발 국가를 “전체”로 바꾸거나 “자체 오디오만”을 꺼 보세요.",
+      affNote:"“사용해 보기” 링크 중 일부는 제휴 링크입니다. 가입하면 추가 비용 없이 운영자가 수수료를 받을 수 있습니다. 가격과 순위에는 영향을 주지 않습니다.",
+      c1h:"이 계산기가 반영하는 것",
+      c1:"<li><b>초당 정가.</b> <b>2026년 12월 24일</b> 각 제공사 공식 가격 페이지의 표기 해상도 기준이며, 모델이 오디오를 생성하면 오디오 포함 가격입니다.</li><li><b>클립 단위 과금.</b> 클립이 최대 8초인 모델로 10분을 만들면 75 × 8초 클립으로 계산합니다. 초 단위로 나눠 내지 않습니다. 여러 편이면 편마다 올림합니다.</li><li><b>재시도 배수</b> ×1, ×1.5, ×2, ×3을 생성한 모든 초에 적용합니다. 쓰지 못한 컷의 비용입니다.</li><li><b>구독 행</b>은 요금을 월 크레딧으로 나눈 뒤 그 모델의 초당 크레딧을 곱합니다. 모든 크레딧을 영상에 쓴다고 가정합니다.</li><li><b>예산 모드</b>는 반대로 계산합니다. 예산 ÷ 재시도 반영 초당 단가 ÷ 60 = 완성본 분량이며 예산 열에 나옵니다.</li>",
+      c2h:"반영하지 않는 것",
+      c2:"<li><b>실패하거나 거부된 생성.</b> 정책이 서로 다릅니다. Google은 성공한 영상만 과금하고, Dropshot은 실패 작업을 자동 환불하며, 모든 요청에 과금하는 곳도 있습니다. 재시도 배수를 여유분으로 쓰세요.</li><li><b>프롬프트·오디오·편집 재작업.</b> 대사 재생성, 이어 붙이기 수정, 오디오 재작업으로 실제 비용이 두세 배가 될 수 있습니다. 1.5×–3× 범위가 이에 해당합니다.</li><li><b>무음 모델은 소리가 따로 필요합니다.</b> Runway Gen-4.5, Gen-4 Turbo, Luma Ray3.2는 오디오를 출력하지 않으므로 음성, 음악, 효과음 예산을 따로 잡으세요.</li><li><b>프로모션, 연간 할인, 세금</b>은 적용하지 않습니다. 예를 들어 fal.ai는 2027년 1월 1일까지 Muse Video 2 출시 50% 할인을 배너로 알리지만 할인 단가를 공개하지 않아 정가 $0.08을 씁니다.</li><li><b>입력 영상과 레퍼런스.</b> Meta, Kling, MiniMax, Wan은 입력 영상 초에도 과금합니다. 크레딧은 만료될 수 있습니다(Dropshot 365일, Pika 365일, Luma 매월 초기화).</li><li><b>품질과 해상도.</b> 저렴한 480p 행은 1080p를 그대로 대신하지 못합니다. 이 표는 어떤 모델의 화질이 가장 좋은지 평가하지 않습니다.</li><li><b>환율.</b> 원화 값은 1 USD = 1,338 KRW(2026년 12월 24일 매매기준율) 기준입니다. 카드 환전 수수료와 세금은 별도입니다.</li>",
+      faqH:"자주 묻는 질문",
+      q1:"Meta Muse Video 2가 갑자기 화제인 이유는?",
+      a1:"Meta는 2026년 12월 16일 Muse Video 2(와 Muse Image 2)를 출시했습니다. 대사와 소리가 맞는 4–30초 720p 클립을 만들고, 레퍼런스 이미지 최대 20장과 영상·오디오 레퍼런스를 받으며, LMArena의 텍스트→영상과 이미지→영상 순위에서 곧바로 #1에 올랐습니다. 초당 정가 $0.08이면 LMArena의 일반적인 클립이 $0.80으로, ByteDance Seedance 2.6의 약 $2.53–$3.79보다 최대 네 배 저렴합니다. Meta Model API에서 직접 판매하고 Runway, fal.ai, OpenRouter, Krea, WaveSpeed가 같은 가격에 제공하며 Dropshot도 초당 $0.08입니다.",
+      q2:"Dropshot의 초당 $0.042는 어디서 나온 수치인가요?",
+      a2:"가격표가 아니라 사용 후기입니다. Dropshot은 마진을 붙이지 않고 크레딧을 개당 $0.002에 팔며(표시가 $0.004에서 50% 할인), 초당 $0.08인 Muse Video 2는 초당 40크레딧입니다. 2026년 12월 23–24일 $50로 25,000크레딧을 산 크리에이터가 그 잔액으로 약 20분을 만들었다고 제보했고, 초당 약 $0.042에 해당합니다. 한 계정에서 관찰된 결과이므로 따로 표시하며 정가 순위에는 섞지 않습니다.",
+      q3:"Gemini API의 Veo와 Sora는 어떻게 됐나요?",
+      a3:"Veo 3.1 프리뷰 ID는 2026년 10월 22일 Gemini API에서 종료됐습니다. Veo 3.1, Veo 3.1 Fast, Veo 3.1 Lite는 Google Cloud 기업용 플랫폼에서 720p 오디오 포함 초당 $0.40, $0.10, $0.05에 계속 쓸 수 있습니다. Gemini API의 후속 모델은 Gemini Omni 1.2 Flash이며 토큰으로 과금해 720p 초당 약 $0.07입니다. OpenAI Sora는 반대로 앱이 2026년 4월 26일, sora-2 / sora-2-pro API가 2026년 9월 24일 후속 없이 종료됐습니다. 마지막 정가(초당 $0.10–$0.70)는 참고용으로만 회색으로 남겨 두었습니다.",
+      q4:"구독과 API 중 어느 가격을 믿어야 하나요?",
+      a4:"API 행은 종량제 정가라 정확합니다. 구독 행(Google Flow, Runway Max, Luma Plus, Pika Starter, Kling Pro, Dropshot Ultra)은 요금 ÷ 월 크레딧 × 초당 크레딧으로 환산한 값입니다. 초기화 전에 크레딧을 모두 써야 성립하고, 요금제에는 영상 외 혜택(저장 공간, YouTube Premium, 스톡 영상)도 섞여 있습니다. 생성량이 불확실하다면 API나 크레딧 충전이 더 안전한 비교 기준입니다.",
+      q5:"필터로 뺄 수 있는데 왜 중국 모델을 표에 넣나요?",
+      a5:"비교를 정직하게 하기 위해서입니다. Kling 4.0, MiniMax H3, Alibaba Wan 3.0은 초당 단가가 가장 낮은 축에 들고 일부는 자체 오디오도 포함합니다. 모두 빨간 CN 배지를 달아 개발 국가를 숨기지 않습니다. <b>개발 국가</b>를 <b>비중국 모델만</b>으로 바꾸면 미국 모델만 순위를 매기고, 전체로 두면 차이를 그대로 볼 수 있습니다.",
+      q6:"입력한 내용이 저장되나요?",
+      a6:"아니요. 이 페이지는 HTML 파일 하나이며 분석 도구, 쿠키, 외부 서버의 폰트나 스크립트, 가입 절차가 없습니다. 길이, 예산, 통화, 언어, 필터, 정렬, 재시도 배수 설정은 공유 링크의 주소에만 남고 나머지는 모두 브라우저에서 계산합니다.",
+      srcH:"출처 — 2026년 12월 24일 확인",
+      srcFx:"원화 기준 환율: 2026년 12월 24일 매매기준율, 1 USD = 1,338.20 KRW",
+      foot1:"<b>ClipRate</b> — AI 영상 비용 계산기 · 2026년 12월 24일 정가 확인 · 추적 없음, 가입 없음",
+      foot2:"틀린 가격을 찾으셨나요? <a href=\"https://x.com/smixdown3\">@smixdown3</a>로 알려 주시면 고치겠습니다.",
+      xlK:"다음 단계 · KeepRate", xlT:"만든 영상, 팔면 얼마나 남을까요?",
+      xlP:"Creem, Paddle, Stripe, Gumroad의 실제 수수료를 VAT까지 포함해 비교합니다.",
+      xlC:"판매 수수료 비교", xlB:"손익분기점 계산", xlA:"무료 도구 전체 보기"
+    },
+    ja: {
+      brandSub:"AI動画コスト計算機 · 定価ベース",
+      fxNote:"価格はUSD表示です。ウォンは 1 USD = 1,338 KRW（2026年12月24日の基準レート）で換算しています。",
+      pill1:"最終確認 · 2026年12月24日",
+      pill2:"提供中 24 ルート + 終了 1",
+      pill3:"無料 · 登録不要 · ブラウザ内で計算",
+      h1:"AI動画1分、<em>実際はいくらかかる？</em>",
+      lede:"Metaの<b>Muse Video 2</b>の定価は<b>1秒 $0.08</b>です。約 $0.07 の<b>Gemini Omni</b>とほぼ同じで、$0.40 の<b>Veo 3.1</b>よりはるかに安価です。ただし価格表は出発点にすぎません。プランのクレジット、チャージ方法、リトライ回数で実際の費用は大きく変わります。米国と中国のモデルを秒単位で比べ、必要な長さの実費と、<b>$50 の予算</b>で作れる分数を確認できます。",
+      presetTitle:"プロジェクトのプリセット",
+      pShorts:"60秒ショート 10本", pFilm:"10分のAI映画 1本", pDoc:"30分ドキュメンタリー 1本",
+      l1:"1 · 必要な動画の長さ",
+      hint1:"1本の長さと本数を決めてください。モデルはクリップ単位で課金するため、総額は1本ごとにクリップ数を切り上げて計算します。",
+      l2:"2 · 予算モード", l2s:"「<span id=\"budgetEcho\">$50</span> で何分作れる？」",
+      hint2:"表の予算列に、各ルートの価格（リトライ込み）で作れる完成動画の長さが出ます。",
+      l3:"3 · リトライ倍率", l3s:"使わない生成分", r1:"1× 定価",
+      hint3:"プロンプトが外れても、セリフが崩れても、テイクを捨てても課金されます。使えるカット1つに 1.5–3 回の試行が必要なことはよくあります。",
+      l4:"4 · 並べ替えと絞り込み", fOrigin:"開発国", oAll:"すべて", oNon:"中国以外のみ",
+      fRoute:"購入方法", tAll:"すべて", tApi:"APIのみ", tSub:"サブスク・プラットフォーム",
+      fSort:"並べ替え", s1:"秒単価の安い順", s2:"この長さの総額が安い順", s3:"1クリップが長い順",
+      audioOnly:"音声つきのみ",
+      fxLine:"2026年12月24日の公開定価、税抜USD。1 USD = 1,338 KRW。",
+      reset:"リセット", copy:"共有リンクをコピー",
+      k1:"現在の最安", k2:"音声つきの最安", k3:"このプロジェクト <span id=\"sumLenTag\"></span>", k3s:"表示中ルートの最安 → 最高",
+      fTag:"利用報告 · ユーザー提供の推定値",
+      fBig:"$50 → 約20分 <small>≈ 1秒 $0.042</small>",
+      fTxt:"<b>DropshotのMuse Video 2、2026年12月23–24日：</b>あるクリエイターが <b>$50（25,000クレジット）</b>をチャージし、完成動画を約 <b>20分</b>作りました。Metaの定価 $0.08 の<b>およそ半分</b>です。Dropshotの公表価格は1秒 $0.08（1秒 40 クレジット）で、$50 なら約 10.4 分のはずです。差はプロモーション、ボーナス、パックの効果で、<b>公式価格ではありません</b>。ご自身のクレジット残高を基準にしてください。下の表は定価だけで順位をつけています。",
+      chartH:"費用をひと目で",
+      h2:"AI動画ルートの比較",
+      legend:"<span class=\"badge us\">US</span> 米国 / 中国以外のモデル <span class=\"badge cn\">CN</span> 中国のモデル <span class=\"badge audio\">音声あり</span> 音声を同時生成 <span class=\"badge retired\">終了</span> 参考表示",
+      th2:"モデル · 提供元 · ルート", th3:"仕様", th4:"秒単価", th7:"出典",
+      empty:"条件に合うルートがありません。開発国を「すべて」にするか、「音声つきのみ」をオフにしてください。",
+      affNote:"「試してみる」リンクの一部はアフィリエイトリンクです。登録されると、追加費用なしで運営者に報酬が入ることがあります。価格と順位には影響しません。",
+      c1h:"この計算に含まれるもの",
+      c1:"<li><b>1秒あたりの定価。</b> <b>2026年12月24日</b>時点の各社公式価格ページに基づきます。記載の解像度で、音声を生成するモデルは音声込みの価格です。</li><li><b>クリップ単位の課金。</b> クリップが最長8秒のモデルで10分作る場合、75 × 8 秒クリップで計算します。秒の日割りはありません。複数本なら1本ごとに切り上げます。</li><li><b>リトライ倍率</b> ×1、×1.5、×2、×3 を生成したすべての秒に掛けます。使わなかったテイクの費用です。</li><li><b>サブスクの行</b>は、プラン料金を月間クレジットで割り、そのモデルの1秒あたりクレジットを掛けています。全クレジットを動画に使う前提です。</li><li><b>予算モード</b>は逆算です。予算 ÷ リトライ込みの秒単価 ÷ 60 = 完成動画の分数で、予算列に表示します。</li>",
+      c2h:"含まれないもの",
+      c2:"<li><b>失敗・拒否された生成。</b> 方針は各社で異なります。Googleは成功した動画だけ課金し、Dropshotは失敗したジョブを自動返金し、すべてのリクエストに課金する会社もあります。リトライ倍率を余裕分として使ってください。</li><li><b>プロンプト、音声、編集のやり直し。</b> セリフの再生成、続きのやり直し、音声の修正で実費は2倍、3倍になり得ます。1.5×–3× の範囲がこれに当たります。</li><li><b>無音モデルには音が別途必要です。</b> Runway Gen-4.5、Gen-4 Turbo、Luma Ray3.2 は音声を出力しません。声、音楽、効果音の予算を別に見込んでください。</li><li><b>プロモーション、年払い割引、税金</b>は適用していません。例えば fal.ai は2027年1月1日まで Muse Video 2 の発売記念 50% オフを告知していますが、割引後の単価を載せていないため、定価 $0.08 を使います。</li><li><b>入力動画と参照素材。</b> Meta、Kling、MiniMax、Wan は入力動画の秒数にも課金します。クレジットには期限があります（Dropshot 365日、Pika 365日、Lumaは毎月リセット）。</li><li><b>品質と解像度。</b> 安い 480p の行は 1080p の代わりにはなりません。どのモデルの画質が最も良いかは評価していません。</li><li><b>為替。</b> ウォンの値は 1 USD = 1,338 KRW（2026年12月24日の基準レート）です。カードの為替手数料と税金は別です。</li>",
+      faqH:"よくある質問",
+      q1:"Meta Muse Video 2 が急に話題になったのはなぜ？",
+      a1:"Metaは2026年12月16日に Muse Video 2（と Muse Image 2）を公開しました。セリフと音が合った 4–30 秒の 720p クリップを作り、参照画像を最大 20 枚と参照動画・音声を受け取り、LMArenaのテキスト→動画と画像→動画のランキングですぐに #1 になりました。1秒 $0.08 の定価なら、LMArenaの標準的なクリップは $0.80 で、ByteDance Seedance 2.6 の約 $2.53–$3.79 に比べ最大4分の1の価格です。MetaのModel APIで直接販売され、Runway、fal.ai、OpenRouter、Krea、WaveSpeed が同じ価格で提供しています。Dropshotも1秒 $0.08 です。",
+      q2:"Dropshotの1秒 $0.042 はどこから来た数字？",
+      a2:"価格表ではなく利用報告です。Dropshotは上乗せなしでクレジットを1つ $0.002 で販売しており（表示価格 $0.004 の 50% オフ）、1秒 $0.08 の Muse Video 2 は1秒 40 クレジットです。2026年12月23–24日に $50 で 25,000 クレジットを買ったクリエイターが、その残高で約 20 分の動画を作れたと報告しており、1秒あたり約 $0.042 になります。1つのアカウントでの観測結果なので別に表示し、定価の順位には混ぜていません。",
+      q3:"Gemini APIのVeoと、Soraはどうなった？",
+      a3:"Veo 3.1 のプレビューIDは2026年10月22日にGemini APIから廃止されました。Veo 3.1、Veo 3.1 Fast、Veo 3.1 Lite は Google Cloud の企業向けプラットフォームで、720p・音声つき1秒 $0.40、$0.10、$0.05 で引き続き使えます。Gemini APIの後継は Gemini Omni 1.2 Flash で、トークン課金により 720p で1秒約 $0.07 です。一方、OpenAIのSoraはアプリが2026年4月26日、sora-2 / sora-2-pro APIが2026年9月24日に後継なしで終了しました。最後の定価（1秒 $0.10–$0.70）は参考としてグレーで残しています。",
+      q4:"サブスクとAPI、どちらの価格を信じるべき？",
+      a4:"APIの行は従量課金の定価なので正確です。サブスクの行（Google Flow、Runway Max、Luma Plus、Pika Starter、Kling Pro、Dropshot Ultra）は、プラン料金 ÷ 月間クレジット × 1秒あたりクレジットで換算しています。リセット前に全クレジットを使い切った場合だけ成り立ち、プランには動画以外の特典（ストレージ、YouTube Premium、ストック映像）も含まれます。生成量が読めないなら、APIかクレジットのチャージのほうが安全な比較になります。",
+      q5:"除外できるのに、なぜ中国のモデルも載せるの？",
+      a5:"比較を正直にするためです。Kling 4.0、MiniMax H3、Alibaba Wan 3.0 は秒単価が最も安い部類で、音声を同時に生成するものもあります。どれも赤い CN バッジをつけ、開発国を隠しません。<b>開発国</b>を<b>中国以外のみ</b>にすると米国のモデルだけを順位づけし、「すべて」のままなら差をそのまま確認できます。",
+      q6:"入力内容は保存される？",
+      a6:"いいえ。このページは1つのHTMLファイルで、解析ツール、Cookie、外部サーバーのフォントやスクリプト、会員登録はありません。長さ、予算、通貨、言語、フィルター、並べ替え、リトライ倍率の設定は共有リンクのアドレスにだけ残り、それ以外はすべてブラウザ内で計算します。",
+      srcH:"出典 — 2026年12月24日に確認",
+      srcFx:"ウォンの参照レート：2026年12月24日の基準レート、1 USD = 1,338.20 KRW",
+      foot1:"<b>ClipRate</b> — AI動画コスト計算機 · 2026年12月24日に定価を確認 · 追跡なし、登録不要",
+      foot2:"価格の誤りを見つけたら <a href=\"https://x.com/smixdown3\">@smixdown3</a> へお知らせください。修正します。",
+      xlK:"次のステップ · KeepRate", xlT:"作った動画、売るといくら残る？",
+      xlP:"Creem、Paddle、Stripe、Gumroad の実質手数料を VAT 込みで比較します。",
+      xlC:"販売手数料を比較", xlB:"損益分岐点を計算", xlA:"無料ツール一覧"
+    }
+  };
+
+  // [basis, notes] per route id. Model, provider and route names stay as the vendors write them.
+  const T_ROUTES = {
+    ko: {
+      "muse2-meta":["초당 $0.08, 오디오 포함 영상","2026년 12월 16일 출시. 4–30초 클립, 24 fps, 대사와 소리 동기화. 레퍼런스: 이미지 20장, 영상 5개, 오디오 5개. 편집과 이어 만들기는 입력 영상도 초당 $0.08로 과금합니다. Runway Dev API, fal.ai, OpenRouter, Krea, WaveSpeed도 정가 $0.08로 같습니다."],
+      "muse2-runway-api":["초당 8크레딧 × 크레딧당 $0.01","2026년 12월 22일부터 레퍼런스 영상과 오디오 클립이 추가 비용 없이 포함됩니다. API 크레딧은 $0.01 선불이며 Runway 구독 크레딧과 별개입니다."],
+      "muse2-dropshot-topup":["공시 초당 $0.08 = 초당 40크레딧 × 충전 크레딧당 $0.002","마진을 붙이지 않는 미국 플랫폼(캘리포니아 벌링게임). $50로 25,000크레딧을 사면 정가로 625초(≈10.4분). 충전 크레딧은 365일 유효하고 신규 계정에 300크레딧을 줍니다. 실패한 작업은 자동 환불됩니다. 실측 초당 약 $0.042는 위 사용 후기를 보세요."],
+      "muse2-dropshot-ultra":["연 $792 ÷ 연 660,000크레딧 × 초당 40크레딧","모든 크레딧을 Muse Video 2에 쓴다고 가정합니다. Ultra 월 결제는 $99(55,000크레딧 → 초당 $0.072). 구독 크레딧은 매월 초기화되고 남은 크레딧은 이월되지 않습니다."],
+      "omni12-gemini-api":["초당 영상 토큰 5,792개 × 출력 토큰 1M개당 $12 ≈ 초당 $0.0695","360p ≈ 초당 $0.023 · 1080p ≈ 초당 $0.104 · 4K ≈ 초당 $0.209. 최대 15초, 자체 오디오 항상 켜짐, 텍스트·이미지·영상 입력. Gemini API에서 Veo를 대체한 모델입니다."],
+      "veo31-cloud":["720p/1080p 오디오 포함 초당 $0.40 (4K 초당 $0.60, 영상만 초당 $0.20)","4, 6, 8초 클립만 가능합니다. 2026년 10월 22일 Gemini API에서 종료됐고 지금은 Google Cloud에서 프로젝트별 할당량으로 제공합니다. 오디오를 끄면 가격이 약 절반이 됩니다."],
+      "veo31-fast-cloud":["720p 오디오 포함 초당 $0.10 (1080p 초당 $0.12, 720p 영상만 초당 $0.08)","4/6/8초 클립은 같습니다. 모델 페이지에는 720p와 1080p 출력이 있습니다. 1080p 클립은 8초여야 합니다."],
+      "veo31-lite-cloud":["720p 오디오 포함 초당 $0.05 (1080p 초당 $0.08)","프리뷰 등급, 레퍼런스 이미지 미지원, 720p에서 4/6/8초. Google Cloud에서 가장 저렴한 경로입니다."],
+      "flow-pro-omni":["초당 3크레딧 × Flow 크레딧당 $0.02 (월 $19.99 ÷ 1,000크레딧)","720p는 처음 10초까지 초당 3크레딧, 11–15초는 초당 6크레딧(구독자 전용)이고 360p는 초당 1크레딧입니다. 모든 계정에 하루 50 Flow 크레딧이 무료입니다. Ultra 20x($199.99, 25,000크레딧) → 초당 $0.024."],
+      "flow-pro-veo-lite":["4/6/8초 클립당 10크레딧 × $0.02 = 8초 클립당 $0.20 → 초당 $0.025","클립당 고정 가격이라 8초 클립의 초당 단가가 가장 낮습니다. Google AI Ultra에서는 클립당 5크레딧 → 초당 ≈ $0.008(Ultra 5x) 또는 ≈ $0.005(Ultra 20x)입니다."],
+      "runway-gen45-api":["초당 12크레딧 × 크레딧당 $0.01","720p, 2–10초, 24/25 fps. 무음입니다. Gen-4.5에는 자체 오디오가 없습니다. HDR/ProRes 출력은 초당 5–40크레딧이 추가됩니다."],
+      "runway-gen4turbo-api":["초당 5크레딧 × 크레딧당 $0.01","이미지→영상 전용(입력 이미지 필요). 무음. Runway 웹 요금제에서는 앱 기준 초당 약 6크레딧입니다."],
+      "runway-gen45-max":["월 $76 × 12 ÷ 연 114,000크레딧 × 초당 12크레딧","Pro 연간(월 $28, 2,250크레딧 → 크레딧당 $0.0124) = 초당 $0.149. Standard 연간(월 $12, 625크레딧) = 초당 $0.230. 월 결제는 더 비쌉니다. Max는 남은 크레딧을 1개월 이월합니다."],
+      "openai-sora2":["마지막 정가 720p 초당 $0.10. sora-2-pro는 720p 초당 $0.30 · 1024p 초당 $0.50 · 1080p 초당 $0.70","종료됨: Sora 앱은 2026년 4월 26일, sora-2와 sora-2-pro API는 2026년 9월 24일 후속 없이 종료됐습니다. ChatGPT Plus/Pro에서는 2026년 4월 26일 제외됐습니다. 참고용이며 순위에서 뺍니다."],
+      "luma-ray32-api":["5초당 100크레딧(초당 20크레딧) × 크레딧당 $0.003","540p 초당 $0.03 · 1080p 초당 $0.24. API에서 10초 클립은 5초 클립의 3× 가격이라 5초씩 만드는 편이 초당 더 저렴합니다. 자체 오디오 없음. HDR은 2×, HDR+EXR은 3×입니다."],
+      "luma-ray32-plus":["월 $25(연 $300 청구) ÷ 10,000크레딧 × 초당 20크레딧","Plus 월 결제는 $30(크레딧당 $0.003 → 초당 $0.06, API와 동일). Pro 연간(월 $75, 40,000크레딧) = 초당 $0.0375. Ultra 연간(월 $250, 150,000) = 초당 $0.033. 무료 요금제가 없고 월 크레딧은 이월되지 않습니다."],
+      "pika-25-starter":["720p 5초 클립당 20크레딧(초당 4크레딧) × 크레딧당 $0.01667 ($10 ÷ 600크레딧)","크레딧 하나로 여러 모델을 쓰는 앱입니다(Seedance 2.5, Kling 4.0, Wan 3.0, Veo도 제공). Creator $35(2,600크레딧) → 초당 $0.054. Fancy $95(8,550크레딧) → 초당 $0.044. 연간 결제 −20%. 충전: $1당 60크레딧. Pika 2.5의 오디오 여부는 표기가 없습니다."],
+      "kling-40-api":["초당 1.0유닛 × 유닛당 $0.157 (720p, 입력 영상 없음)","자체 스테레오 오디오 포함. 입력 영상이 있으면 초당 0.6유닛으로 내려가지만 과금 초가 두 배입니다. 1080p 초당 $0.235 · 4K 초당 $0.549. Kling 4.5 Preview: 480p 초안 초당 $0.066, 1080p 초당 $0.246. fal.ai에서도 720p 초당 $0.157입니다."],
+      "kling-40-flash-api":["초당 0.6유닛 × 유닛당 $0.157","더 저렴하고 빠른 720p 등급, 최대 약 20초. Flash의 오디오 여부는 표기가 없습니다."],
+      "kling-40-pro":["초당 10크레딧 × 크레딧당 $0.01233 (월 $37 ÷ 3,000크레딧)","Kling 4.0은 Pro 이상에서 쓸 수 있습니다. Premier 월간($92, 8,000크레딧 → $0.0115) = 초당 $0.115. Ultra($180, 26,000크레딧 → $0.0069) = 초당 $0.069. 연간 결제 ≈34% 할인, 첫 달 $25.99. 초당 크레딧은 앱의 생성 버튼에서 확인했습니다."],
+      "minimax-h3":["768p 출력 초당 $0.08","2K 초당 $0.13. 4–15초, 24 fps, 자체 32 kHz 스테레오 오디오(11개 이상 언어 대사). 레퍼런스 이미지는 처음 5장 무료, 이후 장당 $0.04. 레퍼런스 영상은 입력 길이만큼 과금합니다."],
+      "minimax-h3-highspeed":["768p 초당 $0.06 (480p 초당 $0.04)","일상 작업용으로 더 빠르고 저렴한 H3 등급입니다. 입력 방식과 자체 오디오는 H3와 같습니다."],
+      "minimax-h3-lite":["480p 초당 $0.025 (768p 초당 $0.04)","대량 작업과 시안용 최저 H3 등급입니다. 출력이 480p라 1080p 행을 그대로 대신하지 못합니다."],
+      "minimax-hailuo23-fast":["768p 6초 클립당 $0.19 → 초당 $0.0317 (10초 클립당 $0.32)","초가 아니라 클립 단위로 과금하는 구형 모델입니다. 1080p 6초는 $0.33(초당 $0.055). 품질이 더 높은 Hailuo 2.3은 6초당 $0.28 → 초당 $0.0467. 오디오 여부는 표기가 없습니다."],
+      "wan-30-cloud":["720p 초당 $0.082513 (Global 배포), 480p 초당 $0.0413 · 1080p 초당 $0.165","싱가포르 ‘International’ 엔드포인트는 720p 초당 $0.10입니다. 2–30초, 오디오 기본 켜짐. 입력 영상 초도 과금합니다(입력 + 출력)."]
+    },
+    ja: {
+      "muse2-meta":["1秒 $0.08、音声つき動画","2026年12月16日公開。4–30秒クリップ、24 fps、セリフと音が同期。参照素材: 画像20枚、動画5本、音声5本。編集と続きの生成は入力動画も1秒 $0.08 で課金。Runway Dev API、fal.ai、OpenRouter、Krea、WaveSpeed も同じ定価 $0.08 です。"],
+      "muse2-runway-api":["1秒 8クレジット × 1クレジット $0.01","2026年12月22日から参照動画と音声クリップが追加料金なしで含まれます。APIクレジットは $0.01 の前払いで、Runwayのプランのクレジットとは別です。"],
+      "muse2-dropshot-topup":["公表 1秒 $0.08 = 1秒 40クレジット × チャージ1クレジット $0.002","上乗せなしの米国プラットフォーム（カリフォルニア州バーリンゲーム）。$50 で 25,000クレジット、定価で 625秒（≈10.4分）。チャージ分は365日有効、新規アカウントは300クレジット無料。失敗したジョブは自動返金。実測の1秒約 $0.042 は上の利用報告をご覧ください。"],
+      "muse2-dropshot-ultra":["年 $792 ÷ 年 660,000クレジット × 1秒 40クレジット","全クレジットを Muse Video 2 に使う前提です。Ultraの月払いは $99（55,000クレジット → 1秒 $0.072）。サブスクのクレジットは毎月リセットされ、余りは繰り越せません。"],
+      "omni12-gemini-api":["1秒 5,792動画トークン × 出力トークン 1M あたり $12 ≈ 1秒 $0.0695","360p ≈ 1秒 $0.023 · 1080p ≈ 1秒 $0.104 · 4K ≈ 1秒 $0.209。最長15秒、音声は常にオン、テキスト・画像・動画を入力可能。Gemini APIでVeoを置き換えたモデルです。"],
+      "veo31-cloud":["720p/1080p 音声つき 1秒 $0.40（4K 1秒 $0.60、映像のみ 1秒 $0.20）","4、6、8秒クリップのみ。2026年10月22日にGemini APIから廃止され、現在はGoogle Cloudでプロジェクトごとの割り当てで提供。音声をオフにすると価格は約半分になります。"],
+      "veo31-fast-cloud":["720p 音声つき 1秒 $0.10（1080p 1秒 $0.12、720p 映像のみ 1秒 $0.08）","4/6/8秒クリップは同じ。モデルページには720pと1080pの出力が記載されています。1080pのクリップは8秒固定です。"],
+      "veo31-lite-cloud":["720p 音声つき 1秒 $0.05（1080p 1秒 $0.08）","プレビュー版。参照画像は非対応、720pで4/6/8秒。Google Cloudで最も安いルートです。"],
+      "flow-pro-omni":["1秒 3クレジット × 1 Flowクレジット $0.02（月 $19.99 ÷ 1,000クレジット）","720pは最初の10秒まで1秒 3クレジット、11–15秒は1秒 6クレジット（加入者のみ）、360pは1秒 1クレジット。全アカウントに1日50 Flowクレジットが無料でつきます。Ultra 20x（$199.99、25,000クレジット）→ 1秒 $0.024。"],
+      "flow-pro-veo-lite":["4/6/8秒クリップ 10クレジット × $0.02 = 8秒クリップ $0.20 → 1秒 $0.025","クリップ単位の固定価格なので、8秒クリップの秒単価が最も安くなります。Google AI Ultraでは1クリップ 5クレジット → 1秒 ≈ $0.008（Ultra 5x）または ≈ $0.005（Ultra 20x）。"],
+      "runway-gen45-api":["1秒 12クレジット × 1クレジット $0.01","720p、2–10秒、24/25 fps。無音です。Gen-4.5に音声生成はありません。HDR/ProRes出力は1秒 5–40クレジットの追加です。"],
+      "runway-gen4turbo-api":["1秒 5クレジット × 1クレジット $0.01","画像→動画（入力画像が必要）。無音。RunwayのWebプランではアプリ上で1秒約 6クレジットです。"],
+      "runway-gen45-max":["月 $76 × 12 ÷ 年 114,000クレジット × 1秒 12クレジット","Pro年払い（月 $28、2,250クレジット → 1クレジット $0.0124）= 1秒 $0.149。Standard年払い（月 $12、625クレジット）= 1秒 $0.230。月払いはさらに高くなります。Maxは未使用クレジットを1か月繰り越せます。"],
+      "openai-sora2":["最後の定価 720p 1秒 $0.10。sora-2-pro は 720p 1秒 $0.30 · 1024p 1秒 $0.50 · 1080p 1秒 $0.70","提供終了：Soraアプリは2026年4月26日、sora-2 と sora-2-pro のAPIは2026年9月24日に後継なしで終了。ChatGPT Plus/Proからは2026年4月26日に外れました。参考表示のみで、順位には含めません。"],
+      "luma-ray32-api":["5秒 100クレジット（1秒 20クレジット）× 1クレジット $0.003","540p 1秒 $0.03 · 1080p 1秒 $0.24。APIでは10秒クリップが5秒クリップの 3× の価格なので、5秒ずつ作るほうが秒単価は安くなります。音声生成なし。HDRは 2×、HDR+EXRは 3× です。"],
+      "luma-ray32-plus":["月 $25（年 $300 請求）÷ 10,000クレジット × 1秒 20クレジット","Plusの月払いは $30（1クレジット $0.003 → 1秒 $0.06、APIと同じ）。Pro年払い（月 $75、40,000クレジット）= 1秒 $0.0375。Ultra年払い（月 $250、150,000）= 1秒 $0.033。無料プランはなく、月間クレジットは繰り越せません。"],
+      "pika-25-starter":["720p 5秒クリップ 20クレジット（1秒 4クレジット）× 1クレジット $0.01667（$10 ÷ 600クレジット）","1つのクレジット残高で複数モデルを使えるアプリです（Seedance 2.5、Kling 4.0、Wan 3.0、Veoも利用可）。Creator $35（2,600クレジット）→ 1秒 $0.054。Fancy $95（8,550クレジット）→ 1秒 $0.044。年払い −20%。チャージ: $1 で 60クレジット。Pika 2.5 の音声については記載がありません。"],
+      "kling-40-api":["1秒 1.0ユニット × 1ユニット $0.157（720p、入力動画なし）","ステレオ音声を同時生成。入力動画があると1秒 0.6ユニットに下がりますが、課金秒数は2倍です。1080p 1秒 $0.235 · 4K 1秒 $0.549。Kling 4.5 Preview: 480pドラフト 1秒 $0.066、1080p 1秒 $0.246。fal.aiでも720pは1秒 $0.157 です。"],
+      "kling-40-flash-api":["1秒 0.6ユニット × 1ユニット $0.157","より安く速い720pの下位モデル、最長約20秒。Flashの音声については記載がありません。"],
+      "kling-40-pro":["1秒 10クレジット × 1クレジット $0.01233（月 $37 ÷ 3,000クレジット）","Kling 4.0 はPro以上で利用できます。Premier月払い（$92、8,000クレジット → $0.0115）= 1秒 $0.115。Ultra（$180、26,000クレジット → $0.0069）= 1秒 $0.069。年払い ≈34% オフ、初月 $25.99。1秒あたりのクレジットはアプリの生成ボタンで確認しました。"],
+      "minimax-h3":["768p 出力 1秒 $0.08","2K 1秒 $0.13。4–15秒、24 fps、32 kHzステレオ音声を同時生成（11以上の言語のセリフ）。参照画像は最初の5枚まで無料、以降1枚 $0.04。参照動画は入力の長さで課金されます。"],
+      "minimax-h3-highspeed":["768p 1秒 $0.06（480p 1秒 $0.04）","日常の生成向けに、より速く安いH3の下位モデルです。入力形式と音声生成はH3と同じです。"],
+      "minimax-h3-lite":["480p 1秒 $0.025（768p 1秒 $0.04）","大量生成や試作向けの最安H3です。出力は480pなので、1080pの行の代わりにはなりません。"],
+      "minimax-hailuo23-fast":["768p 6秒クリップ $0.19 → 1秒 $0.0317（10秒クリップ $0.32）","秒ではなくクリップ単位で課金する旧モデルです。1080p 6秒は $0.33（1秒 $0.055）。高品質版のHailuo 2.3は6秒 $0.28 → 1秒 $0.0467。音声については記載がありません。"],
+      "wan-30-cloud":["720p 1秒 $0.082513（Globalデプロイ）、480p 1秒 $0.0413 · 1080p 1秒 $0.165","シンガポールの‘International’エンドポイントは720pで1秒 $0.10。2–30秒、音声は初期設定でオン。入力動画の秒数も課金されます（入力 + 出力）。"]
+    }
+  };
+
+  const DEFAULTS = { dur:10, count:1, budgetUSD:50, cur:"USD", origin:"all", type:"all", sort:"usd", retry:1, audioOnly:false };
+  const state = Object.assign({ lang:"en" }, DEFAULTS);   // lang is outside DEFAULTS so Reset keeps it
 
   const $ = (s, r) => (r||document).querySelector(s);
   const $$ = (s, r) => Array.prototype.slice.call((r||document).querySelectorAll(s));
+
+  /* ---------- language ---------- */
+  T_STATIC.en = {};
+  $$("[data-i18n]").forEach(el => { T_STATIC.en[el.dataset.i18n] = el.innerHTML; });
+  T_DYN.en.title = document.title;
+  let T = T_DYN.en;
+  function applyLang(){
+    T = T_DYN[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = T.title;
+    $$("[data-i18n]").forEach(el => { el.innerHTML = T_STATIC[state.lang][el.dataset.i18n]; });
+    $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+  }
+  function routeText(r){ return state.lang === "en" ? [r.basis, r.notes] : T_ROUTES[state.lang][r.id]; }
+  function fmtDur(m){ return m + T.min; }
+  function projTxt(){ return state.count === 1 ? fmtDur(state.dur) : state.count + " × " + fmtDur(state.dur); }
+
+  /* ---------- input limits ---------- */
+  function clampDur(d){ return Math.min(600, Math.max(0.5, Math.round(d * 2) / 2)); }
+  function clampCount(n){ return Math.min(100, Math.max(1, Math.round(n))); }
+
+  /* ---------- affiliate ---------- */
+  function affiliateHref(r){
+    try{ const u = new URL(r.affiliateUrl); return u.protocol === "https:" ? u.href.replace(/"/g,"%22") : ""; }
+    catch(err){ return ""; }
+  }
 
   /* ---------- formatting ---------- */
   function conv(usd){ return state.cur === "KRW" ? usd * FX_KRW : usd; }
@@ -733,25 +1120,26 @@
   }
   function fmtMinutes(m){
     if(!isFinite(m)) return "—";
-    if(m >= 100) return Math.round(m).toLocaleString("en-US") + " min";
-    if(m >= 10) return m.toFixed(1) + " min";
-    return m.toFixed(2) + " min";
+    if(m >= 100) return Math.round(m).toLocaleString("en-US") + T.min;
+    if(m >= 10) return m.toFixed(1) + T.min;
+    return m.toFixed(2) + T.min;
   }
-  function fmtSeconds(s){ return Math.round(s).toLocaleString("en-US") + " s"; }
+  function fmtSeconds(s){ return Math.round(s).toLocaleString("en-US") + T.sec; }
   function budgetInputValue(){
     return state.cur === "KRW" ? String(Math.round(state.budgetUSD * FX_KRW)) : String(+state.budgetUSD.toFixed(2));
   }
 
   /* ---------- derived ---------- */
   function effectiveUsd(r){ return r.usd * state.retry; }
+  // tsec = length of ONE video; clips round up per video, then multiply by the number of videos
   function clipsFor(r, tsec){
     if(!r.maxClip) return null;
-    return Math.max(1, Math.ceil(tsec / r.maxClip));
+    return Math.max(1, Math.ceil(tsec / r.maxClip)) * state.count;
   }
   function totalFor(r, tsec){
     if(r.type === "retired") return null;
     const n = clipsFor(r, tsec);
-    const billed = n ? n * r.maxClip : tsec;
+    const billed = n ? n * r.maxClip : tsec * state.count;
     return { total: billed * effectiveUsd(r), clips: n, billed: billed };
   }
   function minutesForBudget(r){
@@ -794,18 +1182,18 @@
     const active = v.active, retired = v.retired;
 
     // echoes
-    $("#durEcho").textContent = state.dur + " min";
+    $("#durEcho").textContent = projTxt();
     const budTxt = fmtMoney(state.budgetUSD);
     $("#budgetEcho").textContent = budTxt;
-    $("#countEcho").textContent = active.length + " of " + ROUTES.filter(r=>r.type!=="retired").length + " live routes";
-    $("#resSub").textContent = "Showing " + active.length + " live route" + (active.length === 1 ? "" : "s") +
-      (state.origin === "noncn" ? " · non-China only" : " · all origins") +
-      (state.audioOnly ? " · native audio" : "") +
-      (state.type !== "all" ? (state.type === "api" ? " · API only" : " · subscriptions & platforms") : "") +
-      " · sorted " + (state.sort === "usd" ? "by $/sec" : state.sort === "total" ? "by total for " + state.dur + " min" : "by longest clip");
-    $("#thTotal").textContent = "Cost for " + state.dur + " min" + (state.retry !== 1 ? " (×" + state.retry + ")" : "");
-    $("#thBudget").textContent = "Minutes per " + budTxt;
-    $("#sumLenTag").textContent = "· " + state.dur + " min";
+    $("#countEcho").textContent = T.live(active.length, ROUTES.filter(r=>r.type!=="retired").length);
+    const filterTxt = " · " + (state.origin === "noncn" ? T.nonCn : T.allOrigins) +
+      (state.audioOnly ? " · " + T.nativeAudio : "") +
+      (state.type !== "all" ? " · " + (state.type === "api" ? T.apiOnly : T.subs) : "");
+    $("#resSub").textContent = T.showing(active.length) + filterTxt +
+      " · " + (state.sort === "usd" ? T.sortUsd : state.sort === "total" ? T.sortTotal(projTxt()) : T.sortClip);
+    $("#thTotal").textContent = T.costFor(projTxt()) + (state.retry !== 1 ? " (×" + state.retry + ")" : "");
+    $("#thBudget").textContent = T.minPer(budTxt);
+    $("#sumLenTag").textContent = "· " + projTxt();
 
     // budget input chrome
     $("#budPre").textContent = state.cur === "KRW" ? "₩" : "$";
@@ -814,7 +1202,11 @@
     $$("[data-budget]").forEach(function(b){
       b.setAttribute("aria-pressed", String(+b.dataset.budget === Math.round(state.budgetUSD)));
     });
-    $$("[data-preset]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.preset === state.dur)));
+    $$("[data-preset]").forEach(b => { b.textContent = fmtDur(+b.dataset.preset); b.setAttribute("aria-pressed", String(+b.dataset.preset === state.dur)); });
+    $$("[data-project]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.project === state.dur + "x" + state.count)));
+    $("#durSuf").textContent = T.min.trim();
+    $("#countNum").value = state.count;
+    $("#countSuf").textContent = T.videos;
     $("#durNum").value = state.dur;
     $("#durRange").value = Math.min(60, Math.max(0.5, state.dur));
 
@@ -823,16 +1215,16 @@
     const cheap = active.slice().sort((a,b)=>a.usd-b.usd)[0];
     if(cheap){
       const t = totalFor(cheap, tsec);
-      const how = cheap.type === "platform" ? "plan credits" : "pay-as-you-go API";
+      const how = cheap.type === "platform" ? T.plan : T.payg;
       $("#sumCheap").textContent = cheap.model + " — " + fmtPerSec(cheap.usd) + "/s";
-      $("#sumCheapSub").textContent = cheap.provider + " · " + cheap.route + " (" + how + ") · " + fmtMoney(t.total) + " for " + state.dur + " min" + (state.retry !== 1 ? " (×" + state.retry + " retries)" : "");
+      $("#sumCheapSub").textContent = cheap.provider + " · " + cheap.route + " (" + how + ") · " + T.forP(fmtMoney(t.total), projTxt()) + (state.retry !== 1 ? T.retries(state.retry) : "");
     } else { $("#sumCheap").textContent = "—"; $("#sumCheapSub").textContent = ""; }
     const cheapAudio = audioRows.slice().sort((a,b)=>a.usd-b.usd)[0];
     if(cheapAudio){
       const t = totalFor(cheapAudio, tsec);
       $("#sumAudio").textContent = cheapAudio.model + " — " + fmtPerSec(cheapAudio.usd) + "/s";
-      $("#sumAudioSub").textContent = cheapAudio.provider + " · " + cheapAudio.route + " (" + (cheapAudio.type === "platform" ? "plan credits" : "pay-as-you-go API") + ") · " + fmtMoney(t.total) + " for " + state.dur + " min";
-    } else { $("#sumAudio").textContent = "—"; $("#sumAudioSub").textContent = "no native-audio route in this filter"; }
+      $("#sumAudioSub").textContent = cheapAudio.provider + " · " + cheapAudio.route + " (" + (cheapAudio.type === "platform" ? T.plan : T.payg) + ") · " + T.forP(fmtMoney(t.total), projTxt()) + (state.retry !== 1 ? T.retries(state.retry) : "");
+    } else { $("#sumAudio").textContent = "—"; $("#sumAudioSub").textContent = T.noAudio; }
     if(active.length){
       const totals = active.map(r => totalFor(r,tsec).total);
       $("#sumRange").textContent = fmtMoney(Math.min.apply(null, totals)) + " → " + fmtMoney(Math.max.apply(null, totals));
@@ -849,55 +1241,118 @@
     // rows
     const all = active.concat(retired);
     const html = all.map(function(r, i){
+      const txt = routeText(r), aff = affiliateHref(r);
       const rank = r.type === "retired" ? "—" : String(i + 1);
       const t = totalFor(r, tsec);
       const mins = minutesForBudget(r);
       const eff = effectiveUsd(r);
-      const originBadge = r.origin === "CN" ? '<span class="badge cn" title="Chinese model">CN</span>' : '<span class="badge us" title="US / non-China model">US</span>';
+      const originBadge = r.origin === "CN" ? '<span class="badge cn" title="' + T.cnTitle + '">CN</span>' : '<span class="badge us" title="' + T.usTitle + '">US</span>';
       let audioBadge;
-      if(r.audio === true) audioBadge = '<span class="badge audio">Audio</span>';
-      else if(r.audio === false) audioBadge = '<span class="badge silent">Silent</span>';
-      else audioBadge = '<span class="badge na">Audio n/a</span>';
-      const clipTxt = r.maxClip ? ("≤ " + r.maxClip + "s clip") : "clip length n/a";
+      if(r.audio === true) audioBadge = '<span class="badge audio">' + T.audio + '</span>';
+      else if(r.audio === false) audioBadge = '<span class="badge silent">' + T.silent + '</span>';
+      else audioBadge = '<span class="badge na">' + T.audioNa + '</span>';
+      const clipTxt = r.maxClip ? T.clip(r.maxClip) : T.clipNa;
       let totalCell = "—", totalSub = "";
       if(t){
         totalCell = fmtMoney(t.total);
-        totalSub = t.clips ? (t.clips + " × " + r.maxClip + "s clips") : ("≈ " + fmtSeconds(tsec));
+        totalSub = t.clips ? T.clips(t.clips, r.maxClip) : ("≈ " + fmtSeconds(tsec * state.count));
       }
       let budgetCell = "—", budgetSub = "";
       if(mins != null){ budgetCell = fmtMinutes(mins); budgetSub = fmtSeconds(mins * 60); }
       let perSub;
-      if(r.type === "retired") perSub = '<span class="sub">historical</span>';
+      if(r.type === "retired") perSub = '<span class="sub">' + T.historical + '</span>';
       else if(state.retry !== 1) perSub = '<span class="sub eff">×' + state.retry + ' = ' + fmtPerSec(eff) + '/s</span>';
-      else perSub = '<span class="sub">list price</span>';
+      else perSub = '<span class="sub">' + T.list + '</span>';
       const rowClass = (r.type === "retired" ? "retired " : "") + (i === 0 && r.type !== "retired" ? "top1" : "");
-      const star = (i === 0 && r.type !== "retired") ? '<span class="star" title="Cheapest in this view">★</span> ' : "";
+      const star = (i === 0 && r.type !== "retired") ? '<span class="star" title="' + T.cheapest + '">★</span> ' : "";
       return '<tr class="' + rowClass.trim() + '" data-id="' + r.id + '">' +
         '<td class="rank" data-label="Rank">' + star + rank + '</td>' +
         '<td class="cell-model" data-label="Model">' +
-          '<div class="m-name">' + r.model + ' ' + originBadge + (r.type === "retired" ? ' <span class="badge retired">Retired</span>' : '') + '</div>' +
+          '<div class="m-name">' + r.model + ' ' + originBadge + (r.type === "retired" ? ' <span class="badge retired">' + T.retired + '</span>' : '') + '</div>' +
           '<div class="m-route">' + r.provider + ' · ' + r.route + '</div>' +
-          '<div class="m-note">' + r.notes + '<span class="m-basis"><b>How $/sec is worked out:</b> ' + r.basis + '</span></div>' +
+          '<div class="m-note">' + txt[1] + '<span class="m-basis"><b>' + T.how + '</b> ' + txt[0] + '</span></div>' +
         '</td>' +
         '<td class="cell-specs" data-label="Specs"><div class="specs">' +
           '<span class="spec-line">' + r.res + '</span>' + audioBadge +
           '<span class="badge na">' + clipTxt + '</span>' +
         '</div></td>' +
-        '<td class="num cell-per" data-label="$ / sec"><div><div class="per">' + fmtPerSec(r.usd) + '</div>' + perSub + '</div></td>' +
-        '<td class="num cell-total" data-label="Cost for ' + state.dur + ' min"><div><div class="total">' + totalCell + '</div><span class="sub">' + totalSub + '</span></div></td>' +
-        '<td class="num cell-budget" data-label="Min per ' + budTxt + '"><div><div class="total">' + budgetCell + '</div><span class="sub">' + budgetSub + '</span></div></td>' +
-        '<td class="cell-src" data-label="Source"><div class="src"><a href="' + r.source + '" target="_blank" rel="noopener nofollow">Pricing ↗</a><span class="via">' + r.sourceName + '</span></div></td>' +
+        '<td class="num cell-per" data-label="' + T.perSec + '"><div><div class="per">' + fmtPerSec(r.usd) + '</div>' + perSub + '</div></td>' +
+        '<td class="num cell-total" data-label="' + T.costFor(projTxt()) + '"><div><div class="total">' + totalCell + '</div><span class="sub">' + totalSub + '</span></div></td>' +
+        '<td class="num cell-budget" data-label="' + T.minPer(budTxt) + '"><div><div class="total">' + budgetCell + '</div><span class="sub">' + budgetSub + '</span></div></td>' +
+        '<td class="cell-src" data-label="Source"><div class="src"><a href="' + r.source + '" target="_blank" rel="noopener nofollow">' + T.pricing + '</a><span class="via">' + r.sourceName + '</span>' +
+          (aff ? '<a class="aff" href="' + aff + '" target="_blank" rel="sponsored nofollow noopener">' + T.tryIt + '<small>' + T.affiliate + '</small></a>' : '') + '</div></td>' +
       '</tr>';
     }).join("");
     $("#tbody").innerHTML = html;
     $("#emptyMsg").hidden = active.length > 0;
+    $("#affNote").hidden = !all.some(affiliateHref);
+    $("#chartSub").textContent = T.chartSub(projTxt()) + (state.retry !== 1 ? T.retries(state.retry) : "") + filterTxt;
+    renderChart(active);
     updateUrl();
   }
+
+  /* ---------- chart: total project cost per route, plain SVG ---------- */
+  const BAR = { US:["#1d4ed8","#a9bdf3"], CN:["#b91c1c","#efb1b1"] };   // [list price, extra cost of retries]
+  let chartRows = [], chartW = 0;
+  // bar path: square at the left, 4px rounded at the data end when `round`
+  function barPath(x, y, w, h, round){
+    const c = round ? Math.min(4, w) : 0;
+    return "M" + x + " " + y + "h" + (w - c) + (c ? "a" + c + " " + c + " 0 0 1 " + c + " " + c : "") + "v" + (h - 2 * c) + (c ? "a" + c + " " + c + " 0 0 1 " + (-c) + " " + c : "") + "h" + (c - w) + "z";
+  }
+  function renderChart(rows){
+    chartRows = rows;
+    $("#tip").hidden = true;
+    $("#chartCard").hidden = !rows.length;
+    if(!rows.length) return;
+    chartW = Math.floor($("#chart").clientWidth);
+    if(!chartW) return;
+    const tsec = state.dur * 60, narrow = chartW < 760;
+    const labelW = narrow ? 0 : 340, rowH = narrow ? 40 : 27, barH = narrow ? 12 : 14;
+    const totals = rows.map(r => totalFor(r, tsec).total), max = Math.max.apply(null, totals);
+    const valueW = 14 + 8 * Math.max.apply(null, totals.map(t => fmtMoney(t).length));
+    const plotW = chartW - labelW - valueW, H = rows.length * rowH;
+    $("#chartLeg").innerHTML =
+      (rows.some(r => r.origin === "US") ? '<span><i style="background:' + BAR.US[0] + '"></i>' + T.legUs + '</span>' : '') +
+      (rows.some(r => r.origin === "CN") ? '<span><i style="background:' + BAR.CN[0] + '"></i>' + T.legCn + '</span>' : '') +
+      (state.retry !== 1 ? '<span>' + T.legRetry(state.retry) + '</span>' : '');
+    const body = rows.map(function(r, i){
+      const y = i * rowH, by = narrow ? y + 20 : y + (rowH - barH) / 2, w = Math.max(3, totals[i] / max * plotW);
+      const base = w / state.retry, extra = w - base - 2, c = BAR[r.origin];
+      const bars = extra > 1
+        ? '<path fill="' + c[0] + '" d="' + barPath(labelW, by, base, barH, false) + '"/><path fill="' + c[1] + '" d="' + barPath(labelW + base + 2, by, extra, barH, true) + '"/>'
+        : '<path fill="' + c[0] + '" d="' + barPath(labelW, by, w, barH, true) + '"/>';
+      return '<g class="row" data-i="' + i + '"><rect class="hit" x="0" y="' + y + '" width="' + chartW + '" height="' + rowH + '"/>' +
+        '<text x="' + (narrow ? 0 : labelW - 10) + '" y="' + (narrow ? y + 14 : y + rowH / 2 + 4) + '" text-anchor="' + (narrow ? "start" : "end") + '" font-size="12"><tspan font-weight="700" fill="#0b1220">' + r.model + '</tspan><tspan fill="#5b6577"> · ' + r.route + '</tspan></text>' +
+        bars + '<text x="' + (labelW + w + 7) + '" y="' + (by + barH - 2.5) + '" font-size="12.5" font-weight="700" fill="#0b1220">' + fmtMoney(totals[i]) + '</text></g>';
+    }).join("");
+    const aria = T.chartAria(projTxt(), fmtMoney(Math.min.apply(null, totals)), fmtMoney(max));
+    $("#chart").innerHTML = '<svg viewBox="0 0 ' + chartW + ' ' + H + '" role="img" aria-label="' + aria + '">' + body +
+      (narrow ? '' : '<line x1="' + (labelW - .5) + '" x2="' + (labelW - .5) + '" y1="0" y2="' + H + '" stroke="#d5dce6"/>') + '</svg>';
+  }
+  function showTip(e){
+    const g = e.target.closest("g.row"), tip = $("#tip");
+    if(!g){ tip.hidden = true; return; }
+    const r = chartRows[+g.dataset.i], t = totalFor(r, state.dur * 60), box = $("#chartCard").getBoundingClientRect();
+    const line = (k, v) => '<div class="r"><span>' + k + '</span>' + v + '</div>';
+    tip.innerHTML = '<b>' + r.model + '</b>' + r.provider + ' · ' + r.route +
+      line(T.tipList, fmtPerSec(r.usd) + " / " + T.sec.trim()) + line(T.tipRetry, "×" + state.retry) +
+      line(T.tipTotal, fmtMoney(t.total)) + (t.clips ? line("", T.clips(t.clips, r.maxClip)) : "") +
+      line(T.tipBudget(fmtMoney(state.budgetUSD)), fmtMinutes(minutesForBudget(r)));
+    tip.hidden = false;
+    const x = e.clientX - box.left + 16, y = e.clientY - box.top + 16;
+    tip.style.left = Math.max(8, Math.min(x, box.width - tip.offsetWidth - 8)) + "px";
+    tip.style.top = (y + tip.offsetHeight > box.height ? Math.max(8, y - tip.offsetHeight - 30) : y) + "px";
+  }
+  $("#chart").addEventListener("pointermove", showTip);
+  $("#chart").addEventListener("pointerdown", showTip);
+  $("#chart").addEventListener("pointerleave", () => { $("#tip").hidden = true; });
+  new ResizeObserver(() => { if(Math.floor($("#chart").clientWidth) !== chartW) renderChart(chartRows); }).observe($("#chart"));
 
   /* ---------- share URL ---------- */
   function updateUrl(){
     const p = new URLSearchParams();
     p.set("d", state.dur);
+    if(state.count !== 1) p.set("n", state.count);
     p.set("b", state.cur === "KRW" ? Math.round(state.budgetUSD * FX_KRW) : +state.budgetUSD.toFixed(2));
     p.set("cur", state.cur);
     p.set("o", state.origin);
@@ -905,24 +1360,29 @@
     p.set("s", state.sort);
     p.set("r", state.retry);
     if(state.audioOnly) p.set("a", "1");
+    if(state.lang !== "en") p.set("l", state.lang);
     history.replaceState(null, "", location.pathname + "?" + p.toString() + location.hash);
   }
   function readUrl(){
     const p = new URLSearchParams(location.search);
     if(p.has("cur")) state.cur = p.get("cur") === "KRW" ? "KRW" : "USD";
-    if(p.has("d")){ const d = parseFloat(p.get("d")); if(isFinite(d) && d >= 0.1) state.dur = Math.min(600, Math.round(d * 2) / 2); }
+    if(p.has("d")){ const d = parseFloat(p.get("d")); if(isFinite(d) && d > 0) state.dur = clampDur(d); }
+    if(p.has("n")){ const n = parseFloat(p.get("n")); if(isFinite(n)) state.count = clampCount(n); }
     if(p.has("b")){ const b = parseFloat(p.get("b")); if(isFinite(b) && b > 0) state.budgetUSD = state.cur === "KRW" ? b / FX_KRW : b; }
     if(p.has("o")) state.origin = p.get("o") === "noncn" ? "noncn" : "all";
     if(p.has("t")){ const t = p.get("t"); state.type = (t === "api" || t === "platform") ? t : "all"; }
     if(p.has("s")){ const s = p.get("s"); state.sort = (s === "total" || s === "clip") ? s : "usd"; }
     if(p.has("r")){ const r = parseFloat(p.get("r")); state.retry = [1,1.5,2,3].indexOf(r) >= 0 ? r : 1; }
     state.audioOnly = p.get("a") === "1";
+    if(p.get("l") === "ko" || p.get("l") === "ja") state.lang = p.get("l");
   }
 
   /* ---------- events ---------- */
   document.addEventListener("click", function(e){
     const t = e.target.closest("button");
     if(!t) return;
+    if(t.dataset.lang){ state.lang = t.dataset.lang; applyLang(); render(); return; }
+    if(t.dataset.project){ const p = t.dataset.project.split("x"); state.dur = +p[0]; state.count = +p[1]; render(); return; }
     if(t.dataset.preset){ state.dur = +t.dataset.preset; render(); return; }
     if(t.dataset.budget){ state.budgetUSD = +t.dataset.budget; render(); return; }
     if(t.dataset.retry){ state.retry = +t.dataset.retry; render(); return; }
@@ -932,10 +1392,11 @@
   });
   $("#durRange").addEventListener("input", function(){ state.dur = Math.round((+this.value) * 2) / 2; render(); });
   $("#durNum").addEventListener("change", function(){
-    let d = parseFloat(this.value);
-    if(!isFinite(d) || d < 0.1) d = 0.1;
-    if(d > 600) d = 600;
-    state.dur = Math.round(d * 2) / 2;
+    state.dur = clampDur(parseFloat(this.value) || 0.5);
+    render();
+  });
+  $("#countNum").addEventListener("change", function(){
+    state.count = clampCount(parseFloat(this.value) || 1);
     render();
   });
   $("#budNum").addEventListener("change", function(){
@@ -956,12 +1417,12 @@
     updateUrl();
     const url = location.href;
     const flash = $("#flash");
-    function ok(){ flash.textContent = "Link copied"; flash.classList.add("on"); setTimeout(()=>flash.classList.remove("on"), 1800); }
+    function ok(){ flash.textContent = T.copied; flash.classList.add("on"); setTimeout(()=>flash.classList.remove("on"), 1800); }
     function fallback(){
       const ta = document.createElement("textarea");
       ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); ok(); }catch(err){ flash.textContent = "Copy this link: " + url; flash.classList.add("on"); }
+      try{ document.execCommand("copy"); ok(); }catch(err){ flash.textContent = T.copyThis + url; flash.classList.add("on"); }
       document.body.removeChild(ta);
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
@@ -970,6 +1431,7 @@
   });
 
   readUrl();
+  applyLang();
   render();
 })();
 </script>
