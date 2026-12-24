@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Voice Cost Calculator: Text-to-Speech Prices Compared (Dec 2026)</title>
+<meta name="description" content="What does AI narration cost? Compare ElevenLabs, OpenAI, Google, Azure, Amazon Polly, Cartesia and MiniMax by script length, retakes and monthly budget. Free, no signup.">
+<meta name="theme-color" content="#a21caf">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://rjansrh-lee.github.io/ai-voice-cost-calculator/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VoiceRate">
+<meta property="og:title" content="AI Voice Cost Calculator: text-to-speech prices compared">
+<meta property="og:description" content="Enter words, characters or minutes. See what the narration costs at ElevenLabs, OpenAI, Google, Azure, Polly, Cartesia and MiniMax, and how far $20 a month goes.">
+<meta property="og:url" content="https://rjansrh-lee.github.io/ai-voice-cost-calculator/">
+<meta property="og:image" content="https://rjansrh-lee.github.io/ai-voice-cost-calculator/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VoiceRate: what will the AI narration cost?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Voice Cost Calculator: text-to-speech prices compared">
+<meta name="twitter:description" content="Enter words, characters or minutes. See what the narration costs at ElevenLabs, OpenAI, Google, Azure, Polly, Cartesia and MiniMax, and how far $20 a month goes.">
+<meta name="twitter:image" content="https://rjansrh-lee.github.io/ai-voice-cost-calculator/og-image.png">
+<meta name="twitter:image:alt" content="VoiceRate: what will the AI narration cost?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a21caf'/%3E%3Cpath d='M14 28v8M23 21v22M32 14v36M41 22v20M50 28v8' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "VoiceRate",
+      "url": "https://rjansrh-lee.github.io/ai-voice-cost-calculator/",
+      "description": "Compares the cost of AI narration across text-to-speech services by script length, retakes and monthly budget, with a non-China filter.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": [
+        "en",
+        "ko",
+        "ja"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does an AI voice-over cost for a 10-minute video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 150 words a minute, 10 minutes is about 1,500 words or 9,000 characters. At list prices read on December 25, 2026, that is about $0.14 on Azure neural voices, $0.27 on Google Chirp 3 HD and $0.72 on Eleven v4. If you end up generating everything twice, double each figure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI voice service is cheapest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By list price, Amazon Polly Standard and Google WaveNet and Standard voices, at $4 per 1 million characters. They are older models, so listen to a sample before you choose on price alone. Neural voices from Azure, Amazon and Google cost $15 to $16 per 1 million characters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many minutes of narration does $20 a month buy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the budget by the cost of one minute. At 900 characters a minute with no retakes, $20 buys about 1,481 minutes on Azure neural voices, 741 on Google Chirp 3 HD and 278 on Eleven v4. Monthly plans work differently: you get the credits in the plan, not whatever $20 would buy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is OpenAI text to speech still available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Until January 6, 2027. OpenAI has deprecated gpt-4o-mini-tts, tts-1 and tts-1-hd and names gpt-realtime-2.1-mini as the replacement. That model runs on the Realtime API, and OpenAI warns that the speech may not match your text word for word. From January 6 this page marks the old models as shut down."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do some rows say unverified?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenAI bills these models by audio token and does not publish a per-minute price for them. The figure here applies the rate OpenAI gives for Realtime speech, one token per 50 milliseconds. The token price is official, but the minutes are our conversion. Run a short test and check your usage page before you plan around it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the CN badge mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The company behind the model is based in China. MiniMax is the only one listed here. Some clients and employers restrict Chinese AI services, so the Non-China filter removes those rows from the chart, the table and the totals."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#faf7fb; --card:#ffffff; --soft:#f3edf5; --ink:#1d1422; --muted:#665b6c; --line:#e6deea;
+    --brand:#a21caf; --brand-soft:#fbeefc; --good:#15803d; --bad:#b91c1c; --hero:#2a1230; --hero-ink:#fdf3ff; --hero-muted:#d6bcdc;
+    --c1:#1d4ed8; --c2:#b91c1c; --c3:#6b7280; --warn-bg:#fdf0d5; --warn-ink:#7a4a00;
+    --shadow:0 1px 2px rgba(30,16,30,.05), 0 10px 26px -16px rgba(30,16,30,.22);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#120d14; --card:#1c1620; --soft:#292130; --ink:#f3ecf5; --muted:#b0a3b6; --line:#372c3d;
+      --brand:#e58af2; --brand-soft:#33193a; --good:#4ade80; --bad:#f87171; --hero:#301537; --hero-ink:#fdf3ff; --hero-muted:#ccb0d3;
+      --c1:#4f86f0; --c2:#e5554f; --c3:#9ca3af; --warn-bg:#3d2c0a; --warn-ink:#fbd38a;
+      --shadow:none;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; -webkit-font-smoothing:antialiased}
+  :lang(ko){word-break:keep-all}
+  a{color:var(--brand); text-underline-offset:2px}
+  button,input,select{font:inherit; color:inherit}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  h1,h2,h3{margin:0; letter-spacing:-.02em; line-height:1.2; text-wrap:balance}
+  h1{font-size:clamp(28px,4.6vw,44px); font-weight:800; max-width:20ch; line-height:1.12}
+  h2{font-size:23px; font-weight:800}
+  h3{font-size:16.5px; font-weight:750}
+
+  .top{border-bottom:1px solid var(--line); background:var(--card)}
+  .top .wrap{display:flex; align-items:center; gap:10px; min-height:60px}
+  .top svg{width:32px; height:32px; border-radius:9px; flex:none}
+  .top b{font-size:17px; letter-spacing:-.01em}
+  .top .sub{font-size:13px; color:var(--muted)}
+  .seg{margin-left:auto; display:inline-flex; gap:2px; padding:3px; border-radius:10px; background:var(--soft)}
+  .seg button{border:0; background:transparent; padding:6px 12px; border-radius:8px; font-size:13.5px; font-weight:700; color:var(--muted); cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--card); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.14)}
+
+  .hero{padding:36px 0 24px}
+  .lede{margin:14px 0 0; max-width:62ch; font-size:17px; color:var(--muted)}
+
+  .calc{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,400px); gap:20px; align-items:start}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow)}
+  .group{padding:20px 22px; border-bottom:1px solid var(--line)}
+  .group:last-child{border-bottom:0}
+  .group h2{font-size:17px; margin-bottom:14px}
+  .fields{display:grid; grid-template-columns:1fr 1fr; gap:14px 16px}
+  .full{grid-column:1 / -1}
+  .f label{display:block; margin-bottom:5px; font-size:14px; font-weight:650}
+  .box{display:flex; align-items:center; gap:6px; height:46px; padding:0 12px; border:1px solid var(--line); border-radius:11px; background:var(--bg)}
+  .box:focus-within{border-color:var(--brand); box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+  .box span{color:var(--muted); font-size:14px; font-weight:600; white-space:nowrap}
+  .box input{flex:1; min-width:0; width:100%; border:0; outline:0; background:transparent; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums}
+  select{width:100%; height:46px; padding:0 10px; border:1px solid var(--line); border-radius:11px; background:var(--bg); font-size:16px; font-weight:650}
+  .hint{margin:6px 0 0; font-size:13px; line-height:1.45; color:var(--muted)}
+
+  .result{position:sticky; top:16px; overflow:hidden}
+  .res-top{padding:22px; background:var(--hero); color:var(--hero-ink)}
+  .res-top .k{margin:0; font-size:14px; color:var(--hero-muted)}
+  .res-top .v{margin:4px 0 6px; font-size:clamp(40px,6vw,54px); font-weight:800; letter-spacing:-.03em; line-height:1.05}
+  .res-top .v.no{font-size:26px; line-height:1.2; letter-spacing:-.02em}
+  .res-top .s{margin:0; font-size:14.5px; line-height:1.5; color:var(--hero-muted)}
+  dl{margin:0; padding:8px 22px}
+  dl div{display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:11px 0; border-bottom:1px solid var(--line)}
+  dl div:last-child{border-bottom:0}
+  dt{font-size:14px; color:var(--muted)}
+  dd{margin:0; font-weight:750; font-size:16px; font-variant-numeric:tabular-nums; white-space:nowrap}
+  dd.pos{color:var(--good)} dd.neg{color:var(--bad)}
+  .acts{display:flex; gap:8px; padding:6px 22px 20px}
+  .btn{flex:1; min-height:44px; padding:10px 14px; border:1px solid var(--line); border-radius:11px; background:var(--card); font-size:14.5px; font-weight:700; cursor:pointer}
+  .btn.main{flex:2; background:var(--brand); border-color:var(--brand); color:var(--card)}
+  .btn:hover{opacity:.9}
+  .platform{padding:0 22px 18px; font-size:13.5px; line-height:1.6; color:var(--muted)}
+  .platform a{font-weight:650}
+  .platform small{display:block; font-size:12.5px}
+
+  section{margin-top:44px}
+  .sub2{margin:6px 0 14px; max-width:68ch; font-size:14.5px; color:var(--muted)}
+  .tablewrap{overflow-x:auto}
+  table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+  th,td{padding:13px 18px; text-align:right; border-bottom:1px solid var(--line)}
+  th{font-size:13px; font-weight:650; color:var(--muted); vertical-align:bottom}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+  td{font-size:15px; font-weight:600}
+  tr.me td{background:var(--brand-soft)}
+  .you{margin-left:8px; white-space:nowrap; font-size:12.5px; font-weight:650; color:var(--brand)}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .pad{padding:20px 22px}
+  .pad ul{margin:10px 0 0; padding-left:18px; font-size:14.5px; color:var(--muted)}
+  .pad li{margin:7px 0}
+  details{padding:0 18px; border-bottom:1px solid var(--line)}
+  details:last-child{border-bottom:0}
+  summary{padding:15px 0; font-weight:700; font-size:15.5px; cursor:pointer}
+  .a{padding:0 0 16px; max-width:72ch; font-size:15px; color:var(--muted)}
+
+  .offer{padding:22px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px}
+  .offer div{flex:1 1 300px}
+  .offer p{margin:4px 0 0; font-size:14.5px; color:var(--muted)}
+  .offer a{padding:11px 18px; border-radius:11px; background:var(--brand); color:var(--card); font-weight:700; text-decoration:none}
+
+  .more{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .more a{display:flex; gap:14px; align-items:center; padding:18px 20px; color:var(--ink); text-decoration:none}
+  .more a:hover{border-color:var(--brand)}
+  .more svg{width:42px; height:42px; border-radius:11px; flex:none}
+  .more b{display:block; font-size:16px}
+  .more span{display:block; font-size:14px; line-height:1.45; color:var(--muted)}
+  footer{margin:40px 0 32px; padding-top:16px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 20px; font-size:13px; color:var(--muted)}
+  [hidden]{display:none !important}
+
+  @media (max-width:880px){
+    .calc{grid-template-columns:minmax(0,1fr)}
+    .result{position:static; order:-1}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 14px}
+    .hero{padding:26px 0 18px}
+    .top .sub{display:none}
+    .group,.pad{padding:18px 16px}
+    .res-top{padding:20px 18px}
+    dl{padding:6px 18px} .acts{padding:6px 18px 18px} .platform{padding:0 18px 16px}
+    .two,.more{grid-template-columns:minmax(0,1fr)}
+    th,td{padding:11px 10px}
+    th{font-size:12.5px; line-height:1.35}
+    .you{display:block; margin:0}
+  }
+  @media (max-width:420px){.fields{gap:14px 10px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  .top .seg + .seg{margin-left:0}
+  .lab{display:block; margin-bottom:5px; font-size:14px; font-weight:650}
+  .form-seg{display:flex; margin:0; background:var(--soft)}
+  .form-seg button{flex:1; min-height:40px; padding:6px 8px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chips button{min-height:38px; padding:6px 13px; border:1px solid var(--line); border-radius:999px; background:var(--card); font-size:14px; font-weight:650; cursor:pointer}
+  .chips button[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:var(--card)}
+  .check{display:flex; gap:10px; align-items:flex-start; font-size:14.5px; font-weight:600; cursor:pointer}
+  .check input{width:19px; height:19px; margin:2px 0 0; flex:none; accent-color:var(--brand)}
+  .note{margin:0; padding:11px 13px; border-radius:11px; background:var(--soft); font-size:13.5px; line-height:1.5; color:var(--ink)}
+  .chart{padding:18px 18px 14px}
+  .chart svg{display:block; width:100%; overflow:visible}
+  .chart text{font-size:13px; fill:var(--ink); font-variant-numeric:tabular-nums}
+  .chart text.dim{fill:var(--muted); font-size:12.5px}
+  .chart text.b{font-weight:750}
+  .legend{display:flex; flex-wrap:wrap; gap:6px 18px; margin:0 0 12px; font-size:13px; color:var(--muted)}
+  .legend i{display:inline-block; width:11px; height:11px; margin-right:6px; border-radius:3px; vertical-align:-1px}
+  td small{display:block; margin-top:3px; font-size:12.5px; font-weight:500; line-height:1.45; color:var(--muted)}
+  td:first-child{white-space:normal}
+  #rows td:nth-child(3){white-space:nowrap}
+  .platform .lab,.platform select{color:var(--ink)}
+  .badge{display:inline-block; margin-left:5px; padding:1px 6px; border-radius:5px; font-size:11px; font-weight:750; line-height:1.5; vertical-align:1px; background:var(--soft); color:var(--muted)}
+  .badge.cn{background:#b91c1c; color:#fff}
+  .badge.warn{background:var(--warn-bg); color:var(--warn-ink)}
+  .src{margin:12px 0 0; font-size:13px; line-height:1.6; color:var(--muted)}
+  @media (max-width:640px){
+    .top .wrap{gap:8px} .top b{font-size:15.5px} .top .seg button{padding:6px 8px; font-size:12.5px}
+    .chart{padding:14px 12px 12px}
+    td{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#a21caf"/><path d="M14 28v8M23 21v22M32 14v36M41 22v20M50 28v8" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+    <b>VoiceRate</b>
+    <span class="sub" data-i18n="sub">AI voice and text-to-speech cost calculator</span>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="false">KO</button>
+      <button type="button" data-lang="ja" lang="ja" aria-label="日本語" aria-pressed="false">JA</button>
+    </div>
+    <div class="seg" role="group" aria-label="Currency">
+      <button type="button" data-cur="USD" aria-label="USD" aria-pressed="true">$</button>
+      <button type="button" data-cur="KRW" aria-label="KRW" aria-pressed="false">₩</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="hero">
+    <h1 data-i18n="h1">What will the AI narration cost?</h1>
+    <p class="lede" data-i18n="lede">Enter your script as words, characters or minutes. You get the cost at ElevenLabs, OpenAI, Google, Azure, Amazon Polly, Cartesia, Deepgram and MiniMax, with retakes counted and the minutes your monthly budget buys.</p>
+  </div>
+
+  <div class="calc">
+    <form class="card" id="form" novalidate>
+      <div class="group">
+        <h2 data-i18n="g1">Your script</h2>
+        <div class="fields">
+          <div class="full"><span class="lab" id="unitLab" data-i18n="lUnit">Measure it in</span>
+            <div class="seg form-seg" role="group" aria-labelledby="unitLab">
+              <button type="button" data-unit="min" data-i18n="uMin">Minutes</button>
+              <button type="button" data-unit="words" data-i18n="uWords">Words</button>
+              <button type="button" data-unit="chars" data-i18n="uChars">Characters</button>
+            </div></div>
+          <div class="f"><label for="amount" data-i18n="lAmount">Script length</label><div class="box"><input id="amount" type="number" inputmode="decimal" min="0" step="any"><span id="amountU"></span></div></div>
+          <div class="f"><label for="slang" data-i18n="lLang">Script language</label><select id="slang"><option value="en" data-i18n="sEn">English</option><option value="ko" data-i18n="sKo">Korean</option><option value="ja" data-i18n="sJa">Japanese</option></select></div>
+          <div class="full"><span class="lab" id="preLab" data-i18n="lPre">Video length presets</span>
+            <div class="chips" role="group" aria-labelledby="preLab"><button type="button" data-min="1"></button><button type="button" data-min="5"></button><button type="button" data-min="10"></button><button type="button" data-min="30"></button><button type="button" data-min="60"></button></div></div>
+          <div class="f full"><label for="cpm" data-i18n="lCpm">Characters spoken per minute</label><div class="box"><input id="cpm" type="number" inputmode="numeric" min="50" max="3000" step="10"></div>
+            <p class="hint" data-i18n="hCpm">Our starting points: English 900 (150 words), Korean 400, Japanese 320, spaces included. Change it to match your narrator.</p></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 data-i18n="g2">Retakes and budget</h2>
+        <div class="fields">
+          <div class="full"><span class="lab" id="reLab" data-i18n="lRe">How often you generate each line</span>
+            <div class="seg form-seg" role="group" aria-labelledby="reLab"><button type="button" data-re="1">1x</button><button type="button" data-re="1.5">1.5x</button><button type="button" data-re="2">2x</button><button type="button" data-re="3">3x</button></div></div>
+          <div class="f"><label for="budget" data-i18n="lBudget">Monthly budget</label><div class="box"><span class="cur">$</span><input id="budget" type="number" inputmode="decimal" min="0" step="any"></div></div>
+          <div class="f"><label for="own" data-i18n="lOwn">Your own rate, per 1M characters</label><div class="box"><span class="cur">$</span><input id="own" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div></div>
+          <p class="hint full" style="margin-top:0" data-i18n="hOwn">Have a discount, or use a service that is not listed? Enter its rate and it joins the comparison.</p>
+          <div class="full"><span class="lab" id="orLab" data-i18n="lOrigin">Company origin</span>
+            <div class="seg form-seg" role="group" aria-labelledby="orLab"><button type="button" data-origin="all" data-i18n="oAll">All</button><button type="button" data-origin="noncn" data-i18n="oNon">Non-China only</button></div></div>
+        </div>
+      </div>
+    </form>
+
+    <div class="card result">
+      <div class="res-top" aria-live="polite">
+        <p class="k" id="heroK"></p>
+        <p class="v" id="heroV"></p>
+        <p class="s" id="heroS"></p>
+      </div>
+      <dl>
+        <div><dt id="dBudget"></dt><dd id="oBudget"></dd></div>
+        <div><dt data-i18n="dChars">Characters generated</dt><dd id="oChars"></dd></div>
+        <div><dt data-i18n="dLen">Finished audio</dt><dd id="oLen"></dd></div>
+        <div><dt data-i18n="dRange">Cheapest to priciest</dt><dd id="oRange"></dd></div>
+      </dl>
+      <div class="platform"><label for="pick" class="lab" data-i18n="lPick">Show the cost for</label><select id="pick"></select></div>
+      <div class="acts">
+        <button type="button" class="btn main" id="copy" data-i18n="copy">Copy share link</button>
+        <button type="button" class="btn" id="reset" data-i18n="reset">Reset</button>
+      </div>
+      <div class="platform"><a id="toViewCost" href="https://rjansrh-lee.github.io/youtube-revenue-calculator/" data-i18n="aView">How many views pay for this? Open ViewRate</a></div>
+    </div>
+  </div>
+
+  <section>
+    <h2 id="chartH"></h2>
+    <p class="sub2" data-i18n="cP">List prices, before tax. Select a bar to use that service in the result above.</p>
+    <div class="card chart"><div class="legend" id="legend"></div><div id="chart"></div></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="tH">Every rate, with its source</h2>
+    <p class="sub2" data-i18n="tP">Read on the official pricing pages on December 25, 2026. 1 USD = 1,338 KRW (December 24, 2026).</p>
+    <div class="card tablewrap">
+      <table>
+        <thead><tr><th scope="col" data-i18n="t1">Service and list price</th><th scope="col" id="tCost"></th><th scope="col" id="tBudget"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card pad">
+      <h3 data-i18n="m1h">How the math works</h3>
+      <ul data-i18n="m1">
+        <li>Cost = characters × retakes × rate. Minutes and words are turned into characters with the speaking speed above.</li>
+        <li>Token-billed models are converted to minutes: 25 tokens a second for Gemini (Google's figure), 20 for OpenAI. Text tokens add roughly 1 to 2% and are left out.</li>
+        <li>Azure and MiniMax bill a Chinese character or kanji as two. For Japanese scripts we assume 30% kanji.</li>
+        <li>For monthly plans, the script cost is your share of the credits. You still pay the whole fee.</li>
+      </ul>
+    </div>
+    <div class="card pad">
+      <h3 data-i18n="m2h">What it leaves out</h3>
+      <ul data-i18n="m2">
+        <li>Free tiers. Google, Azure and Amazon give free characters each month under their own conditions.</li>
+        <li>Tax, volume discounts, voice cloning fees and first-month offers.</li>
+        <li>Quality and language coverage. Listen to a sample in your language first.</li>
+        <li>Commercial rights. Free plans often exclude them, so read the terms.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:14px" data-i18n="faqH">Questions creators ask</h2>
+    <div class="card">
+      <details open><summary data-i18n="q1">How much does an AI voice-over cost for a 10-minute video?</summary><div class="a" data-i18n="a1">At 150 words a minute, 10 minutes is about 1,500 words or 9,000 characters. At list prices read on December 25, 2026, that is about $0.14 on Azure neural voices, $0.27 on Google Chirp 3 HD and $0.72 on Eleven v4. If you end up generating everything twice, double each figure.</div></details>
+      <details><summary data-i18n="q2">Which AI voice service is cheapest?</summary><div class="a" data-i18n="a2">By list price, Amazon Polly Standard and Google WaveNet and Standard voices, at $4 per 1 million characters. They are older models, so listen to a sample before you choose on price alone. Neural voices from Azure, Amazon and Google cost $15 to $16 per 1 million characters.</div></details>
+      <details><summary data-i18n="q3">How many minutes of narration does $20 a month buy?</summary><div class="a" data-i18n="a3">Divide the budget by the cost of one minute. At 900 characters a minute with no retakes, $20 buys about 1,481 minutes on Azure neural voices, 741 on Google Chirp 3 HD and 278 on Eleven v4. Monthly plans work differently: you get the credits in the plan, not whatever $20 would buy.</div></details>
+      <details><summary data-i18n="q4">Is OpenAI text to speech still available?</summary><div class="a" data-i18n="a4">Until January 6, 2027. OpenAI has deprecated gpt-4o-mini-tts, tts-1 and tts-1-hd and names gpt-realtime-2.1-mini as the replacement. That model runs on the Realtime API, and OpenAI warns that the speech may not match your text word for word. From January 6 this page marks the old models as shut down.</div></details>
+      <details><summary data-i18n="q5">Why do some rows say unverified?</summary><div class="a" data-i18n="a5">OpenAI bills these models by audio token and does not publish a per-minute price for them. The figure here applies the rate OpenAI gives for Realtime speech, one token per 50 milliseconds. The token price is official, but the minutes are our conversion. Run a short test and check your usage page before you plan around it.</div></details>
+      <details><summary data-i18n="q6">What does the CN badge mean?</summary><div class="a" data-i18n="a6">The company behind the model is based in China. MiniMax is the only one listed here. Some clients and employers restrict Chinese AI services, so the Non-China filter removes those rows from the chart, the table and the totals.</div></details>
+    </div>
+  </section>
+
+  <section class="more" aria-label="Related free tools">
+    <a class="card" id="toClip" href="https://rjansrh-lee.github.io/ai-video-cost-calculator/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#0f766e"/><path d="M25 18.5v27l22-13.5z" fill="#fff"/></svg>
+      <div><b>ClipRate</b><span data-i18n="xClip">What a minute of AI video costs, model by model.</span></div></a>
+    <a class="card" id="toView" href="https://rjansrh-lee.github.io/youtube-revenue-calculator/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#be123c"/><path d="M13 45l13-14 9 8 16-19M39 19h12v12" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>ViewRate</b><span data-i18n="xView">What YouTube views could earn, long-form and Shorts.</span></div></a>
+    <a class="card" id="toEven" href="https://rjansrh-lee.github.io/break-even-calculator/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#b45309"/><path d="M14 36h36" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M15 47L49 18" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+      <div><b>BreakRate</b><span data-i18n="xEven">How many sales until a digital product pays off.</span></div></a>
+    <a class="card" id="toKeep" href="https://rjansrh-lee.github.io/creator-fee-calculator/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#4f46e5"/><rect x="18" y="24" width="7" height="20" rx="2" fill="#fff"/><rect x="29" y="30" width="7" height="14" rx="2" fill="#fff" opacity=".85"/><rect x="40" y="20" width="7" height="24" rx="2" fill="#fff" opacity=".7"/></svg>
+      <div><b>KeepRate</b><span data-i18n="xKeep">Exact seller fees, with VAT and payouts included.</span></div></a>
+  </section>
+
+  <footer>
+    <div data-i18n="foot1">VoiceRate runs entirely in your browser. No tracking, no signup. Your inputs exist only in the share link.</div>
+    <div><a href="https://rjansrh-lee.github.io/tools/" data-i18n="foot2">All free tools</a></div>
+  </footer>
+</main>
+
+<noscript><p class="wrap">This calculator needs JavaScript. Formula: cost = characters × retakes × price per 1M characters ÷ 1,000,000.</p></noscript>
+
+<script>
+/* ===== ENGINE:START ===== pure math, no DOM. Money in USD.
+   Rates read on Dec 25, 2026 at each "source". Change a rate only after opening its source.
+   perM: per 1M characters | perMin: per minute of audio, converted from audio tokens | fee + credits: monthly plan, 1 credit = 1 character
+   han2: a Chinese character or kanji is billed as two | next: published price change | ends: published shutdown date
+   unverified: the vendor does not publish the per-minute figure */
+const SERVICES = [
+  { id:"eleven-v4",    brand:"ElevenLabs",   name:"Eleven v4, v3, Multilingual v2", origin:"US", perM:80, source:"https://elevenlabs.io/pricing/api", notes:[] },
+  { id:"eleven-turbo", brand:"ElevenLabs",   name:"v4 Turbo, Flash", origin:"US", perM:40, source:"https://elevenlabs.io/pricing/api", notes:[] },
+  { id:"eleven-start", brand:"ElevenLabs",   name:"Starter plan", origin:"US", fee:6, credits:30000, source:"https://elevenlabs.io/pricing", notes:["plan"] },
+  { id:"eleven-crea",  brand:"ElevenLabs",   name:"Creator plan", origin:"US", fee:22, credits:121000, source:"https://elevenlabs.io/pricing", notes:["plan"] },
+  { id:"oa-mini",      brand:"OpenAI",       name:"gpt-4o-mini-tts", origin:"US", perMin:0.0144, unverified:true, ends:"2027-01-06", source:"https://developers.openai.com/api/docs/models/gpt-4o-mini-tts", notes:["token","ends"] },
+  { id:"oa-tts1",      brand:"OpenAI",       name:"tts-1", origin:"US", perM:15, ends:"2027-01-06", source:"https://developers.openai.com/api/docs/models/tts-1", notes:["ends"] },
+  { id:"oa-tts1hd",    brand:"OpenAI",       name:"tts-1-hd", origin:"US", perM:30, ends:"2027-01-06", source:"https://developers.openai.com/api/docs/models/tts-1-hd", notes:["ends"] },
+  { id:"oa-rt-mini",   brand:"OpenAI",       name:"gpt-realtime-2.1-mini", origin:"US", perMin:0.024, unverified:true, source:"https://developers.openai.com/api/docs/pricing", notes:["token","realtime"] },
+  { id:"g-chirp3",     brand:"Google Cloud", name:"Chirp 3 HD", origin:"US", perM:30, source:"https://cloud.google.com/text-to-speech/pricing", notes:["free1"] },
+  { id:"g-neural2",    brand:"Google Cloud", name:"Neural2", origin:"US", perM:16, source:"https://cloud.google.com/text-to-speech/pricing", notes:["free1"] },
+  { id:"g-wavenet",    brand:"Google Cloud", name:"WaveNet, Standard", origin:"US", perM:4, source:"https://cloud.google.com/text-to-speech/pricing", notes:["free4","older"] },
+  { id:"g-gem-flash",  brand:"Google Cloud", name:"Gemini 3.8 Flash TTS", origin:"US", perMin:0.0135, next:{ from:"2027-01-01", perMin:0.027 }, source:"https://cloud.google.com/text-to-speech/pricing", notes:["promo"] },
+  { id:"g-gem-lite",   brand:"Google Cloud", name:"Gemini 3.8 Flash-Lite TTS", origin:"US", perMin:0.009, next:{ from:"2027-01-01", perMin:0.018 }, source:"https://cloud.google.com/text-to-speech/pricing", notes:["promo"] },
+  { id:"az-neural",    brand:"Azure",        name:"Neural", origin:"US", perM:15, han2:true, source:"https://azure.microsoft.com/en-us/pricing/details/speech/", notes:["region","han"] },
+  { id:"az-hd",        brand:"Azure",        name:"Neural HD", origin:"US", perM:22, han2:true, source:"https://azure.microsoft.com/en-us/pricing/details/speech/", notes:["region","han"] },
+  { id:"polly-std",    brand:"Amazon Polly", name:"Standard", origin:"US", perM:4, source:"https://aws.amazon.com/polly/pricing/", notes:["older"] },
+  { id:"polly-neural", brand:"Amazon Polly", name:"Neural", origin:"US", perM:16, source:"https://aws.amazon.com/polly/pricing/", notes:[] },
+  { id:"polly-gen",    brand:"Amazon Polly", name:"Generative", origin:"US", perM:30, source:"https://aws.amazon.com/polly/pricing/", notes:[] },
+  { id:"polly-long",   brand:"Amazon Polly", name:"Long-Form", origin:"US", perM:100, source:"https://aws.amazon.com/polly/pricing/", notes:[] },
+  { id:"cart-pro",     brand:"Cartesia",     name:"Sonic 3.6, Pro plan", origin:"US", fee:5, credits:100000, source:"https://www.cartesia.ai/pricing", notes:["plan"] },
+  { id:"cart-start",   brand:"Cartesia",     name:"Sonic 3.6, Startup plan", origin:"US", fee:49, credits:1250000, source:"https://www.cartesia.ai/pricing", notes:["plan"] },
+  { id:"dg-aura2",     brand:"Deepgram",     name:"Aura-2", origin:"US", perM:30, source:"https://deepgram.com/pricing", notes:["langs"] },
+  { id:"mm-hd",        brand:"MiniMax",      name:"speech-2.8-hd", origin:"CN", perM:100, han2:true, source:"https://platform.minimax.io/docs/pricing/overview", notes:["han"] },
+  { id:"mm-turbo",     brand:"MiniMax",      name:"speech-2.8-turbo", origin:"CN", perM:60, han2:true, source:"https://platform.minimax.io/docs/pricing/overview", notes:["han"] }
+];
+// our assumptions: characters per minute, characters per word (space included), share of kanji
+const SPEECH = { en:{ cpm:900, cpw:6, han:0 }, ko:{ cpm:400, cpw:4, han:0 }, ja:{ cpm:320, cpw:0, han:0.3 } };
+
+function charsOf(unit, amount, lang, cpm){ return unit === "min" ? amount * cpm : unit === "words" ? amount * SPEECH[lang].cpw : amount; }
+function fromChars(unit, chars, lang, cpm){ return unit === "min" ? chars / cpm : unit === "words" ? chars / SPEECH[lang].cpw : chars; }
+function isGone(s, today){ return !!s.ends && today >= s.ends; }
+function rateOn(s, today){ return s.next && today >= s.next.from ? Object.assign({}, s, s.next) : s; }
+// i = { chars, cpm, retake, lang, today }
+function scriptCost(s, i){
+  const r = rateOn(s, i.today);
+  if(r.perMin) return i.chars / i.cpm * i.retake * r.perMin;
+  const perM = r.fee ? r.fee / r.credits * 1e6 : r.perM;
+  return i.chars * (r.han2 ? 1 + SPEECH[i.lang].han : 1) * i.retake * perM / 1e6;
+}
+// finished minutes a monthly budget buys; null = the plan costs more than the budget
+function budgetMinutes(s, budget, i){
+  if(s.fee) return budget < s.fee ? null : s.credits / (i.cpm * i.retake);
+  return budget / scriptCost(s, Object.assign({}, i, { chars:i.cpm }));
+}
+/* ===== ENGINE:END ===== */
+
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id), all = s => Array.from(document.querySelectorAll(s));
+  const FX = 1338;                                              // 1 USD = 1,338 KRW, Dec 24, 2026
+  const TODAY = new Date().toISOString().slice(0, 10);
+  const HOME = "https://rjansrh-lee.github.io/";
+
+  const T = {
+    en:{
+      min:n => n + " min", uMin:"min", uWords:"words", uChars:"chars", own:"Your own rate",
+      heroK:n => "This script on " + n, perMin:c => c + " per finished minute",
+      heroPlan:(f, m) => "Your share of the " + f + " plan" + (m > 1 ? ". It needs " + m + " months of credits." : ", which you pay in full."),
+      budget:b => "With " + b + " a month", tooSmall:f => "Plan is " + f,
+      chartH:l => "Cost of " + l + " of narration", cost:"This script",
+      us:"US company", cn:"Chinese company", yours:"Your rate", gone:"shut down", unv:"unverified", ending:"ends Jan 6", plan:"plan",
+      perM:p => p + " per 1M characters", rateMin:p => "About " + p + " a minute", planRate:(f, c) => f + " a month for " + c + " credits",
+      source:"Source", copied:"Link copied", copyThis:"Copy this link:",
+      notes:{ plan:"1 credit per character.", token:"Billed by audio token. The per-minute figure is our conversion.", ends:"OpenAI shuts this model down on January 6, 2027.",
+        realtime:"OpenAI says the speech may not match your text word for word.", free1:"First 1M characters a month are free.", free4:"First 4M characters a month are free.",
+        older:"Older voice model.", promo:"Preview. The launch price runs through December 31, 2026, then doubles.", region:"East US price.", han:"Kanji and Chinese characters count as two.", langs:"Check that it covers your language." }
+    },
+    ko:{
+      title:"AI 음성 비용 계산기: TTS 가격 비교 (2026년 12월)",
+      min:n => n + "분", uMin:"분", uWords:"단어", uChars:"자", own:"직접 입력한 단가",
+      heroK:n => n + " 기준 이 대본의 비용", perMin:c => "완성 음성 1분당 " + c,
+      heroPlan:(f, m) => "월 " + f + " 요금제에서 이 대본이 차지하는 몫입니다. " + (m > 1 ? m + "개월 치 크레딧이 필요합니다." : "실제로는 요금 전액을 냅니다."),
+      budget:b => "월 " + b + " 예산이면", tooSmall:f => "요금제가 " + f,
+      chartH:l => "내레이션 " + l + "의 비용", cost:"이 대본",
+      us:"미국 기업", cn:"중국 기업", yours:"내 단가", gone:"종료됨", unv:"미확인", ending:"1월 6일 종료", plan:"요금제",
+      perM:p => "100만 자당 " + p, rateMin:p => "1분당 약 " + p, planRate:(f, c) => "월 " + f + ", " + c + " 크레딧",
+      source:"출처", copied:"링크를 복사했습니다", copyThis:"이 링크를 복사하세요:",
+      notes:{ plan:"1자에 1크레딧.", token:"오디오 토큰으로 과금합니다. 분당 금액은 직접 환산한 값입니다.", ends:"OpenAI가 2027년 1월 6일에 종료합니다.",
+        realtime:"OpenAI는 음성이 원문과 글자 그대로 일치하지 않을 수 있다고 안내합니다.", free1:"매월 첫 100만 자는 무료입니다.", free4:"매월 첫 400만 자는 무료입니다.",
+        older:"이전 세대 음성입니다.", promo:"프리뷰. 출시 가격은 2026년 12월 31일까지이며 이후 두 배가 됩니다.", region:"미국 동부 리전 가격입니다.", han:"한자는 2자로 계산합니다.", langs:"사용할 언어를 지원하는지 확인하세요." }
+    },
+    ja:{
+      title:"AI音声コスト計算機：TTS料金比較（2026年12月）",
+      min:n => n + "分", uMin:"分", uWords:"語", uChars:"文字", own:"自分の単価",
+      heroK:n => n + " でのこの台本の費用", perMin:c => "完成音声1分あたり " + c,
+      heroPlan:(f, m) => "月額 " + f + " プランのうち、この台本が使う分です。" + (m > 1 ? m + "か月分のクレジットが必要です。" : "実際の支払いは月額の全額です。"),
+      budget:b => "月 " + b + " の予算なら", tooSmall:f => "プランは " + f,
+      chartH:l => "ナレーション" + l + "の費用", cost:"この台本",
+      us:"米国企業", cn:"中国企業", yours:"自分の単価", gone:"終了", unv:"未確認", ending:"1月6日終了", plan:"プラン",
+      perM:p => "100万文字あたり " + p, rateMin:p => "1分あたり約 " + p, planRate:(f, c) => "月額 " + f + "、" + c + " クレジット",
+      source:"出典", copied:"リンクをコピーしました", copyThis:"このリンクをコピーしてください:",
+      notes:{ plan:"1文字につき1クレジット。", token:"音声トークン課金です。1分あたりの金額は当サイトの換算値です。", ends:"OpenAIが2027年1月6日に提供を終了します。",
+        realtime:"OpenAIは、音声が原文と一字一句一致しない場合があると案内しています。", free1:"毎月最初の100万文字は無料です。", free4:"毎月最初の400万文字は無料です。",
+        older:"旧世代の音声です。", promo:"プレビュー版。発売価格は2026年12月31日までで、その後2倍になります。", region:"米国東部リージョンの価格です。", han:"漢字は2文字として数えます。", langs:"使う言語に対応しているか確認してください。" }
+    }
+  };
+
+  const D = { ko:{
+    xClip:"AI 영상 1분의 비용을 모델별로 비교합니다.",
+    xView:"유튜브 조회수의 예상 수익을 롱폼과 쇼츠로 나눠 봅니다.",
+    xEven:"디지털 상품이 몇 번째 판매부터 남는지 계산합니다.",
+    xKeep:"VAT와 정산 비용까지 넣은 정확한 판매 수수료.",
+    foot2:"무료 도구 전체 보기",
+    copy:"공유 링크 복사",
+    reset:"초기화",
+    sub:"AI 음성·TTS 비용 계산기",
+    h1:"AI 내레이션, 얼마나 들까요?",
+    lede:"대본을 단어 수, 글자 수, 분 단위 중 편한 방식으로 넣으세요. ElevenLabs, OpenAI, Google, Azure, Amazon Polly, Cartesia, Deepgram, MiniMax의 비용을 재작업까지 포함해 비교하고, 월 예산으로 몇 분을 만들 수 있는지 알려 드립니다.",
+    g1:"내 대본",
+    lUnit:"분량 기준",
+    uMin:"분",
+    uWords:"단어 수",
+    uChars:"글자 수",
+    lAmount:"대본 분량",
+    lLang:"대본 언어",
+    sEn:"영어",
+    sKo:"한국어",
+    sJa:"일본어",
+    lPre:"영상 길이 프리셋",
+    lCpm:"1분에 읽는 글자 수",
+    hCpm:"직접 정한 기본값입니다. 공백 포함 영어 900자(150단어), 한국어 400자, 일본어 320자. 내레이션 속도에 맞게 바꾸세요.",
+    g2:"재작업과 예산",
+    lRe:"같은 대사를 생성하는 횟수",
+    lBudget:"월 예산",
+    lOwn:"내 단가 (100만 자당)",
+    hOwn:"할인을 받거나 목록에 없는 서비스를 쓴다면 단가를 넣으세요. 비교에 함께 표시됩니다.",
+    lOrigin:"기업 국적",
+    oAll:"전체",
+    oNon:"중국 제외",
+    dChars:"생성하는 글자 수",
+    dLen:"완성 음성 길이",
+    dRange:"최저가 ~ 최고가",
+    lPick:"비용을 볼 서비스",
+    aView:"몇 회 조회되면 본전일까요? ViewRate 열기",
+    cP:"세전 정가입니다. 막대를 누르면 위 결과가 그 서비스 기준으로 바뀝니다.",
+    tH:"전체 단가와 출처",
+    tP:"2026년 12월 25일에 공식 가격 페이지에서 확인했습니다. 1 USD = 1,338 KRW (2026년 12월 24일).",
+    t1:"서비스와 정가",
+    m1h:"계산 방식",
+    m1:"<li>비용 = 글자 수 × 재작업 배수 × 단가. 분과 단어 수는 위의 읽기 속도로 글자 수로 바꿉니다.</li><li>토큰 과금 모델은 분으로 환산합니다. Gemini는 초당 25토큰(Google 공식 수치), OpenAI는 초당 20토큰입니다. 텍스트 토큰은 약 1~2%라서 뺐습니다.</li><li>Azure와 MiniMax는 한자를 2자로 과금합니다. 일본어 대본은 한자 비율을 30%로 가정합니다.</li><li>월 요금제의 대본 비용은 크레딧 중 이 대본이 쓰는 몫입니다. 실제로는 요금 전액을 냅니다.</li>",
+    m2h:"반영하지 않는 것",
+    m2:"<li>무료 제공량. Google, Azure, Amazon은 각자 조건에 따라 매월 무료 글자 수를 줍니다.</li><li>세금, 대량 할인, 음성 복제 비용, 첫 달 할인.</li><li>품질과 지원 언어. 사용할 언어의 샘플을 먼저 들어 보세요.</li><li>상업적 이용 권리. 무료 요금제에는 없는 경우가 많으니 약관을 확인하세요.</li>",
+    faqH:"크리에이터가 자주 묻는 질문",
+    q1:"10분짜리 영상의 AI 내레이션 비용은 얼마인가요?",
+    a1:"영어를 1분에 150단어로 읽으면 10분은 약 1,500단어, 9,000자입니다. 2026년 12월 25일 정가 기준으로 Azure 뉴럴 음성은 약 $0.14, Google Chirp 3 HD는 $0.27, Eleven v4는 $0.72입니다. 전체를 두 번씩 생성한다면 두 배로 계산하세요.",
+    q2:"가장 저렴한 AI 음성 서비스는 어디인가요?",
+    a2:"정가만 보면 100만 자당 $4인 Amazon Polly Standard와 Google WaveNet·Standard 음성입니다. 이전 세대 모델이므로 가격만 보고 고르지 말고 샘플을 먼저 들어 보세요. Azure, Amazon, Google의 뉴럴 음성은 100만 자당 $15~$16입니다.",
+    q3:"월 $20로 내레이션을 몇 분 만들 수 있나요?",
+    a3:"예산을 1분당 비용으로 나누면 됩니다. 1분에 900자, 재작업 없음 기준으로 $20면 Azure 뉴럴 음성 약 1,481분, Google Chirp 3 HD 741분, Eleven v4 278분입니다. 월 요금제는 다릅니다. $20어치가 아니라 요금제에 포함된 크레딧만큼 쓸 수 있습니다.",
+    q4:"OpenAI TTS는 아직 쓸 수 있나요?",
+    a4:"2027년 1월 6일까지 쓸 수 있습니다. OpenAI는 gpt-4o-mini-tts, tts-1, tts-1-hd를 지원 종료 대상으로 지정하고 대체 모델로 gpt-realtime-2.1-mini를 안내합니다. 이 모델은 Realtime API에서 동작하며, 음성이 원문과 글자 그대로 일치하지 않을 수 있다고 합니다. 1월 6일부터 이 페이지에도 기존 모델이 종료로 표시됩니다.",
+    q5:"일부 항목에 미확인이라고 표시된 이유는 무엇인가요?",
+    a5:"OpenAI는 이 모델들을 오디오 토큰으로 과금하며 분당 가격을 공개하지 않습니다. 여기서는 OpenAI가 Realtime 음성에 대해 밝힌 50밀리초당 1토큰을 적용했습니다. 토큰 단가는 공식 가격이지만 분당 금액은 직접 환산한 값입니다. 짧게 테스트한 뒤 사용량 페이지에서 확인하고 계획을 세우세요.",
+    q6:"CN 배지는 무슨 뜻인가요?",
+    a6:"모델을 만든 회사가 중국에 있다는 뜻입니다. 이 목록에서는 MiniMax뿐입니다. 중국 AI 서비스 사용을 제한하는 고객사나 회사가 있어서, 중국 제외 필터를 켜면 차트, 표, 합계에서 모두 빠집니다.",
+    foot1:"VoiceRate는 브라우저 안에서만 계산합니다. 추적도 가입도 없습니다. 입력값은 공유 링크에만 남습니다."
+  }, ja:{
+    xClip:"AI動画1分の費用をモデル別に比較します。",
+    xView:"YouTube再生の予想収益を長尺とショートで比べます。",
+    xEven:"デジタル商品が何件目の販売で黒字になるかを計算します。",
+    xKeep:"VATと出金費用まで含めた正確な販売手数料。",
+    foot2:"無料ツール一覧",
+    copy:"共有リンクをコピー",
+    reset:"リセット",
+    sub:"AI音声・TTSコスト計算機",
+    h1:"AIナレーションの費用はいくら？",
+    lede:"台本を単語数、文字数、分数のどれかで入力してください。ElevenLabs、OpenAI、Google、Azure、Amazon Polly、Cartesia、Deepgram、MiniMax の費用を作り直し込みで比較し、月の予算で何分作れるかを表示します。",
+    g1:"台本",
+    lUnit:"長さの単位",
+    uMin:"分",
+    uWords:"単語数",
+    uChars:"文字数",
+    lAmount:"台本の長さ",
+    lLang:"台本の言語",
+    sEn:"英語",
+    sKo:"韓国語",
+    sJa:"日本語",
+    lPre:"動画の長さ",
+    lCpm:"1分間に読む文字数",
+    hCpm:"当サイトで決めた初期値です。空白を含めて英語900（150語）、韓国語400、日本語320。話す速さに合わせて変更してください。",
+    g2:"作り直しと予算",
+    lRe:"同じセリフを生成する回数",
+    lBudget:"月の予算",
+    lOwn:"自分の単価（100万文字）",
+    hOwn:"割引がある場合や一覧にないサービスを使う場合は、単価を入力すると比較に加わります。",
+    lOrigin:"企業の国籍",
+    oAll:"すべて",
+    oNon:"中国を除く",
+    dChars:"生成する文字数",
+    dLen:"完成音声の長さ",
+    dRange:"最安〜最高",
+    lPick:"費用を見るサービス",
+    aView:"何回再生されれば元が取れる？ ViewRateを開く",
+    cP:"税抜の定価です。棒を選ぶと、上の結果がそのサービスに切り替わります。",
+    tH:"全料金と出典",
+    tP:"2026年12月25日に公式料金ページで確認しました。1 USD = 1,338 KRW（2026年12月24日）。",
+    t1:"サービスと定価",
+    m1h:"計算方法",
+    m1:"<li>費用 = 文字数 × 作り直し倍率 × 単価。分数と単語数は、上の読む速さで文字数に換算します。</li><li>トークン課金のモデルは分に換算します。Geminiは1秒25トークン（Googleの公表値）、OpenAIは1秒20トークンです。テキストトークンは約1〜2%なので省いています。</li><li>AzureとMiniMaxは漢字を2文字として課金します。日本語の台本は漢字の割合を30%と仮定します。</li><li>月額プランの費用は、クレジットのうちこの台本が使う分です。支払いは月額の全額です。</li>",
+    m2h:"含まれないもの",
+    m2:"<li>無料枠。Google、Azure、Amazonはそれぞれの条件で毎月の無料文字数があります。</li><li>税金、大口割引、音声クローンの費用、初月割引。</li><li>品質と対応言語。まず使う言語のサンプルを聞いてください。</li><li>商用利用の権利。無料プランでは認められないことが多いので、規約を確認してください。</li>",
+    faqH:"よくある質問",
+    q1:"10分の動画のAIナレーションはいくらですか？",
+    a1:"英語を1分150語で読むと、10分は約1,500語、9,000文字です。2026年12月25日時点の定価で、Azureのニューラル音声は約$0.14、Google Chirp 3 HDは$0.27、Eleven v4は$0.72です。すべてを2回ずつ生成するなら、2倍で計算してください。",
+    q2:"いちばん安いAI音声サービスはどれですか？",
+    a2:"定価だけなら、100万文字$4のAmazon Polly StandardとGoogle WaveNet・Standardです。旧世代のモデルなので、価格だけで決めずにサンプルを聞いてください。Azure、Amazon、Googleのニューラル音声は100万文字$15〜$16です。",
+    q3:"月$20で何分のナレーションが作れますか？",
+    a3:"予算を1分あたりの費用で割ります。1分900文字、作り直しなしなら、$20でAzureのニューラル音声は約1,481分、Google Chirp 3 HDは741分、Eleven v4は278分です。月額プランは別で、$20分ではなくプランに含まれるクレジットの分だけ使えます。",
+    q4:"OpenAIのTTSはまだ使えますか？",
+    a4:"2027年1月6日まで使えます。OpenAIは gpt-4o-mini-tts、tts-1、tts-1-hd を非推奨とし、代わりに gpt-realtime-2.1-mini を案内しています。このモデルはRealtime APIで動作し、音声が原文と一字一句一致しない場合があるとしています。1月6日以降、このページでも旧モデルは終了と表示されます。",
+    q5:"「未確認」と表示されるのはなぜですか？",
+    a5:"OpenAIはこれらのモデルを音声トークンで課金し、1分あたりの価格を公表していません。ここでは、OpenAIがRealtimeの音声について示している50ミリ秒あたり1トークンを当てはめています。トークン単価は公式の価格ですが、1分あたりの金額は当サイトの換算です。短くテストし、使用量ページで確認してから計画を立ててください。",
+    q6:"CNバッジは何を意味しますか？",
+    a6:"モデルを作った会社が中国にあるという意味です。この一覧ではMiniMaxだけです。中国のAIサービスを制限する取引先や会社もあるため、「中国を除く」を選ぶとグラフ、表、合計から外れます。",
+    foot1:"VoiceRateはブラウザの中だけで計算します。追跡も登録もありません。入力値は共有リンクにだけ残ります。"
+  } };
+
+  const DEF = { unit:"min", amount:10, slang:"en", cpm:900, re:1, budget:20, own:0, origin:"all", pick:"eleven-v4", cur:"USD" };
+  const v = Object.assign({}, DEF);
+  let lang = "en";
+
+  const num = (raw, lo, hi, dflt) => { const n = parseFloat(raw); return isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt; };
+  const tidy = n => +n.toFixed(n < 10 ? 2 : n < 100 ? 1 : 0);
+  const int = n => Math.round(n).toLocaleString("en-US");
+  const maxOf = u => u === "min" ? 20000 : 2e7;
+  function money(usd, fine){
+    if(v.cur === "KRW"){ const w = usd * FX; return w > 0 && w < 1 ? "<₩1" : fine && w < 100 ? "₩" + w.toFixed(1) : "₩" + int(w); }
+    if(usd > 0 && usd < 0.0005) return "<$0.001";
+    const d = usd >= 1000 ? 0 : usd < 0.1 && usd > 0 ? (fine ? 4 : 3) : 2;
+    return "$" + usd.toLocaleString("en-US", { minimumFractionDigits:Math.min(d, 2), maximumFractionDigits:d });
+  }
+  const fee = usd => v.cur === "KRW" ? money(usd) : "$" + usd;
+  const label = s => s.brand ? s.brand + " " + s.name : T[lang].own;
+
+  function list(){
+    const own = v.own > 0 ? [{ id:"own", brand:"", name:"", origin:"own", perM:v.own, notes:[] }] : [];
+    return SERVICES.concat(own).filter(s => v.origin === "all" || s.origin !== "CN");
+  }
+
+  function render(){
+    const t = T[lang], chars = charsOf(v.unit, v.amount, v.slang, v.cpm);
+    const i = { chars, cpm:v.cpm, retake:v.re, lang:v.slang, today:TODAY };
+    const rows = list().map(s => ({ s, gone:isGone(s, TODAY), cost:scriptCost(s, i), mins:budgetMinutes(s, v.budget, i) }));
+    const live = rows.filter(r => !r.gone).sort((a, b) => a.cost - b.cost), gone = rows.filter(r => r.gone);
+    const me = live.find(r => r.s.id === v.pick) || live.find(r => r.s.id === DEF.pick);
+    v.pick = me.s.id;
+    const mins = chars / v.cpm, len = t.min(mins >= 100 ? int(mins) : tidy(mins)), bud = money(v.budget).replace(/\.00$/, "");
+    const minText = r => r.mins == null ? t.tooSmall(fee(r.s.fee)) : t.min(r.mins < 10 ? tidy(r.mins) : int(r.mins));
+
+    $("heroK").textContent = t.heroK(label(me.s));
+    $("heroV").textContent = money(me.cost);
+    $("heroS").textContent = me.s.fee ? t.heroPlan(fee(me.s.fee), Math.ceil(chars * v.re / me.s.credits)) : t.perMin(money(mins ? me.cost / mins : 0, true));
+    $("dBudget").textContent = t.budget(bud); $("oBudget").textContent = minText(me);
+    $("oChars").textContent = int(chars * v.re); $("oLen").textContent = len;
+    $("oRange").textContent = money(live[0].cost) + " – " + money(live[live.length - 1].cost);
+    $("pick").innerHTML = live.slice().sort((a, b) => label(a.s).localeCompare(label(b.s))).map(r => '<option value="' + r.s.id + '">' + label(r.s) + '</option>').join("");
+    $("pick").value = v.pick;
+
+    $("chartH").textContent = t.chartH(len) + (v.re > 1 ? " (" + v.re + "x)" : "");
+    $("tCost").textContent = t.cost; $("tBudget").textContent = t.budget(bud);
+    $("rows").innerHTML = live.concat(gone).map(r => {
+      const s = r.s, p = rateOn(s, TODAY);
+      const badge = (k, c) => ' <span class="badge ' + c + '">' + k + '</span>';
+      const rate = s.fee ? t.planRate(fee(s.fee), int(s.credits)) : p.perMin ? t.rateMin(money(p.perMin, true)) : t.perM(money(p.perM).replace(/\.00$/, ""));
+      const notes = s.notes.filter(n => !(n === "promo" && s.next && TODAY >= s.next.from)).map(n => t.notes[n]).join(" ");
+      return '<tr' + (s.id === v.pick ? ' class="me"' : '') + '><td>' + label(s) +
+        (s.origin === "CN" ? badge("CN", "cn") : s.origin === "US" ? badge("US", "") : "") + (s.fee ? badge(t.plan, "") : "") +
+        (s.unverified ? badge(t.unv, "warn") : "") + (s.ends ? badge(r.gone ? t.gone : t.ending, "warn") : "") +
+        '<small>' + rate + (lang === "ja" ? "。" : ". ") + notes + (s.source ? ' <a href="' + s.source + '" target="_blank" rel="nofollow noopener">' + t.source + '</a>' : '') + '</small></td><td>' +
+        (r.gone ? "–" : money(r.cost)) + '</td><td>' + (r.gone ? "–" : minText(r)) + '</td></tr>';
+    }).join("");
+
+    all("[data-unit]").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.unit === v.unit)); b.hidden = b.dataset.unit === "words" && !SPEECH[v.slang].cpw; });
+    all("[data-re]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.re === v.re)));
+    all("[data-origin]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.origin === v.origin)));
+    all("[data-min]").forEach(b => { b.textContent = t.min(b.dataset.min); b.setAttribute("aria-pressed", String(v.unit === "min" && +b.dataset.min === v.amount)); });
+    all("[data-cur]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cur === v.cur)));
+    all(".cur").forEach(e => { e.textContent = v.cur === "KRW" ? "₩" : "$"; });
+    $("amountU").textContent = { min:t.uMin, words:t.uWords, chars:t.uChars }[v.unit];
+
+    const l = (v.cur === "KRW" ? "&cur=KRW" : "") + (lang === "en" ? "" : "&l=" + lang), m = tidy(Math.max(0.5, mins)), cost = +me.cost.toFixed(4);
+    $("toViewCost").href = $("toView").href = HOME + "youtube-revenue-calculator/?len=" + m + "&cn=" + cost + l;
+    $("toClip").href = HOME + "ai-video-cost-calculator/?d=" + m + "&r=" + v.re + l;
+    $("toEven").href = HOME + "break-even-calculator/?o=" + (+me.cost.toFixed(2)) + (lang === "ko" ? "&l=ko" : "");
+    drawn = live; draw(); syncUrl();
+  }
+
+  /* ---------- chart: one bar per service, plain SVG ---------- */
+  let drawn = [];
+  function draw(){
+    const t = T[lang], W = Math.max(260, $("chart").clientWidth), narrow = W < 620, L = narrow ? 0 : 290, R = 74, H = narrow ? 42 : 28;
+    const max = Math.max(...drawn.map(r => r.cost)) || 1, col = { US:"var(--c1)", CN:"var(--c2)", own:"var(--c3)" };
+    let s = '<svg viewBox="0 0 ' + W + ' ' + drawn.length * H + '" height="' + drawn.length * H + '" role="img" aria-labelledby="chartH">';
+    drawn.forEach((r, k) => {
+      const y = k * H, w = Math.max(2, r.cost / max * (W - L - R)), by = narrow ? y + 20 : y + 7, me = r.s.id === v.pick;
+      const q = Math.min(4, w / 2);
+      s += '<g data-pick="' + r.s.id + '" style="cursor:pointer"><title>' + label(r.s) + ": " + money(r.cost) + '</title><rect x="0" y="' + y + '" width="' + W + '" height="' + H + '" fill="transparent"/>' +
+        '<text x="' + (narrow ? 0 : L - 12) + '" y="' + (narrow ? y + 14 : y + 18) + '"' + (narrow ? '' : ' text-anchor="end"') + (me ? ' class="b"' : '') + '>' + label(r.s) + '</text>' +
+        '<path d="M' + L + ' ' + by + 'h' + (w - q) + 'q' + q + ' 0 ' + q + ' ' + q + 'v' + (14 - 2 * q) + 'q0 ' + q + ' -' + q + ' ' + q + 'h-' + (w - q) + 'z" fill="' + col[r.s.origin] + '"/>' +
+        '<text x="' + (L + w + 8) + '" y="' + (by + 11.5) + '"' + (me ? ' class="b"' : '') + '>' + money(r.cost) + '</text></g>';
+    });
+    $("chart").innerHTML = s + '</svg>';
+    $("legend").innerHTML = [["US", t.us], ["CN", t.cn], ["own", t.yours]].filter(x => drawn.some(r => r.s.origin === x[0])).map(x => '<span><i style="background:' + col[x[0]] + '"></i>' + x[1] + '</span>').join("");
+  }
+
+  /* ---------- URL: money is always stored in USD ---------- */
+  const KEYS = { unit:"u", amount:"n", slang:"sl", cpm:"cpm", re:"r", budget:"b", own:"x", origin:"o", pick:"s", cur:"cur" };
+  function syncUrl(){
+    const q = new URLSearchParams();
+    Object.keys(KEYS).forEach(k => { if(v[k] !== (k === "cpm" ? SPEECH[v.slang].cpm : DEF[k])) q.set(KEYS[k], typeof v[k] === "number" ? +v[k].toFixed(4) : v[k]); });
+    if(lang !== "en") q.set("l", lang);
+    const s = q.toString();
+    try{ history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash); }catch(e){ /* file:// */ }
+  }
+  function readUrl(){
+    const q = new URLSearchParams(location.search), one = (k, ok) => { const x = q.get(KEYS[k]); if(ok.includes(x)) v[k] = x; };
+    one("slang", ["en", "ko", "ja"]); one("unit", ["min", "words", "chars"]); one("origin", ["all", "noncn"]); one("cur", ["USD", "KRW"]);
+    if(!SPEECH[v.slang].cpw && v.unit === "words") v.unit = "chars";
+    v.amount = num(q.get("n"), 0, maxOf(v.unit), DEF.amount);
+    v.cpm = num(q.get("cpm"), 50, 3000, SPEECH[v.slang].cpm);
+    v.budget = num(q.get("b"), 0, 1e6, DEF.budget);
+    v.own = num(q.get("x"), 0, 1e5, 0);
+    if([1, 1.5, 2, 3].includes(+q.get("r"))) v.re = +q.get("r");
+    one("pick", SERVICES.map(s => s.id).concat("own"));
+    if(["ko", "ja"].includes(q.get("l"))) lang = q.get("l");
+  }
+
+  function fill(){
+    const m = usd => v.cur === "KRW" ? Math.round(usd * FX) : +usd.toFixed(2);
+    $("amount").value = v.amount; $("slang").value = v.slang; $("cpm").value = v.cpm;
+    $("budget").value = m(v.budget); $("own").value = v.own ? m(v.own) : "";
+  }
+
+  /* English copy is captured from the page itself, so it is written only once. */
+  D.en = {}; all("[data-i18n]").forEach(el => { D.en[el.dataset.i18n] = el.innerHTML; });
+  T.en.title = document.title;
+  function applyLang(){
+    document.documentElement.lang = lang; document.title = T[lang].title;
+    all("[data-i18n]").forEach(el => { el.innerHTML = D[lang][el.dataset.i18n]; });
+    all("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  }
+
+  /* ---------- events ---------- */
+  const usd = raw => v.cur === "KRW" ? parseFloat(raw) / FX : parseFloat(raw);
+  const READ = {
+    amount:x => { v.amount = num(x, 0, maxOf(v.unit), v.amount); }, cpm:x => { v.cpm = num(x, 50, 3000, SPEECH[v.slang].cpm); },
+    budget:x => { v.budget = num(usd(x), 0, 1e6, DEF.budget); }, own:x => { v.own = num(usd(x), 0, 1e5, 0); if(v.own) v.pick = "own"; }
+  };
+  Object.keys(READ).forEach(k => {
+    $(k).addEventListener("input", () => { if($(k).value === "" && k !== "own") return; READ[k]($(k).value); render(); });
+    $(k).addEventListener("change", () => { READ[k]($(k).value); fill(); render(); });
+  });
+  $("slang").addEventListener("change", () => {
+    v.slang = $("slang").value; v.cpm = SPEECH[v.slang].cpm;
+    if(!SPEECH[v.slang].cpw && v.unit === "words"){ v.unit = "chars"; }
+    fill(); render();
+  });
+  $("pick").addEventListener("change", () => { v.pick = $("pick").value; render(); });
+  $("chart").addEventListener("click", e => { const g = e.target.closest("[data-pick]"); if(g){ v.pick = g.dataset.pick; render(); } });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return; const d = b.dataset;
+    if(d.lang){ lang = d.lang; applyLang(); }
+    else if(d.cur) v.cur = d.cur;
+    else if(d.unit){ v.amount = tidy(fromChars(d.unit, charsOf(v.unit, v.amount, v.slang, v.cpm), v.slang, v.cpm)); v.unit = d.unit; }
+    else if(d.re) v.re = +d.re;
+    else if(d.origin) v.origin = d.origin;
+    else if(d.min){ v.unit = "min"; v.amount = +d.min; }
+    else if(b.id === "reset"){ const cur = v.cur; Object.assign(v, DEF, { cur }); }
+    else return;
+    fill(); render();
+  });
+  $("form").addEventListener("submit", e => e.preventDefault());
+  $("copy").addEventListener("click", () => {
+    const b = $("copy"), done = () => { b.textContent = T[lang].copied; setTimeout(() => { b.innerHTML = D[lang].copy; }, 1800); };
+    const manual = () => window.prompt(T[lang].copyThis, location.href);
+    if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, manual); else manual();
+  });
+  window.addEventListener("resize", draw);
+
+  readUrl(); applyLang(); fill(); render();
+})();
+</script>
+</body>
+</html>

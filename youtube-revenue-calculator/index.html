@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Revenue Calculator: Long-Form vs Shorts, With Break-Even Views</title>
+<meta name="description" content="Estimate YouTube revenue for long-form and Shorts, then see how many views pay back an AI video. Editable RPM, 2027 Shorts rule included. Free, no signup.">
+<meta name="theme-color" content="#be123c">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://rjansrh-lee.github.io/youtube-revenue-calculator/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ViewRate">
+<meta property="og:title" content="YouTube Revenue Calculator: long-form vs Shorts">
+<meta property="og:description" content="Expected monthly and yearly revenue for both formats, and the view count where an AI video pays for itself. Every RPM is editable.">
+<meta property="og:url" content="https://rjansrh-lee.github.io/youtube-revenue-calculator/">
+<meta property="og:image" content="https://rjansrh-lee.github.io/youtube-revenue-calculator/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ViewRate: how many views until the video pays for itself?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YouTube Revenue Calculator: long-form vs Shorts">
+<meta name="twitter:description" content="Expected monthly and yearly revenue for both formats, and the view count where an AI video pays for itself. Every RPM is editable.">
+<meta name="twitter:image" content="https://rjansrh-lee.github.io/youtube-revenue-calculator/og-image.png">
+<meta name="twitter:image:alt" content="ViewRate: how many views until the video pays for itself?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23be123c'/%3E%3Cpath d='M13 45l13-14 9 8 16-19M39 19h12v12' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ViewRate",
+      "url": "https://rjansrh-lee.github.io/youtube-revenue-calculator/",
+      "description": "Estimates YouTube revenue for long-form videos and Shorts from views and RPM, and the views an AI-made video needs to cover its cost.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": [
+        "en",
+        "ko",
+        "ja"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does YouTube pay per 1,000 views?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "YouTube does not publish rates by country or topic. In AIR Media-Tech data from 300 channels (May 2025 to May 2026), the median long-form video earned $2.30 per 1,000 views after YouTube took its share. Shorts earned $0.07 to $0.20 in most niches. If you already have a channel, use the RPM shown in YouTube Studio instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do Shorts earn less than long-form videos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ads work differently. On long-form videos, ads run on your own video and you keep 55% of the net revenue. On Shorts, ads run between videos in the feed. That money goes into a pool, part of it pays for music, and the rest is divided by share of engaged views. You keep 45% of the amount allocated to you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What changes for Shorts on February 1, 2027?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To earn Shorts ad and YouTube Premium revenue for a month, a channel will need at least 10 million qualified Shorts views in the last 90 days. That is about 3.3 million views a month. This calculator applies the rule unless you switch it off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many views does an AI video need to pay for itself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the cost by your RPM and multiply by 1,000. A video that cost $48.72 needs 10,875 long-form views at a $4.48 RPM. At a Shorts RPM of $0.328 it needs 148,537 views. Sponsorships, memberships and product sales can lower that number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is RPM the same as CPM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CPM is what advertisers pay for 1,000 ad impressions, before YouTube takes its share. RPM is what you receive for 1,000 views, after that share, and it counts views that showed no ad. Enter RPM here. If you enter CPM, the result will be far too high."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does video length change the revenue?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, mainly at 8 minutes. YouTube allows mid-roll ads only on monetized videos that are 8 minutes or longer. Length also decides the format: a vertical or square video of up to 3 minutes is treated as a Short. YouTube publishes no figure for the difference, so this page shows a warning instead of changing your RPM."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#fbf7f7; --card:#ffffff; --soft:#f6eeee; --ink:#231418; --muted:#6d5c61; --line:#ebdfe1;
+    --brand:#be123c; --brand-soft:#fdeef1; --good:#15803d; --bad:#b91c1c; --hero:#2e0e18; --hero-ink:#fff3f5; --hero-muted:#dfbbc4;
+    --c1:#be123c; --c2:#2563eb; --warn-bg:#fdf0d5; --warn-ink:#7a4a00;
+    --shadow:0 1px 2px rgba(30,16,30,.05), 0 10px 26px -16px rgba(30,16,30,.22);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#140e10; --card:#1e1518; --soft:#2c2024; --ink:#f7ecee; --muted:#b8a3a9; --line:#3b2b30;
+      --brand:#fb8aa0; --brand-soft:#3a1a23; --good:#4ade80; --bad:#f87171; --hero:#38121e; --hero-ink:#fff3f5; --hero-muted:#d6b0ba;
+      --c1:#e5486a; --c2:#3987e5; --warn-bg:#3d2c0a; --warn-ink:#fbd38a;
+      --shadow:none;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; -webkit-font-smoothing:antialiased}
+  :lang(ko){word-break:keep-all}
+  a{color:var(--brand); text-underline-offset:2px}
+  button,input,select{font:inherit; color:inherit}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  h1,h2,h3{margin:0; letter-spacing:-.02em; line-height:1.2; text-wrap:balance}
+  h1{font-size:clamp(28px,4.6vw,44px); font-weight:800; max-width:20ch; line-height:1.12}
+  h2{font-size:23px; font-weight:800}
+  h3{font-size:16.5px; font-weight:750}
+
+  .top{border-bottom:1px solid var(--line); background:var(--card)}
+  .top .wrap{display:flex; align-items:center; gap:10px; min-height:60px}
+  .top svg{width:32px; height:32px; border-radius:9px; flex:none}
+  .top b{font-size:17px; letter-spacing:-.01em}
+  .top .sub{font-size:13px; color:var(--muted)}
+  .seg{margin-left:auto; display:inline-flex; gap:2px; padding:3px; border-radius:10px; background:var(--soft)}
+  .seg button{border:0; background:transparent; padding:6px 12px; border-radius:8px; font-size:13.5px; font-weight:700; color:var(--muted); cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--card); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.14)}
+
+  .hero{padding:36px 0 24px}
+  .lede{margin:14px 0 0; max-width:62ch; font-size:17px; color:var(--muted)}
+
+  .calc{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,400px); gap:20px; align-items:start}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow)}
+  .group{padding:20px 22px; border-bottom:1px solid var(--line)}
+  .group:last-child{border-bottom:0}
+  .group h2{font-size:17px; margin-bottom:14px}
+  .fields{display:grid; grid-template-columns:1fr 1fr; gap:14px 16px}
+  .full{grid-column:1 / -1}
+  .f label{display:block; margin-bottom:5px; font-size:14px; font-weight:650}
+  .box{display:flex; align-items:center; gap:6px; height:46px; padding:0 12px; border:1px solid var(--line); border-radius:11px; background:var(--bg)}
+  .box:focus-within{border-color:var(--brand); box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+  .box span{color:var(--muted); font-size:14px; font-weight:600; white-space:nowrap}
+  .box input{flex:1; min-width:0; width:100%; border:0; outline:0; background:transparent; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums}
+  select{width:100%; height:46px; padding:0 10px; border:1px solid var(--line); border-radius:11px; background:var(--bg); font-size:16px; font-weight:650}
+  .hint{margin:6px 0 0; font-size:13px; line-height:1.45; color:var(--muted)}
+
+  .result{position:sticky; top:16px; overflow:hidden}
+  .res-top{padding:22px; background:var(--hero); color:var(--hero-ink)}
+  .res-top .k{margin:0; font-size:14px; color:var(--hero-muted)}
+  .res-top .v{margin:4px 0 6px; font-size:clamp(40px,6vw,54px); font-weight:800; letter-spacing:-.03em; line-height:1.05}
+  .res-top .v.no{font-size:26px; line-height:1.2; letter-spacing:-.02em}
+  .res-top .s{margin:0; font-size:14.5px; line-height:1.5; color:var(--hero-muted)}
+  dl{margin:0; padding:8px 22px}
+  dl div{display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:11px 0; border-bottom:1px solid var(--line)}
+  dl div:last-child{border-bottom:0}
+  dt{font-size:14px; color:var(--muted)}
+  dd{margin:0; font-weight:750; font-size:16px; font-variant-numeric:tabular-nums; white-space:nowrap}
+  dd.pos{color:var(--good)} dd.neg{color:var(--bad)}
+  .acts{display:flex; gap:8px; padding:6px 22px 20px}
+  .btn{flex:1; min-height:44px; padding:10px 14px; border:1px solid var(--line); border-radius:11px; background:var(--card); font-size:14.5px; font-weight:700; cursor:pointer}
+  .btn.main{flex:2; background:var(--brand); border-color:var(--brand); color:var(--card)}
+  .btn:hover{opacity:.9}
+  .platform{padding:0 22px 18px; font-size:13.5px; line-height:1.6; color:var(--muted)}
+  .platform a{font-weight:650}
+  .platform small{display:block; font-size:12.5px}
+
+  section{margin-top:44px}
+  .sub2{margin:6px 0 14px; max-width:68ch; font-size:14.5px; color:var(--muted)}
+  .tablewrap{overflow-x:auto}
+  table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+  th,td{padding:13px 18px; text-align:right; border-bottom:1px solid var(--line)}
+  th{font-size:13px; font-weight:650; color:var(--muted); vertical-align:bottom}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+  td{font-size:15px; font-weight:600}
+  tr.me td{background:var(--brand-soft)}
+  .you{margin-left:8px; white-space:nowrap; font-size:12.5px; font-weight:650; color:var(--brand)}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .pad{padding:20px 22px}
+  .pad ul{margin:10px 0 0; padding-left:18px; font-size:14.5px; color:var(--muted)}
+  .pad li{margin:7px 0}
+  details{padding:0 18px; border-bottom:1px solid var(--line)}
+  details:last-child{border-bottom:0}
+  summary{padding:15px 0; font-weight:700; font-size:15.5px; cursor:pointer}
+  .a{padding:0 0 16px; max-width:72ch; font-size:15px; color:var(--muted)}
+
+  .offer{padding:22px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px}
+  .offer div{flex:1 1 300px}
+  .offer p{margin:4px 0 0; font-size:14.5px; color:var(--muted)}
+  .offer a{padding:11px 18px; border-radius:11px; background:var(--brand); color:var(--card); font-weight:700; text-decoration:none}
+
+  .more{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .more a{display:flex; gap:14px; align-items:center; padding:18px 20px; color:var(--ink); text-decoration:none}
+  .more a:hover{border-color:var(--brand)}
+  .more svg{width:42px; height:42px; border-radius:11px; flex:none}
+  .more b{display:block; font-size:16px}
+  .more span{display:block; font-size:14px; line-height:1.45; color:var(--muted)}
+  footer{margin:40px 0 32px; padding-top:16px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 20px; font-size:13px; color:var(--muted)}
+  [hidden]{display:none !important}
+
+  @media (max-width:880px){
+    .calc{grid-template-columns:minmax(0,1fr)}
+    .result{position:static; order:-1}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 14px}
+    .hero{padding:26px 0 18px}
+    .top .sub{display:none}
+    .group,.pad{padding:18px 16px}
+    .res-top{padding:20px 18px}
+    dl{padding:6px 18px} .acts{padding:6px 18px 18px} .platform{padding:0 18px 16px}
+    .two,.more{grid-template-columns:minmax(0,1fr)}
+    th,td{padding:11px 10px}
+    th{font-size:12.5px; line-height:1.35}
+    .you{display:block; margin:0}
+  }
+  @media (max-width:420px){.fields{gap:14px 10px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  .top .seg + .seg{margin-left:0}
+  .lab{display:block; margin-bottom:5px; font-size:14px; font-weight:650}
+  .form-seg{display:flex; margin:0; background:var(--soft)}
+  .form-seg button{flex:1; min-height:40px; padding:6px 8px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chips button{min-height:38px; padding:6px 13px; border:1px solid var(--line); border-radius:999px; background:var(--card); font-size:14px; font-weight:650; cursor:pointer}
+  .chips button[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:var(--card)}
+  .check{display:flex; gap:10px; align-items:flex-start; font-size:14.5px; font-weight:600; cursor:pointer}
+  .check input{width:19px; height:19px; margin:2px 0 0; flex:none; accent-color:var(--brand)}
+  .note{margin:0; padding:11px 13px; border-radius:11px; background:var(--soft); font-size:13.5px; line-height:1.5; color:var(--ink)}
+  .chart{padding:18px 18px 14px}
+  .chart svg{display:block; width:100%; overflow:visible}
+  .chart text{font-size:13px; fill:var(--ink); font-variant-numeric:tabular-nums}
+  .chart text.dim{fill:var(--muted); font-size:12.5px}
+  .chart text.b{font-weight:750}
+  .legend{display:flex; flex-wrap:wrap; gap:6px 18px; margin:0 0 12px; font-size:13px; color:var(--muted)}
+  .legend i{display:inline-block; width:11px; height:11px; margin-right:6px; border-radius:3px; vertical-align:-1px}
+  td small{display:block; margin-top:3px; font-size:12.5px; font-weight:500; line-height:1.45; color:var(--muted)}
+  td:first-child{white-space:normal}
+  #rows td:nth-child(3){white-space:nowrap}
+  .platform .lab,.platform select{color:var(--ink)}
+  .badge{display:inline-block; margin-left:5px; padding:1px 6px; border-radius:5px; font-size:11px; font-weight:750; line-height:1.5; vertical-align:1px; background:var(--soft); color:var(--muted)}
+  .badge.cn{background:#b91c1c; color:#fff}
+  .badge.warn{background:var(--warn-bg); color:var(--warn-ink)}
+  .src{margin:12px 0 0; font-size:13px; line-height:1.6; color:var(--muted)}
+  @media (max-width:640px){
+    .top .wrap{gap:8px} .top b{font-size:15.5px} .top .seg button{padding:6px 8px; font-size:12.5px}
+    .chart{padding:14px 12px 12px}
+    td{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#be123c"/><path d="M13 45l13-14 9 8 16-19M39 19h12v12" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>ViewRate</b>
+    <span class="sub" data-i18n="sub">YouTube long-form and Shorts revenue calculator</span>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="false">KO</button>
+      <button type="button" data-lang="ja" lang="ja" aria-label="日本語" aria-pressed="false">JA</button>
+    </div>
+    <div class="seg" role="group" aria-label="Currency">
+      <button type="button" data-cur="USD" aria-label="USD" aria-pressed="true">$</button>
+      <button type="button" data-cur="KRW" aria-label="KRW" aria-pressed="false">₩</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="hero">
+    <h1 data-i18n="h1">How many views until the video pays for itself?</h1>
+    <p class="lede" data-i18n="lede">Enter your views and what the video cost to make. You get expected monthly and yearly revenue for long-form and Shorts, and the view count where an AI video breaks even. The RPM examples are estimates, and you can change every one.</p>
+  </div>
+
+  <div class="calc">
+    <form class="card" id="form" novalidate>
+      <div class="group">
+        <h2 data-i18n="g1">Your audience</h2>
+        <div class="fields">
+          <div class="f"><label for="region" data-i18n="lRegion">Where viewers live</label><select id="region"><option value="us" data-i18n="rUs">United States</option><option value="kr" data-i18n="rKr">South Korea</option><option value="jp" data-i18n="rJp">Japan</option></select></div>
+          <div class="f"><label for="niche" data-i18n="lNiche">Topic</label><select id="niche"><option value="fin" data-i18n="nFin">Finance</option><option value="tech" data-i18n="nTech">Tech</option><option value="ai" data-i18n="nAi">AI</option><option value="ent" data-i18n="nEnt">Entertainment</option></select></div>
+          <p class="hint full" style="margin-top:0" data-i18n="hPre">Choosing a country or topic fills in an example RPM below. These are estimates from public studies, not YouTube figures.</p>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 data-i18n="g2">Long-form</h2>
+        <div class="fields">
+          <div class="f"><label for="lv" data-i18n="lLv">Views per month</label><div class="box"><input id="lv" type="number" inputmode="numeric" min="0" step="any"></div></div>
+          <div class="f"><label for="lr" data-i18n="lLr">RPM, per 1,000 views</label><div class="box"><span class="cur">$</span><input id="lr" type="number" inputmode="decimal" min="0" step="any"></div></div>
+          <p class="hint full" style="margin-top:0" id="lrHint"></p>
+          <div class="f full"><label for="len" data-i18n="lLen">Video length</label><div class="box"><input id="len" type="number" inputmode="decimal" min="0.5" max="600" step="any"><span data-i18n="uMin">min</span></div><p class="hint" id="lenHint"></p></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 data-i18n="g3">Shorts</h2>
+        <div class="fields">
+          <div class="f"><label for="sv" data-i18n="lSv">Engaged views per month</label><div class="box"><input id="sv" type="number" inputmode="numeric" min="0" step="any"></div></div>
+          <div class="f"><label for="sr" data-i18n="lSr">RPM, per 1,000 views</label><div class="box"><span class="cur">$</span><input id="sr" type="number" inputmode="decimal" min="0" step="any"></div></div>
+          <p class="hint full" style="margin-top:0" id="srHint"></p>
+          <label class="check full"><input type="checkbox" id="rule"><span data-i18n="lRule">Apply the February 2027 rule: no Shorts ad revenue below 10M views in 90 days</span></label>
+          <p class="note full" id="ruleNote"></p>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 data-i18n="g4">What one video costs to make</h2>
+        <div class="fields">
+          <div class="f"><label for="cv" data-i18n="lCv">AI footage</label><div class="box"><span class="cur">$</span><input id="cv" type="number" inputmode="decimal" min="0" step="any"></div><p class="hint"><a id="inClip" href="https://rjansrh-lee.github.io/ai-video-cost-calculator/" data-i18n="aClip">Price it in ClipRate</a></p></div>
+          <div class="f"><label for="cn" data-i18n="lCn">AI narration</label><div class="box"><span class="cur">$</span><input id="cn" type="number" inputmode="decimal" min="0" step="any"></div><p class="hint"><a id="inVoice" href="https://rjansrh-lee.github.io/ai-voice-cost-calculator/" data-i18n="aVoice">Price it in VoiceRate</a></p></div>
+          <div class="f full"><label for="co" data-i18n="lCo">Everything else: editing, music, your time</label><div class="box"><span class="cur">$</span><input id="co" type="number" inputmode="decimal" min="0" step="any"></div></div>
+          <p class="hint full" style="margin-top:0" data-i18n="hCost">The starting example is 10 minutes of Muse Video 2 at $0.08 a second, narrated with Eleven v4.</p>
+        </div>
+      </div>
+    </form>
+
+    <div class="card result">
+      <div class="res-top" aria-live="polite">
+        <p class="k" id="heroK"></p>
+        <p class="v" id="heroV"></p>
+        <p class="s" id="heroS"></p>
+      </div>
+      <dl>
+        <div><dt data-i18n="dLong">Long-form per month</dt><dd id="oLong"></dd></div>
+        <div><dt data-i18n="dShort">Shorts per month</dt><dd id="oShort"></dd></div>
+        <div><dt data-i18n="dYear">Both, per year</dt><dd id="oYear"></dd></div>
+        <div><dt data-i18n="dCost">Cost of one video</dt><dd id="oCost"></dd></div>
+      </dl>
+      <div class="acts">
+        <button type="button" class="btn main" id="copy" data-i18n="copy">Copy share link</button>
+        <button type="button" class="btn" id="reset" data-i18n="reset">Reset</button>
+      </div>
+      <div class="platform"><a id="inEven" href="https://rjansrh-lee.github.io/break-even-calculator/" data-i18n="aEven">Selling a product too? Send this cost to BreakRate</a></div>
+    </div>
+  </div>
+
+  <section>
+    <h2 id="chartH" data-i18n="cH">Expected revenue: long-form and Shorts</h2>
+    <p class="sub2" data-i18n="cP">Your views × your RPM. A year is 12 equal months, although ad rates usually peak before the holidays and drop in January.</p>
+    <div class="card chart"><div class="legend"><span><i style="background:var(--c1)"></i><span data-i18n="long">Long-form</span></span><span><i style="background:var(--c2)"></i><span data-i18n="short">Shorts</span></span></div><div id="chart"></div></div>
+    <div class="card tablewrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th scope="col" data-i18n="t1">Format</th><th scope="col" data-i18n="t2">Per month</th><th scope="col" data-i18n="t3">Per year</th><th scope="col" data-i18n="t4">Views to break even</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sH">Why the two formats pay so differently</h2>
+    <p class="sub2" data-i18n="sP">RPM is what is left after these splits, so do not subtract YouTube's share again.</p>
+    <div class="two" style="margin-top:0">
+      <div class="card pad">
+        <h3 data-i18n="s1h">Long-form: 55% of ads on your video</h3>
+        <ul data-i18n="s1">
+          <li>Ads run on the watch page of your own video.</li>
+          <li>You receive 55% of the net ad revenue.</li>
+          <li>Mid-roll ads are possible from 8 minutes.</li>
+          <li>What you earn depends on the ads your viewers saw.</li>
+        </ul>
+        <p class="src"><a href="https://support.google.com/youtube/answer/72902?hl=en" target="_blank" rel="nofollow noopener" data-i18n="s1a">YouTube Help: revenue share</a></p>
+      </div>
+      <div class="card pad">
+        <h3 data-i18n="s2h">Shorts: 45% of your slice of a pool</h3>
+        <ul data-i18n="s2">
+          <li>Ads run between Shorts in the feed, and the money is pooled by country.</li>
+          <li>Music is paid first: one track sends half of that Short's revenue to licensing, two tracks send two thirds.</li>
+          <li>The pool is divided by share of engaged views, and you keep 45% of your part.</li>
+          <li>From February 1, 2027 you need 10M qualified Shorts views in 90 days to be paid from it.</li>
+        </ul>
+        <p class="src"><a href="https://support.google.com/youtube/answer/12504220?hl=en" target="_blank" rel="nofollow noopener" data-i18n="s2a">YouTube Help: Shorts monetization</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card pad">
+      <h3 data-i18n="m1h">Where the example RPMs come from</h3>
+      <ul data-i18n="m1">
+        <li>Long-form = country average × (topic median ÷ all-topic median of $2.30). Combining the two studies is our own estimate.</li>
+        <li>Country averages are modeled by Dynamoi: US $4.42, South Korea $2.33, Japan $2.50.</li>
+        <li>Topic medians come from AIR Media-Tech: Finance $2.01 (only three channels), Tech $2.33, Entertainment $2.43. The range covers the middle half of channels.</li>
+        <li>AI has no figure of its own, so it uses Tech.</li>
+        <li>Shorts figures are AIR Media-Tech's by country: US $0.328, South Korea $0.185, Japan $0.144.</li>
+      </ul>
+      <p class="src"><a href="https://dynamoi.com/data/youtube-adsense-rpm/us" target="_blank" rel="nofollow noopener">Dynamoi</a> · <a href="https://air.io/en/air-data-findings/youtube-monetization-statistics-2026" target="_blank" rel="nofollow noopener">AIR Media-Tech, long-form</a> · <a href="https://air.io/en/monetization/what-rpm-can-you-expect-from-shorts-in-2026" target="_blank" rel="nofollow noopener">AIR Media-Tech, Shorts</a></p>
+    </div>
+    <div class="card pad">
+      <h3 data-i18n="m2h">What it leaves out</h3>
+      <ul data-i18n="m2">
+        <li>YouTube Partner Program approval. Ad revenue starts at 1,000 subscribers plus 4,000 watch hours in 12 months or 10M Shorts views in 90 days.</li>
+        <li>Sponsorships, affiliate sales and your own products.</li>
+        <li>Tax, withholding and exchange fees. KRW uses 1 USD = 1,338 KRW (December 24, 2026).</li>
+        <li>Seasons and viral spikes. This is an estimate, not a promise of income.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:14px" data-i18n="faqH">Questions creators ask</h2>
+    <div class="card">
+      <details open><summary data-i18n="q1">How much does YouTube pay per 1,000 views?</summary><div class="a" data-i18n="a1">YouTube does not publish rates by country or topic. In AIR Media-Tech data from 300 channels (May 2025 to May 2026), the median long-form video earned $2.30 per 1,000 views after YouTube took its share. Shorts earned $0.07 to $0.20 in most niches. If you already have a channel, use the RPM shown in YouTube Studio instead.</div></details>
+      <details><summary data-i18n="q2">Why do Shorts earn less than long-form videos?</summary><div class="a" data-i18n="a2">The ads work differently. On long-form videos, ads run on your own video and you keep 55% of the net revenue. On Shorts, ads run between videos in the feed. That money goes into a pool, part of it pays for music, and the rest is divided by share of engaged views. You keep 45% of the amount allocated to you.</div></details>
+      <details><summary data-i18n="q3">What changes for Shorts on February 1, 2027?</summary><div class="a" data-i18n="a3">To earn Shorts ad and YouTube Premium revenue for a month, a channel will need at least 10 million qualified Shorts views in the last 90 days. That is about 3.3 million views a month. This calculator applies the rule unless you switch it off.</div></details>
+      <details><summary data-i18n="q4">How many views does an AI video need to pay for itself?</summary><div class="a" data-i18n="a4">Divide the cost by your RPM and multiply by 1,000. A video that cost $48.72 needs 10,875 long-form views at a $4.48 RPM. At a Shorts RPM of $0.328 it needs 148,537 views. Sponsorships, memberships and product sales can lower that number.</div></details>
+      <details><summary data-i18n="q5">Is RPM the same as CPM?</summary><div class="a" data-i18n="a5">No. CPM is what advertisers pay for 1,000 ad impressions, before YouTube takes its share. RPM is what you receive for 1,000 views, after that share, and it counts views that showed no ad. Enter RPM here. If you enter CPM, the result will be far too high.</div></details>
+      <details><summary data-i18n="q6">Does video length change the revenue?</summary><div class="a" data-i18n="a6">Yes, mainly at 8 minutes. YouTube allows mid-roll ads only on monetized videos that are 8 minutes or longer. Length also decides the format: a vertical or square video of up to 3 minutes is treated as a Short. YouTube publishes no figure for the difference, so this page shows a warning instead of changing your RPM.</div></details>
+    </div>
+  </section>
+
+  <section class="more" aria-label="Related free tools">
+    <a class="card" id="toClip" href="https://rjansrh-lee.github.io/ai-video-cost-calculator/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#0f766e"/><path d="M25 18.5v27l22-13.5z" fill="#fff"/></svg>
+      <div><b>ClipRate</b><span data-i18n="xClip">What a minute of AI video costs, model by model.</span></div></a>
+    <a class="card" id="toVoice" href="https://rjansrh-lee.github.io/ai-voice-cost-calculator/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#a21caf"/><path d="M14 28v8M23 21v22M32 14v36M41 22v20M50 28v8" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+      <div><b>VoiceRate</b><span data-i18n="xVoice">What AI narration costs, service by service.</span></div></a>
+    <a class="card" id="toEven" href="https://rjansrh-lee.github.io/break-even-calculator/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#b45309"/><path d="M14 36h36" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M15 47L49 18" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+      <div><b>BreakRate</b><span data-i18n="xEven">How many sales until a digital product pays off.</span></div></a>
+    <a class="card" id="toKeep" href="https://rjansrh-lee.github.io/creator-fee-calculator/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#4f46e5"/><rect x="18" y="24" width="7" height="20" rx="2" fill="#fff"/><rect x="29" y="30" width="7" height="14" rx="2" fill="#fff" opacity=".85"/><rect x="40" y="20" width="7" height="24" rx="2" fill="#fff" opacity=".7"/></svg>
+      <div><b>KeepRate</b><span data-i18n="xKeep">Exact seller fees, with VAT and payouts included.</span></div></a>
+  </section>
+
+  <footer>
+    <div data-i18n="foot1">ViewRate runs entirely in your browser. No tracking, no signup. Your inputs exist only in the share link.</div>
+    <div><a href="https://rjansrh-lee.github.io/tools/" data-i18n="foot2">All free tools</a></div>
+  </footer>
+</main>
+
+<noscript><p class="wrap">This calculator needs JavaScript. Formula: revenue = views ÷ 1,000 × RPM. Break-even views = cost ÷ RPM × 1,000.</p></noscript>
+
+<script>
+/* ===== ENGINE:START ===== pure math, no DOM. Money in USD.
+   Example RPMs, read Dec 25, 2026. Third-party estimates, not YouTube figures.
+   long: Dynamoi modeled country average | short: AIR Media-Tech Shorts RPM by country
+   NICHE: AIR Media-Tech long-form [median, 25th percentile, 75th percentile]; ALL is its all-niche median */
+const REGION = { us:{ long:4.42, short:0.328 }, kr:{ long:2.33, short:0.185 }, jp:{ long:2.50, short:0.144 } };
+const NICHE = { fin:[2.01, 0.73, 5.17], tech:[2.33, 0.70, 3.71], ai:[2.33, 0.70, 3.71], ent:[2.43, 0.88, 5.02] };
+const ALL = 2.30, RULE_VIEWS = 1e7;             // 10M qualified Shorts views in 90 days, from Feb 1, 2027
+
+function longPreset(region, niche){ return NICHE[niche].map(x => Math.round(REGION[region].long * x / ALL * 100) / 100); }
+function project(i){
+  const long = i.lv / 1000 * i.lr, shortRaw = i.sv / 1000 * i.sr, views90 = i.sv * 3, eligible = views90 >= RULE_VIEWS;
+  return { long, shortRaw, views90, eligible, short: i.rule && !eligible ? 0 : shortRaw };
+}
+function breakEven(cost, rpm){ return rpm > 0 ? Math.ceil(cost / rpm * 1000 - 1e-6) : null; }
+/* ===== ENGINE:END ===== */
+
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id), all = s => Array.from(document.querySelectorAll(s));
+  const FX = 1338;                                              // 1 USD = 1,338 KRW, Dec 24, 2026
+  const HOME = "https://rjansrh-lee.github.io/";
+
+  const T = {
+    en:{
+      heroK:"This video pays for itself at", views:n => n + " views", heroS:(r, s) => "As a long-form video at a " + r + " RPM. As a Short it would take " + s + " views.",
+      free:"Enter a cost", freeS:"Add what the video cost to make and you get the views it needs.", never:"No RPM, no break-even", neverS:"Enter an RPM above 0.",
+      lr:(m, a, b) => "Example: " + m + ", with a typical range of " + a + " to " + b + ". Replace it with the RPM from YouTube Studio if you have one.",
+      sr:(m, lo) => "Example: " + m + " for this country. Most niches earned " + lo + ".",
+      short:"Under 8 minutes: no mid-roll ads, so plan toward the low end of the range.", tiny:"Up to 3 minutes: a vertical or square video this short counts as a Short.", long:"8 minutes or longer: mid-roll ads are allowed.",
+      ok:n => "About " + n + " views in 90 days. That is above the 10M line.",
+      off:(n, m) => "About " + n + " views in 90 days, below the 10M line. From February 1, 2027 Shorts ads would pay nothing. Until then this is about " + m + " a month.",
+      offRaw:n => "About " + n + " views in 90 days, below the 10M line. The revenue shown stops on February 1, 2027.",
+      month:"Per month", year:"Per year", rpm:r => "RPM " + r, needs:"and 10M in 90 days", copied:"Link copied", copyThis:"Copy this link:", none:"–"
+    },
+    ko:{
+      title:"유튜브 수익 계산기: 롱폼·쇼츠 RPM과 손익분기 조회수",
+      heroK:"이 영상의 본전 조회수", views:n => n + "회", heroS:(r, s) => "RPM " + r + " 롱폼 기준입니다. 쇼츠라면 " + s + "회가 필요합니다.",
+      free:"제작비를 넣어 주세요", freeS:"영상 제작비를 넣으면 필요한 조회수를 알려 드립니다.", never:"RPM이 0입니다", neverS:"0보다 큰 RPM을 넣어 주세요.",
+      lr:(m, a, b) => "추정 예시 " + m + ", 일반적인 범위 " + a + " ~ " + b + ". 유튜브 스튜디오에 내 RPM이 있으면 그 값으로 바꾸세요.",
+      sr:(m, lo) => "이 국가의 추정 예시 " + m + ". 대부분의 분야는 " + lo + "였습니다.",
+      short:"8분 미만은 중간 광고를 넣을 수 없습니다. 범위의 낮은 쪽으로 잡으세요.", tiny:"3분 이하의 세로·정사각 영상은 쇼츠로 분류됩니다.", long:"8분 이상이라 중간 광고를 넣을 수 있습니다.",
+      ok:n => "90일 조회수 약 " + n + " 회로 1,000만 회 기준을 넘습니다.",
+      off:(n, m) => "90일 조회수 약 " + n + " 회로 1,000만 회에 못 미칩니다. 2027년 2월 1일부터 쇼츠 광고 수익이 0이 됩니다. 그전까지는 월 " + m + " 정도입니다.",
+      offRaw:n => "90일 조회수 약 " + n + " 회로 1,000만 회에 못 미칩니다. 표시된 수익은 2027년 2월 1일부터 나오지 않습니다.",
+      month:"월", year:"연", rpm:r => "RPM " + r, needs:"단, 90일 1,000만 회 필요", copied:"링크를 복사했습니다", copyThis:"이 링크를 복사하세요:", none:"–"
+    },
+    ja:{
+      title:"YouTube収益計算機：長尺・ショートのRPMと損益分岐の再生数",
+      heroK:"この動画の元が取れる再生数", views:n => n + "回", heroS:(r, s) => "RPM " + r + " の長尺動画の場合です。ショートなら " + s + "回必要です。",
+      free:"制作費を入力してください", freeS:"動画の制作費を入れると、必要な再生数を表示します。", never:"RPMが0です", neverS:"0より大きいRPMを入力してください。",
+      lr:(m, a, b) => "推定例 " + m + "、一般的な範囲は " + a + "〜" + b + "。YouTube Studioに自分のRPMがあれば置き換えてください。",
+      sr:(m, lo) => "この国の推定例 " + m + "。多くのジャンルは " + lo + " でした。",
+      short:"8分未満はミッドロール広告を入れられません。範囲の低いほうで見積もってください。", tiny:"3分以内の縦長・正方形の動画はショートとして扱われます。", long:"8分以上なのでミッドロール広告を入れられます。",
+      ok:n => "90日で約" + n + "回となり、1,000万回の基準を超えます。",
+      off:(n, m) => "90日で約" + n + "回となり、1,000万回に届きません。2027年2月1日からショート広告の収益は0になります。それまでは月 " + m + " ほどです。",
+      offRaw:n => "90日で約" + n + "回となり、1,000万回に届きません。表示の収益は2027年2月1日から発生しなくなります。",
+      month:"月", year:"年", rpm:r => "RPM " + r, needs:"90日で1,000万回が条件", copied:"リンクをコピーしました", copyThis:"このリンクをコピーしてください:", none:"–"
+    }
+  };
+
+  const D = { ko:{
+    xClip:"AI 영상 1분의 비용을 모델별로 비교합니다.",
+    xVoice:"AI 내레이션 비용을 서비스별로 비교합니다.",
+    xEven:"디지털 상품이 몇 번째 판매부터 남는지 계산합니다.",
+    xKeep:"VAT와 정산 비용까지 넣은 정확한 판매 수수료.",
+    foot2:"무료 도구 전체 보기",
+    copy:"공유 링크 복사",
+    reset:"초기화",
+    sub:"유튜브 롱폼·쇼츠 수익 계산기",
+    h1:"몇 회 조회되면 본전일까요?",
+    lede:"조회수와 영상 제작비를 넣으세요. 롱폼과 쇼츠의 월·연 예상 수익, 그리고 AI 영상 제작비를 회수하는 조회수를 알려 드립니다. RPM은 추정 예시이며 모두 직접 바꿀 수 있습니다.",
+    g1:"시청자",
+    lRegion:"시청자 국가",
+    rUs:"미국",
+    rKr:"한국",
+    rJp:"일본",
+    lNiche:"분야",
+    nFin:"금융",
+    nTech:"테크",
+    nAi:"AI",
+    nEnt:"엔터테인먼트",
+    hPre:"국가나 분야를 고르면 아래에 RPM 예시가 채워집니다. 공개 조사로 추정한 값이며 유튜브 공식 수치가 아닙니다.",
+    g2:"롱폼",
+    lLv:"월 조회수",
+    lLr:"RPM (조회수 1,000회당)",
+    lLen:"영상 길이",
+    uMin:"분",
+    g3:"쇼츠",
+    lSv:"월 참여 조회수",
+    lSr:"RPM (조회수 1,000회당)",
+    lRule:"2027년 2월 규정 적용: 90일 1,000만 회 미만이면 쇼츠 광고 수익 없음",
+    g4:"영상 1편 제작비",
+    lCv:"AI 영상",
+    lCn:"AI 내레이션",
+    lCo:"그 밖의 비용: 편집, 음악, 내 시간",
+    aClip:"ClipRate에서 계산",
+    aVoice:"VoiceRate에서 계산",
+    hCost:"처음 보이는 예시는 초당 $0.08인 Muse Video 2로 10분을 만들고 Eleven v4로 내레이션을 넣은 비용입니다.",
+    dLong:"롱폼 월 수익",
+    dShort:"쇼츠 월 수익",
+    dYear:"합계 연 수익",
+    dCost:"영상 1편 제작비",
+    aEven:"상품도 판매하나요? 이 비용을 BreakRate로 보내기",
+    cH:"예상 수익: 롱폼과 쇼츠",
+    cP:"조회수 × RPM입니다. 1년은 같은 달이 12번 반복된다고 계산합니다. 실제 광고 단가는 보통 연말에 가장 높고 1월에 떨어집니다.",
+    long:"롱폼",
+    short:"쇼츠",
+    t1:"형식",
+    t2:"월 수익",
+    t3:"연 수익",
+    t4:"본전 조회수",
+    sH:"두 형식의 수익이 크게 다른 이유",
+    sP:"RPM은 아래 배분이 끝난 뒤의 금액입니다. 유튜브 몫을 다시 빼지 마세요.",
+    s1h:"롱폼: 내 영상 광고의 55%",
+    s1:"<li>내 영상의 시청 페이지에 광고가 붙습니다.</li><li>순 광고 수익의 55%를 받습니다.</li><li>8분부터 중간 광고를 넣을 수 있습니다.</li><li>내 시청자가 본 광고에 따라 수익이 달라집니다.</li>",
+    s1a:"유튜브 고객센터: 수익 배분",
+    s2h:"쇼츠: 공동 재원 중 내 몫의 45%",
+    s2:"<li>쇼츠 피드 사이에 광고가 나오고, 수익은 국가별로 모입니다.</li><li>음악 비용이 먼저 나갑니다. 1곡을 쓰면 그 쇼츠 수익의 절반, 2곡이면 3분의 2가 음원 사용료로 갑니다.</li><li>남은 재원을 참여 조회수 비중으로 나누고, 그중 45%를 받습니다.</li><li>2027년 2월 1일부터는 90일간 유효 쇼츠 조회수 1,000만 회가 있어야 받을 수 있습니다.</li>",
+    s2a:"유튜브 고객센터: 쇼츠 수익 창출",
+    m1h:"RPM 예시의 근거",
+    m1:"<li>롱폼 = 국가 평균 × (분야 중앙값 ÷ 전체 중앙값 $2.30). 두 조사를 합친 것은 직접 만든 추정 방식입니다.</li><li>국가 평균은 Dynamoi의 모델 추정치입니다. 미국 $4.42, 한국 $2.33, 일본 $2.50.</li><li>분야 중앙값은 AIR Media-Tech 자료입니다. 금융 $2.01(채널 3개뿐), 테크 $2.33, 엔터테인먼트 $2.43. 범위는 가운데 절반의 채널입니다.</li><li>AI는 별도 수치가 없어 테크 값을 씁니다.</li><li>쇼츠는 AIR Media-Tech의 국가별 수치입니다. 미국 $0.328, 한국 $0.185, 일본 $0.144.</li>",
+    m2h:"반영하지 않는 것",
+    m2:"<li>유튜브 파트너 프로그램 승인. 광고 수익은 구독자 1,000명에 더해 12개월 시청 4,000시간 또는 90일 쇼츠 1,000만 회를 채워야 시작됩니다.</li><li>협찬, 제휴 판매, 내 상품 매출.</li><li>세금, 원천징수, 환전 수수료. 원화는 1 USD = 1,338 KRW(2026년 12월 24일)로 환산합니다.</li><li>계절 변동과 급상승. 추정치이며 수익을 보장하지 않습니다.</li>",
+    faqH:"크리에이터가 자주 묻는 질문",
+    q1:"유튜브는 조회수 1,000회당 얼마를 주나요?",
+    a1:"유튜브는 국가별, 분야별 단가를 공개하지 않습니다. AIR Media-Tech가 300개 채널을 집계한 자료(2025년 5월~2026년 5월)에서 롱폼 중앙값은 유튜브 몫을 뺀 뒤 1,000회당 $2.30였습니다. 쇼츠는 대부분의 분야에서 $0.07~$0.20였습니다. 이미 채널이 있다면 유튜브 스튜디오에 나오는 RPM을 쓰세요.",
+    q2:"쇼츠는 왜 롱폼보다 수익이 적나요?",
+    a2:"광고 방식이 다릅니다. 롱폼은 내 영상에 광고가 붙고 순수익의 55%를 받습니다. 쇼츠는 피드의 영상 사이에 광고가 나옵니다. 그 수익을 한데 모아 일부를 음악 비용으로 쓰고, 나머지를 참여 조회수 비중대로 나눕니다. 그렇게 배정된 금액의 45%를 받습니다.",
+    q3:"2027년 2월 1일부터 쇼츠는 무엇이 달라지나요?",
+    a3:"그달의 쇼츠 광고와 YouTube Premium 수익을 받으려면 최근 90일간 유효 쇼츠 조회수가 1,000만 회 이상이어야 합니다. 한 달에 약 330만 회입니다. 이 계산기는 직접 끄지 않는 한 이 규정을 적용합니다.",
+    q4:"AI 영상은 몇 회 조회되어야 본전인가요?",
+    a4:"제작비를 RPM으로 나누고 1,000을 곱하면 됩니다. $48.72가 든 영상은 RPM $4.48인 롱폼이라면 10,875회, RPM $0.328인 쇼츠라면 148,537회가 필요합니다. 협찬, 멤버십, 상품 판매가 있으면 필요한 조회수가 줄어듭니다.",
+    q5:"RPM과 CPM은 같은 것인가요?",
+    a5:"아니요. CPM은 광고주가 광고 노출 1,000회에 내는 금액이며 유튜브 몫을 빼기 전입니다. RPM은 그 몫을 뺀 뒤 조회수 1,000회당 내가 받는 금액이고, 광고가 나오지 않은 조회도 포함합니다. 여기에는 RPM을 넣으세요. CPM을 넣으면 결과가 실제보다 훨씬 크게 나옵니다.",
+    q6:"영상 길이에 따라 수익이 달라지나요?",
+    a6:"네, 8분이 가장 큰 기준입니다. 중간 광고는 수익 창출 중인 8분 이상 영상에만 넣을 수 있습니다. 길이는 형식도 결정합니다. 3분 이하의 세로·정사각 영상은 쇼츠로 분류됩니다. 유튜브가 차이를 수치로 공개하지 않으므로, 이 페이지는 RPM을 바꾸지 않고 안내만 표시합니다.",
+    foot1:"ViewRate는 브라우저 안에서만 계산합니다. 추적도 가입도 없습니다. 입력값은 공유 링크에만 남습니다."
+  }, ja:{
+    xClip:"AI動画1分の費用をモデル別に比較します。",
+    xVoice:"AIナレーションの費用をサービス別に比較します。",
+    xEven:"デジタル商品が何件目の販売で黒字になるかを計算します。",
+    xKeep:"VATと出金費用まで含めた正確な販売手数料。",
+    foot2:"無料ツール一覧",
+    copy:"共有リンクをコピー",
+    reset:"リセット",
+    sub:"YouTube長尺・ショート収益計算機",
+    h1:"何回再生されれば元が取れる？",
+    lede:"再生数と動画の制作費を入力してください。長尺とショートの月間・年間の予想収益と、AI動画の制作費を回収できる再生数を表示します。RPMは推定例で、すべて変更できます。",
+    g1:"視聴者",
+    lRegion:"視聴者の国",
+    rUs:"アメリカ",
+    rKr:"韓国",
+    rJp:"日本",
+    lNiche:"ジャンル",
+    nFin:"金融",
+    nTech:"テック",
+    nAi:"AI",
+    nEnt:"エンタメ",
+    hPre:"国やジャンルを選ぶと、下にRPMの例が入ります。公開調査から推定した値で、YouTubeの公式値ではありません。",
+    g2:"長尺動画",
+    lLv:"月間再生数",
+    lLr:"RPM（1,000回あたり）",
+    lLen:"動画の長さ",
+    uMin:"分",
+    g3:"ショート",
+    lSv:"月間エンゲージビュー",
+    lSr:"RPM（1,000回あたり）",
+    lRule:"2027年2月のルールを適用：90日で1,000万回未満ならショート広告の収益なし",
+    g4:"動画1本の制作費",
+    lCv:"AI映像",
+    lCn:"AIナレーション",
+    lCo:"その他：編集、音楽、自分の時間",
+    aClip:"ClipRateで計算",
+    aVoice:"VoiceRateで計算",
+    hCost:"最初の例は、1秒$0.08のMuse Video 2で10分を作り、Eleven v4でナレーションを付けた費用です。",
+    dLong:"長尺の月間収益",
+    dShort:"ショートの月間収益",
+    dYear:"合計の年間収益",
+    dCost:"動画1本の制作費",
+    aEven:"商品も販売しますか？ この費用をBreakRateへ送る",
+    cH:"予想収益：長尺とショート",
+    cP:"再生数 × RPM です。1年は同じ月が12回続くものとして計算します。実際の広告単価は年末に高く、1月に下がるのが普通です。",
+    long:"長尺",
+    short:"ショート",
+    t1:"形式",
+    t2:"月間",
+    t3:"年間",
+    t4:"元が取れる再生数",
+    sH:"2つの形式で収益が大きく違う理由",
+    sP:"RPMは下の分配が終わった後の金額です。YouTubeの取り分をもう一度引かないでください。",
+    s1h:"長尺：自分の動画の広告の55%",
+    s1:"<li>自分の動画の再生ページに広告が付きます。</li><li>広告の純収益の55%を受け取ります。</li><li>8分以上でミッドロール広告を入れられます。</li><li>視聴者が見た広告によって収益が変わります。</li>",
+    s1a:"YouTubeヘルプ：収益分配",
+    s2h:"ショート：プールのうち自分の分の45%",
+    s2:"<li>広告はショートフィードの動画の間に流れ、収益は国ごとにまとめられます。</li><li>音楽の費用が先に引かれます。1曲ならそのショートの収益の半分、2曲なら3分の2がライセンス料になります。</li><li>残りをエンゲージビューの割合で分け、その45%を受け取ります。</li><li>2027年2月1日からは、90日間で有効なショート視聴回数1,000万回が必要です。</li>",
+    s2a:"YouTubeヘルプ：ショートの収益化",
+    m1h:"RPMの例の根拠",
+    m1:"<li>長尺 = 国の平均 ×（ジャンル中央値 ÷ 全体の中央値 $2.30）。2つの調査の組み合わせは当サイト独自の推定です。</li><li>国の平均はDynamoiのモデル推定値です。アメリカ $4.42、韓国 $2.33、日本 $2.50。</li><li>ジャンル中央値はAIR Media-Techの資料です。金融 $2.01（3チャンネルのみ）、テック $2.33、エンタメ $2.43。範囲は中央の半数のチャンネルです。</li><li>AIは個別の数値がないため、テックの値を使います。</li><li>ショートはAIR Media-Techの国別の数値です。アメリカ $0.328、韓国 $0.185、日本 $0.144。</li>",
+    m2h:"含まれないもの",
+    m2:"<li>YouTubeパートナープログラムの承認。広告収益は、登録者1,000人に加えて、12か月で総再生4,000時間、または90日でショート1,000万回を満たしてから始まります。</li><li>スポンサー、アフィリエイト、自分の商品の売上。</li><li>税金、源泉徴収、両替手数料。ウォンは 1 USD = 1,338 KRW（2026年12月24日）で換算します。</li><li>季節変動と急な伸び。推定値であり、収入を約束するものではありません。</li>",
+    faqH:"よくある質問",
+    q1:"YouTubeは1,000回再生でいくら支払いますか？",
+    a1:"YouTubeは国別・ジャンル別の単価を公表していません。AIR Media-Techが300チャンネルを集計した資料（2025年5月〜2026年5月）では、長尺の中央値はYouTubeの取り分を引いた後で1,000回あたり$2.30でした。ショートは多くのジャンルで$0.07〜$0.20でした。すでにチャンネルがあるなら、YouTube Studioに表示されるRPMを使ってください。",
+    q2:"ショートの収益が長尺より少ないのはなぜですか？",
+    a2:"広告の仕組みが違います。長尺は自分の動画に広告が付き、純収益の55%を受け取ります。ショートはフィードの動画の間に広告が流れます。その収益をまとめ、一部を音楽の費用に充て、残りをエンゲージビューの割合で分けます。割り当てられた金額の45%を受け取ります。",
+    q3:"2027年2月1日からショートはどう変わりますか？",
+    a3:"その月のショート広告とYouTube Premiumの収益を受け取るには、直近90日間で有効なショート視聴回数が1,000万回以上必要になります。1か月で約330万回です。この計算機は、オフにしない限りこのルールを適用します。",
+    q4:"AI動画は何回再生されれば元が取れますか？",
+    a4:"制作費をRPMで割り、1,000を掛けます。$48.72かかった動画は、RPM $4.48の長尺なら10,875回、RPM $0.328のショートなら148,537回必要です。スポンサー、メンバーシップ、商品の販売があれば、必要な再生数は減ります。",
+    q5:"RPMとCPMは同じですか？",
+    a5:"いいえ。CPMは広告主が広告表示1,000回に支払う金額で、YouTubeの取り分を引く前です。RPMはその取り分を引いた後に再生1,000回あたりで受け取る金額で、広告が出なかった再生も含みます。ここにはRPMを入力してください。CPMを入れると、結果が実際よりずっと大きくなります。",
+    q6:"動画の長さで収益は変わりますか？",
+    a6:"はい、特に8分が境目です。ミッドロール広告は、収益化している8分以上の動画にだけ入れられます。長さは形式も決めます。3分以内の縦長・正方形の動画はショートとして扱われます。YouTubeは差を数値で公表していないため、このページはRPMを変えずに注意だけを表示します。",
+    foot1:"ViewRateはブラウザの中だけで計算します。追跡も登録もありません。入力値は共有リンクにだけ残ります。"
+  } };
+
+  // id -> [url key, default, min, max, is money]; RPM defaults come from the country and topic
+  const FIELDS = {
+    lv:["v", 500000, 0, 1e10], sv:["sv", 4000000, 0, 1e11], len:["len", 10, 0.5, 600],
+    lr:["lr", null, 0, 1000, true], sr:["sr", null, 0, 1000, true],
+    cv:["cv", 48, 0, 1e6, true], cn:["cn", 0.72, 0, 1e6, true], co:["co", 0, 0, 1e7, true]
+  };
+  const v = {};
+  let lang = "en", cur = "USD";
+
+  const dflt = k => k === "lr" ? longPreset(v.region, v.niche)[0] : k === "sr" ? REGION[v.region].short : FIELDS[k][1];
+  function setDefaults(){ v.region = "us"; v.niche = "tech"; v.rule = true; Object.keys(FIELDS).forEach(k => { v[k] = dflt(k); }); }
+  function clean(k, raw){ const f = FIELDS[k], n = parseFloat(raw); return isFinite(n) ? Math.min(f[3], Math.max(f[2], n)) : dflt(k); }
+
+  const int = n => Math.round(n).toLocaleString("en-US");
+  function money(usd){
+    if(cur === "KRW") return "₩" + int(usd * FX);
+    return "$" + usd.toLocaleString("en-US", usd >= 1000 ? { maximumFractionDigits:0 } : { minimumFractionDigits:2, maximumFractionDigits:2 });
+  }
+  const rate = usd => cur === "KRW" ? "₩" + int(usd * FX) : "$" + usd.toLocaleString("en-US", { minimumFractionDigits:2, maximumFractionDigits:3 });
+  function big(n){                                                // 12M, 1,200만, 1,200万
+    if(lang === "en") return n >= 1e6 ? +(n / 1e6).toFixed(1) + "M" : int(n);
+    return n >= 1e4 ? int(n / 1e4) + (lang === "ko" ? "만" : "万") : int(n);
+  }
+
+  function render(){
+    const t = T[lang], p = project(v), cost = v.cv + v.cn + v.co, beL = breakEven(cost, v.lr), beS = breakEven(cost, v.sr);
+    const none = cost === 0, bad = beL == null;
+    $("heroK").textContent = t.heroK;
+    $("heroV").textContent = none ? t.free : bad ? t.never : t.views(int(beL));
+    $("heroV").classList.toggle("no", none || bad);
+    $("heroS").textContent = none ? t.freeS : bad ? t.neverS : t.heroS(rate(v.lr), beS == null ? t.none : int(beS));
+    $("oLong").textContent = money(p.long); $("oShort").textContent = money(p.short);
+    $("oYear").textContent = money((p.long + p.short) * 12); $("oCost").textContent = money(cost);
+
+    const pre = longPreset(v.region, v.niche);
+    $("lrHint").textContent = t.lr(rate(pre[0]), rate(pre[1]), rate(pre[2]));
+    $("srHint").textContent = t.sr(rate(REGION[v.region].short), rate(0.07) + (lang === "en" ? " to " : lang === "ko" ? "~" : "〜") + rate(0.2));
+    $("lenHint").textContent = v.len >= 8 ? t.long : t.short + (v.len <= 3 ? " " + t.tiny : "");
+    $("ruleNote").textContent = p.eligible ? t.ok(big(p.views90)) : v.rule ? t.off(big(p.views90), money(p.shortRaw)) : t.offRaw(big(p.views90));
+
+    const row = (c, name, rpm, m, be, sub) => '<tr><td><i style="display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:3px;background:var(' + c + ')"></i>' + name + '<small>' + t.rpm(rate(rpm)) + '</small></td><td>' + money(m) + '</td><td>' + money(m * 12) + '</td><td>' + (be == null || none ? t.none : int(be)) + (sub ? '<small>' + sub + '</small>' : '') + '</td></tr>';
+    $("rows").innerHTML = row("--c1", D[lang].long, v.lr, p.long, beL) + row("--c2", D[lang].short, v.sr, p.short, beS, v.rule ? t.needs : "");
+
+    all("[data-cur]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cur === cur)));
+    all(".cur").forEach(e => { e.textContent = cur === "KRW" ? "₩" : "$"; });
+
+    const l = (cur === "KRW" ? "&cur=KRW" : "") + (lang === "en" ? "" : "&l=" + lang);
+    $("inClip").href = $("toClip").href = HOME + "ai-video-cost-calculator/?d=" + v.len + l;
+    $("inVoice").href = $("toVoice").href = HOME + "ai-voice-cost-calculator/?n=" + v.len + l;
+    $("inEven").href = $("toEven").href = HOME + "break-even-calculator/?o=" + +cost.toFixed(2) + (lang === "ko" ? "&l=ko" : "");
+    drawn = [[t.month, p.long, p.short], [t.year, p.long * 12, p.short * 12]]; draw(); syncUrl();
+  }
+
+  /* ---------- chart: month and year on one scale, plain SVG ---------- */
+  let drawn = [];
+  function draw(){
+    const W = Math.max(260, $("chart").clientWidth), R = 92, B = 24, G = 82, H = G * 2 - 4, name = [D[lang].long, D[lang].short];
+    const max = Math.max(...drawn.map(g => Math.max(g[1], g[2]))) || 1;
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" height="' + H + '" role="img" aria-labelledby="chartH">';
+    drawn.forEach((g, k) => {
+      s += '<text x="0" y="' + (k * G + 14) + '" class="b">' + g[0] + '</text>';
+      [g[1], g[2]].forEach((m, j) => {
+        const y = k * G + 22 + j * (B + 2), w = Math.max(2, m / max * (W - R)), q = Math.min(4, w / 2);
+        s += '<g><title>' + name[j] + ", " + g[0] + ": " + money(m) + '</title><path d="M0 ' + y + 'h' + (w - q) + 'q' + q + ' 0 ' + q + ' ' + q + 'v' + (B - 2 * q) + 'q0 ' + q + ' -' + q + ' ' + q + 'h-' + (w - q) + 'z" fill="var(' + (j ? "--c2" : "--c1") + ')"/>' +
+          '<text x="' + (w + 8) + '" y="' + (y + 17) + '">' + money(m) + '</text></g>';
+      });
+    });
+    $("chart").innerHTML = s + '</svg>';
+  }
+
+  /* ---------- URL: money is always stored in USD ---------- */
+  function syncUrl(){
+    const q = new URLSearchParams();
+    if(v.region !== "us") q.set("g", v.region);
+    if(v.niche !== "tech") q.set("c", v.niche);
+    Object.keys(FIELDS).forEach(k => { if(v[k] !== dflt(k)) q.set(FIELDS[k][0], +v[k].toFixed(4)); });
+    if(!v.rule) q.set("rule", "0");
+    if(cur !== "USD") q.set("cur", cur);
+    if(lang !== "en") q.set("l", lang);
+    const s = q.toString();
+    try{ history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash); }catch(e){ /* file:// */ }
+  }
+  function readUrl(){
+    const q = new URLSearchParams(location.search);
+    if(["us", "kr", "jp"].includes(q.get("g"))) v.region = q.get("g");
+    if(["fin", "tech", "ai", "ent"].includes(q.get("c"))) v.niche = q.get("c");
+    Object.keys(FIELDS).forEach(k => { v[k] = clean(k, q.get(FIELDS[k][0])); });
+    v.rule = q.get("rule") !== "0";
+    if(q.get("cur") === "KRW") cur = "KRW";
+    if(["ko", "ja"].includes(q.get("l"))) lang = q.get("l");
+  }
+  function fill(){
+    Object.keys(FIELDS).forEach(k => { $(k).value = FIELDS[k][4] && cur === "KRW" ? Math.round(v[k] * FX) : +v[k].toFixed(4); });
+    $("region").value = v.region; $("niche").value = v.niche; $("rule").checked = v.rule;
+  }
+
+  /* English copy is captured from the page itself, so it is written only once. */
+  D.en = {}; all("[data-i18n]").forEach(el => { D.en[el.dataset.i18n] = el.innerHTML; });
+  T.en.title = document.title;
+  function applyLang(){
+    document.documentElement.lang = lang; document.title = T[lang].title;
+    all("[data-i18n]").forEach(el => { el.innerHTML = D[lang][el.dataset.i18n]; });
+    all("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  }
+
+  /* ---------- events ---------- */
+  Object.keys(FIELDS).forEach(k => {
+    const read = () => { const n = parseFloat($(k).value); v[k] = clean(k, FIELDS[k][4] && cur === "KRW" ? n / FX : n); };
+    $(k).addEventListener("input", () => { if($(k).value === "") return; read(); render(); });
+    $(k).addEventListener("change", () => { read(); fill(); render(); });
+  });
+  $("region").addEventListener("change", () => { v.region = $("region").value; v.lr = dflt("lr"); v.sr = dflt("sr"); fill(); render(); });
+  $("niche").addEventListener("change", () => { v.niche = $("niche").value; v.lr = dflt("lr"); fill(); render(); });
+  $("rule").addEventListener("change", () => { v.rule = $("rule").checked; render(); });
+  $("form").addEventListener("submit", e => e.preventDefault());
+  all("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; applyLang(); render(); }));
+  all("[data-cur]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.cur; fill(); render(); }));
+  $("reset").addEventListener("click", () => { setDefaults(); fill(); render(); });
+  $("copy").addEventListener("click", () => {
+    const b = $("copy"), done = () => { b.textContent = T[lang].copied; setTimeout(() => { b.innerHTML = D[lang].copy; }, 1800); };
+    const manual = () => window.prompt(T[lang].copyThis, location.href);
+    if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, manual); else manual();
+  });
+  window.addEventListener("resize", draw);
+
+  setDefaults(); readUrl(); applyLang(); fill(); render();
+})();
+</script>
+</body>
+</html>

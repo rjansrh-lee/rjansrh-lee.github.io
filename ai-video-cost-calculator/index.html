@@ -644,6 +644,8 @@
     </div>
     <a class="xl-cta" href="https://rjansrh-lee.github.io/creator-fee-calculator/" data-i18n="xlC">Compare seller fees</a>
     <div class="xl-more">
+      <a id="xlVoice" href="https://rjansrh-lee.github.io/ai-voice-cost-calculator/" data-i18n="xlN">Price the AI narration</a>
+      <a id="xlView" href="https://rjansrh-lee.github.io/youtube-revenue-calculator/" data-i18n="xlV">See how many views pay it back</a>
       <a href="https://rjansrh-lee.github.io/break-even-calculator/" data-i18n="xlB">Find your break-even point</a>
       <a href="https://rjansrh-lee.github.io/tools/" data-i18n="xlA">See all free tools</a>
     </div>
@@ -947,7 +949,7 @@
       foot2:"틀린 가격을 찾으셨나요? <a href=\"https://x.com/smixdown3\">@smixdown3</a>로 알려 주시면 고치겠습니다.",
       xlK:"다음 단계 · KeepRate", xlT:"만든 영상, 팔면 얼마나 남을까요?",
       xlP:"Creem, Paddle, Stripe, Gumroad의 실제 수수료를 VAT까지 포함해 비교합니다.",
-      xlC:"판매 수수료 비교", xlB:"손익분기점 계산", xlA:"무료 도구 전체 보기"
+      xlC:"판매 수수료 비교", xlN:"AI 내레이션 비용 계산", xlV:"몇 회 조회되면 본전인지 보기", xlB:"손익분기점 계산", xlA:"무료 도구 전체 보기"
     },
     ja: {
       brandSub:"AI動画コスト計算機 · 定価ベース",
@@ -1004,7 +1006,7 @@
       foot2:"価格の誤りを見つけたら <a href=\"https://x.com/smixdown3\">@smixdown3</a> へお知らせください。修正します。",
       xlK:"次のステップ · KeepRate", xlT:"作った動画、売るといくら残る？",
       xlP:"Creem、Paddle、Stripe、Gumroad の実質手数料を VAT 込みで比較します。",
-      xlC:"販売手数料を比較", xlB:"損益分岐点を計算", xlA:"無料ツール一覧"
+      xlC:"販売手数料を比較", xlN:"AIナレーションの費用を計算", xlV:"元が取れる再生数を見る", xlB:"損益分岐点を計算", xlA:"無料ツール一覧"
     }
   };
 
@@ -1229,6 +1231,11 @@
       const totals = active.map(r => totalFor(r,tsec).total);
       $("#sumRange").textContent = fmtMoney(Math.min.apply(null, totals)) + " → " + fmtMoney(Math.max.apply(null, totals));
     } else { $("#sumRange").textContent = "—"; }
+
+    // carry this project over: length and retries to VoiceRate, length and cheapest cost per video to ViewRate
+    const xlLang = state.lang === "en" ? "" : "&l=" + state.lang, xlCur = state.cur === "KRW" ? "&cur=KRW" : "";
+    $("#xlVoice").href = "https://rjansrh-lee.github.io/ai-voice-cost-calculator/?n=" + state.dur + "&r=" + state.retry + xlCur + xlLang;
+    $("#xlView").href = "https://rjansrh-lee.github.io/youtube-revenue-calculator/?len=" + state.dur + (cheap ? "&cv=" + +(totalFor(cheap, tsec).total / state.count).toFixed(2) : "") + xlCur + xlLang;
 
     // toggle pressed states
     $$(".seg [data-cur]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cur === state.cur)));

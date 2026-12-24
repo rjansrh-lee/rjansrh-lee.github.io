@@ -340,6 +340,12 @@
     <a class="card" href="https://rjansrh-lee.github.io/ai-video-cost-calculator/">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#0f766e"/><path d="M25 18.5v27l22-13.5z" fill="#fff"/></svg>
       <div><b>ClipRate</b><span data-i18n="x1">What a minute of AI video costs, model by model.</span></div></a>
+    <a class="card" href="https://rjansrh-lee.github.io/ai-voice-cost-calculator/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#a21caf"/><path d="M14 28v8M23 21v22M32 14v36M41 22v20M50 28v8" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+      <div><b>VoiceRate</b><span data-i18n="x3">What AI narration costs, service by service.</span></div></a>
+    <a class="card" id="toView" href="https://rjansrh-lee.github.io/youtube-revenue-calculator/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#be123c"/><path d="M13 45l13-14 9 8 16-19M39 19h12v12" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>ViewRate</b><span data-i18n="x4">How many YouTube views would cover the same spend.</span></div></a>
     <a class="card" href="https://rjansrh-lee.github.io/creator-fee-calculator/">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#4f46e5"/><rect x="18" y="24" width="7" height="20" rx="2" fill="#fff"/><rect x="29" y="30" width="7" height="14" rx="2" fill="#fff" opacity=".85"/><rect x="40" y="20" width="7" height="24" rx="2" fill="#fff" opacity=".7"/></svg>
       <div><b>KeepRate</b><span data-i18n="x2">Exact seller fees, with VAT and payouts included.</span></div></a>
@@ -443,6 +449,7 @@ function priceRow(price, i){
     q4:"환불하면 플랫폼 수수료는 어떻게 되나요?", a4:"이 계산기는 가장 불리한 경우를 가정합니다. 가격 전액을 돌려주고 수수료는 돌려받지 못하는 경우입니다. 환불 규정은 플랫폼마다 다르니 직접 확인하세요. 수수료를 돌려주는 플랫폼이라면 실제 결과는 여기 나온 값보다 조금 낫습니다.",
     q5:"VAT와 해외 카드 수수료도 포함되나요?", a5:"아니요. 프리셋은 VAT가 없는 자국 구매자 기준의 기본 요율입니다. VAT, 해외 카드, 정산 비용, Stripe Tax가 붙으면 실제 요율이 올라갑니다. KeepRate가 이 항목들을 계산하며, 그 결과를 여기 수수료 칸에 직접 입력할 수 있습니다.",
     x1:"AI 영상 1분의 비용을 모델별로 비교합니다.", x2:"VAT와 정산 비용까지 넣은 정확한 판매 수수료.",
+    x3:"AI 내레이션 비용을 서비스별로 비교합니다.", x4:"같은 비용을 유튜브 조회수로 회수하려면 몇 회인지 봅니다.",
     foot1:"BreakRate는 브라우저 안에서만 계산합니다. 추적도 가입도 없습니다. 입력값은 공유 링크에만 남습니다.", foot2:"무료 도구 전체 보기"
   };
 
@@ -501,6 +508,7 @@ function priceRow(price, i){
       box.append(link(p.source, t.official(name) + " ↗", "nofollow noopener"));
     }
     $("toKeep").href = "https://rjansrh-lee.github.io/creator-fee-calculator/?p=" + Math.round(v.price) + "&n=" + v.units;
+    $("toView").href = "https://rjansrh-lee.github.io/youtube-revenue-calculator/?cv=0&cn=0&co=" + v.oneTime + (lang === "ko" ? "&l=ko" : "");
 
     const offer = httpsUrl(OFFER.url);
     $("offer").hidden = !offer;
