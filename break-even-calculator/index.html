@@ -173,8 +173,10 @@
 
   .offer{padding:22px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px}
   .offer div{flex:1 1 300px}
+  .offer h3{font-size:18px; letter-spacing:-.015em}
   .offer p{margin:4px 0 0; font-size:14.5px; color:var(--muted)}
   .offer a{padding:11px 18px; border-radius:11px; background:var(--brand); color:var(--card); font-weight:700; text-decoration:none}
+  .offer a:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
 
   .more{display:grid; grid-template-columns:1fr 1fr; gap:16px}
   .more a{display:flex; gap:14px; align-items:center; padding:18px 20px; color:var(--ink); text-decoration:none}
@@ -200,6 +202,8 @@
     th,td{padding:11px 10px}
     th{font-size:12.5px; line-height:1.35}
     .you{display:block; margin:0}
+    .offer{padding:18px 16px}
+    .offer a{flex:1 1 100%; text-align:center}
   }
   @media (max-width:420px){.fields{gap:14px 10px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -301,7 +305,7 @@
   <!-- Upsell slot: stays hidden until OFFER.url is set in the script. -->
   <section class="card offer" id="offer" hidden>
     <div><h3 id="offerT"></h3><p id="offerP"></p></div>
-    <a id="offerA" target="_blank"></a>
+    <a id="offerA" href="https://cozyloopstudios.gumroad.com/l/ai-video-voice-cost-2027/EARLY2027" target="_blank" rel="noopener noreferrer"></a>
   </section>
 
   <section class="two">
@@ -399,9 +403,9 @@ function priceRow(price, i){
 
   /* Your own product or a partner offer. Hidden while url is "". Set sponsored:true for a paid or affiliate link. */
   const OFFER = {
-    url:"", sponsored:false,
-    en:{ title:"[OFFER TITLE]", text:"[ONE SENTENCE ABOUT WHAT THE BUYER GETS]", cta:"[BUTTON TEXT]" },
-    ko:{ title:"[상품 제목]", text:"[구매자가 받는 것을 한 문장으로]", cta:"[버튼 문구]" }
+    url:"https://cozyloopstudios.gumroad.com/l/ai-video-voice-cost-2027/EARLY2027", sponsored:false,
+    en:{ title:"The 2027 AI Video & Voice Cost Cheat Sheet", text:"14-page PDF + 6-tab budget workbook: 24 AI video routes, 22 voice services, the 2027 deadline calendar and break-even views. $12 → $9 with code EARLY2027 through Jan 31, 2027.", cta:"Get the Cheat Sheet — $9" },
+    ko:{ title:"2027 AI 영상·음성 비용 치트시트", text:"14쪽 PDF + 6탭 예산 워크북: AI 영상 경로 24개, 음성 서비스 22개, 2027년 마감 일정, 본전 조회수까지. EARLY2027 코드로 2027년 1월 31일까지 $12 → $9.", cta:"치트시트 받기 — $9" }
   };
 
   const T = {
@@ -515,7 +519,7 @@ function priceRow(price, i){
     if(offer){
       $("offerT").textContent = OFFER[lang].title; $("offerP").textContent = OFFER[lang].text;
       $("offerA").textContent = OFFER[lang].cta; $("offerA").href = offer;
-      $("offerA").rel = OFFER.sponsored ? "sponsored nofollow noopener" : "noopener";
+      $("offerA").rel = OFFER.sponsored ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer";
     }
     syncUrl();
   }

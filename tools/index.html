@@ -135,6 +135,24 @@
   .tools a:hover .go{background:var(--ink); border-color:var(--ink); color:var(--bg)}
   a:focus-visible{outline:2px solid var(--keep); outline-offset:4px; border-radius:6px}
 
+  .promo{margin:36px 0 0; padding:22px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; background:var(--card); border:1px solid var(--line); border-radius:18px; line-height:1.5}
+  .promo-body{flex:1 1 320px; min-width:0}
+  .promo-k{display:block; font-size:12.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+  .promo-t{display:block; margin-top:5px; font-size:clamp(19px,2.6vw,22px); font-weight:800; letter-spacing:-.02em; line-height:1.25}
+  .promo-p{display:block; margin:7px 0 0; max-width:62ch; font-size:15px; color:var(--muted)}
+  .promo-buy{flex:0 1 auto; display:flex; flex-direction:column; align-items:flex-start; gap:4px}
+  .promo-price{margin:0; font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .promo-price s{font-size:16px; font-weight:600; color:var(--muted); margin-right:4px}
+  .promo-off{margin:0; font-size:12.5px; color:var(--muted)}
+  .promo-cta{display:inline-block; margin-top:8px; padding:11px 18px; border-radius:11px; background:var(--ink); color:var(--bg); font-size:15px; font-weight:700; text-decoration:none; white-space:nowrap}
+  .promo-cta:hover{opacity:.88}
+  .promo-cta:focus-visible{outline:2px solid var(--keep); outline-offset:3px}
+  @media (max-width:640px){
+    .promo{padding:20px 18px; border-radius:16px}
+    .promo-buy{flex:1 1 100%}
+    .promo-cta{display:block; text-align:center}
+  }
+
   .how{padding:40px 0 10px; max-width:62ch}
   .how h2{margin:0 0 8px; font-size:20px; letter-spacing:-.015em}
   .how p{margin:0; color:var(--muted)}
@@ -195,6 +213,19 @@
         <span class="go">Compare fees</span>
       </a></li>
     </ul>
+
+    <aside class="promo" aria-label="The 2027 AI Video &amp; Voice Cost Cheat Sheet">
+      <div class="promo-body">
+        <span class="promo-k">From the makers of these free tools · 2027 edition</span>
+        <b class="promo-t">The 2027 AI Video &amp; Voice Cost Cheat Sheet</b>
+        <span class="promo-p">The numbers behind these calculators in one offline pack: 24 AI video routes, 22 voice services, the 2027 deadline calendar, break-even views and seller fees. A 14-page PDF, a 6-tab budget workbook and the source list.</span>
+      </div>
+      <div class="promo-buy">
+        <p class="promo-price"><s>$12</s> $9</p>
+        <p class="promo-off">Code EARLY2027 applied · 25% off until Jan 31, 2027</p>
+        <a class="promo-cta" href="https://cozyloopstudios.gumroad.com/l/ai-video-voice-cost-2027/EARLY2027" target="_blank" rel="noopener noreferrer">Get the Cheat Sheet ↗</a>
+      </div>
+    </aside>
 
     <section class="how">
       <h2>How these are built</h2>

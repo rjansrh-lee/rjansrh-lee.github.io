@@ -374,7 +374,23 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
 .xl a:focus-visible{outline:2px solid var(--brand,#0f766e); outline-offset:2px}
 .xl-more{flex:1 1 100%; display:flex; flex-wrap:wrap; gap:6px 18px; padding-top:12px; border-top:1px solid var(--line,#e3e8ef); font-size:13.5px; font-weight:600}
 @media (max-width:560px){.xl a.xl-cta{flex:1 1 100%; text-align:center}}
-@media print{.site-head,.cta-row,.waitlist,.tool-foot,.xl{display:none}body{background:#fff}}
+/* product banner: 2027 Cost Cheat Sheet */
+.promo{margin:0 0 20px; padding:20px 22px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px;
+  background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:16px; line-height:1.5; box-shadow:var(--shadow)}
+.promo-body{flex:1 1 300px; min-width:0}
+.promo-k{display:block; font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--brand)}
+.promo-t{display:block; margin-top:4px; font-size:18px; font-weight:800; letter-spacing:-.015em; line-height:1.3}
+.promo-p{display:block; margin-top:4px; font-size:14px; color:var(--muted)}
+.promo-buy{flex:0 1 auto; display:flex; flex-direction:column; align-items:flex-start; gap:3px}
+.promo-price{margin:0; font-size:22px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+.promo-price s{font-size:15px; font-weight:600; color:var(--muted); margin-right:4px}
+.promo-off{margin:0; font-size:12.5px; color:var(--muted)}
+.promo-cta{display:inline-block; margin-top:7px; padding:11px 18px; border-radius:12px; font-size:14.5px; font-weight:700; text-decoration:none;
+  background:var(--ink); color:var(--bg)}
+.promo-cta:hover{opacity:.88}
+.promo a:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+@media (max-width:560px){.promo{padding:18px} .promo-buy{flex:1 1 100%} .promo-cta{display:block; text-align:center}}
+@media print{.site-head,.cta-row,.waitlist,.tool-foot,.xl,.promo{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -849,6 +865,18 @@ noscript .ns{padding:14px 16px;border:1px solid var(--warn);background:var(--war
 </section>
 
 <div class="wrap" style="padding-bottom:clamp(30px,5vw,54px)">
+  <aside class="promo" aria-label="The 2027 AI Video &amp; Voice Cost Cheat Sheet">
+    <div class="promo-body">
+      <span class="promo-k">From the same studio · 2027 edition</span>
+      <span class="promo-t">The 2027 AI Video &amp; Voice Cost Cheat Sheet</span>
+      <span class="promo-p">Includes a Fee_Compare tab for $9–$29 sales at Creem, Paddle, Stripe and Gumroad — plus 24 AI video routes, 22 voice services, the 2027 deadline calendar and break-even views. A 14-page PDF, a 6-tab workbook and the source list. KeepRate stays free.</span>
+    </div>
+    <div class="promo-buy">
+      <p class="promo-price"><s>$12</s> $9</p>
+      <p class="promo-off">Code EARLY2027 applied · 25% off until Jan 31, 2027</p>
+      <a class="promo-cta" href="https://cozyloopstudios.gumroad.com/l/ai-video-voice-cost-2027/EARLY2027" target="_blank" rel="noopener noreferrer">Get the Cheat Sheet ↗</a>
+    </div>
+  </aside>
   <aside class="xl" aria-label="Related free tools">
     <svg class="xl-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#0f766e"/><path d="M25 18.5v27l22-13.5z" fill="#fff"/></svg>
     <div class="xl-body">

@@ -266,6 +266,24 @@
   .aff:hover{border-color:var(--brand)}
   .aff span{margin-left:6px; font-weight:500; font-size:11px; color:var(--muted)}
   .aff-note{margin:10px 2px 0; font-size:12.5px; color:var(--muted)}
+
+  /* product banner: 2027 Cost Cheat Sheet */
+  .promo{margin:34px 0 0; padding:20px 22px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px;
+    background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:16px; line-height:1.5}
+  .promo-body{flex:1 1 320px; min-width:0}
+  .promo-k{display:block; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--brand)}
+  .promo-t{display:block; margin-top:4px; font-size:17.5px; font-weight:800; letter-spacing:-.015em; line-height:1.3}
+  .promo-p{display:block; margin-top:3px; font-size:13.8px; color:var(--muted)}
+  .promo-buy{flex:0 1 auto; display:flex; flex-direction:column; align-items:flex-start; gap:3px}
+  .promo-price{margin:0; font-size:22px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+  .promo-price s{font-size:15px; font-weight:600; color:var(--muted); margin-right:4px}
+  .promo-off{margin:0; font-size:12.5px; color:var(--muted)}
+  .promo-cta{display:inline-block; margin-top:7px; padding:11px 18px; border-radius:11px; font-size:14.5px; font-weight:700; text-decoration:none;
+    background:var(--ink); color:var(--bg)}
+  .promo-cta:hover{opacity:.88}
+  .promo-cta:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+  @media (max-width:560px){.promo{padding:18px} .promo-buy{flex:1 1 100%} .promo-cta{display:block; text-align:center}}
+
   @media (max-width:640px){
     .top .wrap{gap:8px} .top b{font-size:15.5px} .top .seg button{padding:6px 8px; font-size:12.5px}
     .chart{padding:14px 12px 12px}
@@ -370,6 +388,19 @@
     </div>
     <p class="aff-note" id="affNote" data-i18n="affNote" hidden>Some “Try it” links are affiliate links. If you sign up, the site owner may earn a commission at no extra cost to you. Prices and rankings are never affected.</p>
   </section>
+
+  <aside class="promo" aria-label="The 2027 AI Video &amp; Voice Cost Cheat Sheet">
+    <div class="promo-body">
+      <span class="promo-k" data-i18n="promoK">From the same list prices · 2027 edition</span>
+      <b class="promo-t">The 2027 AI Video &amp; Voice Cost Cheat Sheet</b>
+      <span class="promo-p" data-i18n="promoP">22 voice services, 24 AI video routes and the $0 local option (VoiceStudio.sh: licence terms, engines and hardware) in one offline pack: a 14-page PDF, a 6-tab budget workbook and the source list. This calculator stays free.</span>
+    </div>
+    <div class="promo-buy">
+      <p class="promo-price"><s>$12</s> $9</p>
+      <p class="promo-off" data-i18n="promoOff">Code EARLY2027 applied · 25% off until Jan 31, 2027</p>
+      <a class="promo-cta" href="https://cozyloopstudios.gumroad.com/l/ai-video-voice-cost-2027/EARLY2027" target="_blank" rel="noopener noreferrer" data-i18n="promoCta">Get the Cheat Sheet ↗</a>
+    </div>
+  </aside>
 
   <section class="two">
     <div class="card pad">
@@ -593,7 +624,11 @@ function budgetMinutes(s, budget, i){
     a5:"OpenAI는 이 모델들을 오디오 토큰으로 과금하며 분당 가격을 공개하지 않습니다. 여기서는 OpenAI가 Realtime 음성에 대해 밝힌 50밀리초당 1토큰을 적용했습니다. 토큰 단가는 공식 가격이지만 분당 금액은 직접 환산한 값입니다. 짧게 테스트한 뒤 사용량 페이지에서 확인하고 계획을 세우세요.",
     q6:"CN 배지는 무슨 뜻인가요?",
     a6:"모델을 만든 회사가 중국에 있다는 뜻입니다. 이 목록에서는 MiniMax뿐입니다. 중국 AI 서비스 사용을 제한하는 고객사나 회사가 있어서, 중국 제외 필터를 켜면 차트, 표, 합계에서 모두 빠집니다.",
-    foot1:"VoiceRate는 브라우저 안에서만 계산합니다. 추적도 가입도 없습니다. 입력값은 공유 링크에만 남습니다."
+    foot1:"VoiceRate는 브라우저 안에서만 계산합니다. 추적도 가입도 없습니다. 입력값은 공유 링크에만 남습니다.",
+    promoK:"같은 정가표로 만든 · 2027년판",
+    promoP:"음성 서비스 22개, AI 영상 경로 24개, 그리고 $0 로컬 대안(VoiceStudio.sh의 라이선스 조건·엔진·하드웨어)까지 오프라인 한 묶음으로: 14쪽 PDF, 6탭 예산 워크북, 출처 목록. 이 계산기는 계속 무료입니다.",
+    promoOff:"EARLY2027 코드 자동 적용 · 2027년 1월 31일까지 25% 할인",
+    promoCta:"치트시트 받기 ↗"
   }, ja:{
     xClip:"AI動画1分の費用をモデル別に比較します。",
     xView:"YouTube再生の予想収益を長尺とショートで比べます。",
@@ -653,7 +688,11 @@ function budgetMinutes(s, budget, i){
     a5:"OpenAIはこれらのモデルを音声トークンで課金し、1分あたりの価格を公表していません。ここでは、OpenAIがRealtimeの音声について示している50ミリ秒あたり1トークンを当てはめています。トークン単価は公式の価格ですが、1分あたりの金額は当サイトの換算です。短くテストし、使用量ページで確認してから計画を立ててください。",
     q6:"CNバッジは何を意味しますか？",
     a6:"モデルを作った会社が中国にあるという意味です。この一覧ではMiniMaxだけです。中国のAIサービスを制限する取引先や会社もあるため、「中国を除く」を選ぶとグラフ、表、合計から外れます。",
-    foot1:"VoiceRateはブラウザの中だけで計算します。追跡も登録もありません。入力値は共有リンクにだけ残ります。"
+    foot1:"VoiceRateはブラウザの中だけで計算します。追跡も登録もありません。入力値は共有リンクにだけ残ります。",
+    promoK:"同じ定価表から · 2027年版",
+    promoP:"音声サービス22社、AI動画ルート24本、さらに$0のローカル代替（VoiceStudio.shのライセンス条件・エンジン・ハードウェア）までオフライン用に1つへ：14ページのPDF、6タブの予算ワークブック、出典一覧。この計算機はこれからも無料です。",
+    promoOff:"EARLY2027 コードを自動適用 · 2027年1月31日まで25%オフ",
+    promoCta:"チートシートを入手 ↗"
   } };
 
   const DEF = { unit:"min", amount:10, slang:"en", cpm:900, re:1, budget:20, own:0, origin:"all", pick:"eleven-v4", cur:"USD" };
