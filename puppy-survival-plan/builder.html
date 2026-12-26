@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puppy Potty Schedule Builder — free day &amp; night plan by age</title>
+<meta name="description" content="Free Puppy Potty Schedule Builder: enter your puppy's birthday, wake-up and bedtime to get a printable day-and-night potty schedule and your 16-week socialization date. Nothing leaves your browser.">
+<meta property="og:title" content="Puppy Potty Schedule Builder (free)">
+<meta property="og:description" content="A printable day-and-night potty schedule by age, plus your puppy's 16-week socialization deadline. Free, private, works offline.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231E4D4A'/%3E%3Ccircle cx='32' cy='40' r='10' fill='%23E8A06F'/%3E%3Ccircle cx='18' cy='26' r='5' fill='%23E8A06F'/%3E%3Ccircle cx='27' cy='19' r='5' fill='%23E8A06F'/%3E%3Ccircle cx='37' cy='19' r='5' fill='%23E8A06F'/%3E%3Ccircle cx='46' cy='26' r='5' fill='%23E8A06F'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#22303A; --primary:#1E4D4A; --accent:#C7642F; --accent2:#E8A06F; --sand:#FBF4E8; --sand2:#F3E8D4;
+    --line:#C9BDA8; --muted:#636A63; --pale:#E4F0EC; --amber:#FDF0DE; --alert:#A6462C; --white:#fff;
+    --serif: Georgia, "Times New Roman", "Liberation Serif", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.5}
+  a{color:var(--primary)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  header.site{background:var(--primary);color:#fff;padding:14px 0}
+  header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header.site .brand{font-family:var(--serif);font-size:19px}
+  header.site nav{display:flex;gap:14px;font-size:13.5px;flex-wrap:wrap}
+  header.site nav a{color:#dbeae6;text-decoration:none}
+  .hero{padding:26px 0 10px}
+  .eyebrow{font-size:11.5px;letter-spacing:.9px;font-weight:800;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+  h1{font-family:var(--serif);font-size:clamp(27px,4.4vw,40px);line-height:1.12;color:var(--primary);margin:0 0 10px}
+  .lead{font-size:16px;margin:0 0 6px;color:#31404a}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;padding:18px 0 8px}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--sand);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px}
+  .card h2{font-size:15px;margin:0 0 10px;color:var(--primary)}
+  label{display:block;font-size:12.5px;font-weight:700;color:var(--primary);margin:8px 0 3px}
+  input[type=text],input[type=date],input[type=time]{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:6px;font-size:15px;background:#fff;color:var(--ink)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .hint{font-size:11.5px;color:var(--muted);margin:3px 0 0}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  button{font:inherit;font-weight:700;border-radius:7px;padding:10px 14px;cursor:pointer;border:1px solid var(--primary);background:#fff;color:var(--primary)}
+  button.primary{background:var(--primary);color:#fff}
+  button.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.ghost{border-color:var(--line);color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}
+  @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+  .stat b{display:block;font-family:var(--serif);font-size:22px;color:var(--primary);line-height:1.15}
+  .stat span{font-size:11px;color:var(--muted);display:block;letter-spacing:.2px}
+  .stat.hot{background:var(--amber);border-color:var(--accent2)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th{background:var(--primary);color:#fff;text-align:left;padding:6px 8px;font-size:12px}
+  td{padding:6px 8px;border-bottom:1px solid #e6dfd0;vertical-align:top}
+  tr.kind-potty td:first-child{border-left:4px solid var(--accent)}
+  tr.kind-meal td:first-child{border-left:4px solid var(--primary)}
+  tr.kind-nap td:first-child{border-left:4px solid var(--accent2)}
+  tr.kind-train td:first-child{border-left:4px solid #2C6E8F}
+  tr.kind-night td{background:#f6f1e6}
+  .muted{color:var(--muted)}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 0 26px}
+  @media (max-width:700px){.cta{grid-template-columns:1fr}}
+  .cta .box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--white)}
+  .cta .box h3{margin:0 0 5px;font-size:15px;color:var(--primary)}
+  .cta .box p{margin:0 0 8px;font-size:13.5px;color:#3b4952}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:7px;padding:9px 13px;font-size:14px;border:1px solid var(--primary);background:var(--primary);color:#fff}
+  .btn.light{background:#fff;color:var(--primary)}
+  .btn.accent{background:var(--accent);border-color:var(--accent)}
+  footer.site{background:var(--primary);color:#cfe0dc;font-size:12.5px;padding:20px 0;margin-top:10px}
+  footer.site a{color:#fff}
+  .print-only{display:none}
+  @media print{
+    header.site, footer.site, .hero .lead, .form-card, .actions, .cta, .no-print, .note.print-hide{display:none !important}
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    .grid{display:block;padding:0}
+    .card{border:none;background:#fff;padding:0}
+    h1{font-size:22px;margin:0 0 4px}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    table{font-size:11px}
+    th{background:#1E4D4A !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    tr{page-break-inside:avoid}
+    .print-only{display:block;font-size:11px;color:#555;margin-top:8px}
+    @page{margin:14mm 12mm}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">Puppy Potty Schedule Builder</div>
+    <nav>
+      <a href="https://rjansrh-lee.github.io/puppy-survival-plan/">The Puppy Survival Plan</a>
+      <a href="https://cozyloopstudios.gumroad.com/l/puppy-first-7-nights-free">Free 4-page PDF</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <p class="eyebrow">Free tool · nothing leaves your browser</p>
+  <h1>Your puppy's day and night, by age.</h1>
+  <p class="lead">Enter a birthday (or age) and your wake-up and bedtime. You get a printable potty schedule, night trips, and the date your puppy turns 16 weeks.</p>
+</div>
+
+<div class="wrap grid">
+  <div class="card form-card">
+    <h2>Tell us about your puppy</h2>
+    <label for="name">Puppy's name (optional)</label>
+    <input type="text" id="name" maxlength="30" placeholder="e.g. Biscuit" autocomplete="off">
+    <div class="row">
+      <div>
+        <label for="birthday">Birthday (or gotcha date)</label>
+        <input type="date" id="birthday">
+      </div>
+      <div>
+        <label for="ageweeks">…or age today (weeks)</label>
+        <input type="text" id="ageweeks" inputmode="decimal" placeholder="e.g. 9">
+      </div>
+    </div>
+    <p class="hint">Use whichever you know. If you enter both, the birthday wins.</p>
+    <div class="row">
+      <div>
+        <label for="wake">Wake-up time</label>
+        <input type="time" id="wake" value="06:30">
+      </div>
+      <div>
+        <label for="bed">Bedtime (crate)</label>
+        <input type="time" id="bed" value="22:00">
+      </div>
+    </div>
+    <div class="row3">
+      <div>
+        <label for="m1">Breakfast</label>
+        <input type="time" id="m1" value="07:00">
+      </div>
+      <div>
+        <label for="m2">Lunch</label>
+        <input type="time" id="m2" value="12:00">
+      </div>
+      <div>
+        <label for="m3">Dinner</label>
+        <input type="time" id="m3" value="17:30">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="buildBtn" type="button">Build my schedule</button>
+      <button class="accent" id="printBtn" type="button">Print / Save PDF</button>
+      <button class="ghost" id="clearBtn" type="button">Clear</button>
+    </div>
+    <p class="hint">Your entries stay in this browser only (localStorage). No account, no server, no tracking.</p>
+  </div>
+
+  <div class="card result-card" id="result">
+    <h2 id="resultTitle">Your schedule will appear here</h2>
+    <div class="stats" id="stats"></div>
+    <div id="scheduleWrap"></div>
+    <div id="nightWrap"></div>
+    <p class="note" id="disclaimer">General guideline only: a puppy can often hold its bladder about its age in months, plus one hour (AKC). Every puppy is different, and your vet sets the care schedule. Not veterinary advice.</p>
+    <p class="note print-only">Puppy Potty Schedule Builder · free tool · Not veterinary advice — your vet sets your puppy's care schedule.</p>
+  </div>
+</div>
+
+<div class="wrap cta no-print">
+  <div class="box">
+    <h3>Free: The First 7 Nights (4-page PDF)</h3>
+    <p>A fridge card, a 7-night log and a 7-day potty log — print it and start tonight.</p>
+    <a class="btn light" href="https://cozyloopstudios.gumroad.com/l/puppy-first-7-nights-free">Get the free mini PDF</a>
+  </div>
+  <div class="box">
+    <h3>The Puppy Survival Plan — 42 pages</h3>
+    <p>Nights, potty, the 16-week socialization checklist, training ladder, vaccine &amp; weight records, sitter sheet. Early bird $12 (first 25 copies), regular $19.</p>
+    <a class="btn accent" href="https://cozyloopstudios.gumroad.com/l/puppy-survival-plan/EARLY12">See the 42-page plan</a>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Puppy Potty Schedule Builder — a free tool from the makers of <a href="https://rjansrh-lee.github.io/puppy-survival-plan/">The Puppy Survival Plan</a>. Works offline after loading. Not veterinary advice.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var LS_KEY = "puppy-potty-schedule-builder-v1";
+  var ids = ["name","birthday","ageweeks","wake","bed","m1","m2","m3"];
+  var $ = function(id){ return document.getElementById(id); };
+
+  // ---------- pure helpers ----------
+  function toMin(hhmm){
+    var p = (hhmm||"00:00").split(":");
+    return parseInt(p[0],10)*60 + parseInt(p[1],10);
+  }
+  function fmt(min){
+    min = ((min % 1440) + 1440) % 1440;
+    var h = Math.floor(min/60), m = min % 60;
+    var ap = h < 12 ? "AM" : "PM";
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+  }
+  function fmtDate(d){
+    var mm = d.getMonth()+1, dd = d.getDate(), yy = d.getFullYear();
+    return mm + "/" + dd + "/" + yy;
+  }
+  function ageFromBirthday(bdayStr, now){
+    var b = new Date(bdayStr + "T12:00:00");
+    if (isNaN(b.getTime())) return null;
+    var days = Math.floor((now - b) / 86400000);
+    if (days < 0) return null;
+    return days / 7;
+  }
+  function week16Date(bdayStr){
+    var b = new Date(bdayStr + "T12:00:00");
+    if (isNaN(b.getTime())) return null;
+    var d = new Date(b.getTime() + 112 * 86400000); // 16 weeks
+    return d;
+  }
+  function calc(ageWeeks){
+    var months = ageWeeks / 4.345;
+    var maxHold = Math.min(8, Math.max(1.5, Math.round((months + 1) * 10) / 10));
+    var dayInterval = Math.min(3, Math.max(1, Math.floor(maxHold / 2)));
+    return {ageWeeks: ageWeeks, months: months, maxHold: maxHold, dayInterval: dayInterval};
+  }
+  function nightTrips(nightHours, maxHold){
+    if (nightHours <= 0) return 0;
+    var n = Math.ceil(nightHours / maxHold) - 1;
+    return Math.max(0, Math.min(3, n));
+  }
+  function buildEvents(o){
+    var wake = toMin(o.wake), bed = toMin(o.bed);
+    if (bed <= wake) bed += 1440;
+    var c = calc(o.ageWeeks);
+    var ev = [];
+    ev.push({t: wake, kind:"potty", what:"Wake up — potty outside", note:"Straight out of the crate. Same spot, cue word, reward."});
+    var meals = [o.m1, o.m2, o.m3].map(toMin).filter(function(m){ return m >= wake && m < bed; }).sort(function(a,b){return a-b;});
+    meals.forEach(function(m, i){
+      ev.push({t: m, kind:"meal", what:(i===0?"Breakfast":(i===meals.length-1?"Dinner":"Meal")), note:"Food in or next to the crate. Then 10–15 min and straight outside."});
+      ev.push({t: m + 20, kind:"potty", what:"Potty after eating", note:"Same spot. Reward within 2 seconds."});
+    });
+    for (var t = wake + c.dayInterval*60; t < bed - 10; t += c.dayInterval*60){
+      ev.push({t: t, kind:"potty", what:"Potty break", note:"Even if the puppy is asleep — wake gently or wait for the nap to end."});
+    }
+    // naps (approximate blocks)
+    ev.push({t: wake + 90, kind:"nap", what:"Nap (crate / pen)", note:"30–120 min. Most puppies sleep 18–20 hours a day."});
+    ev.push({t: Math.max(wake + 240, Math.floor((wake + bed)/2) - 60), kind:"nap", what:"Nap (crate / pen)", note:"Tired puppies bite. Nap before the zoomies."});
+    ev.push({t: wake + 300, kind:"train", what:"5-min training session", note:"Name, sit, come. End on a win."});
+    ev.push({t: wake + 600, kind:"train", what:"5-min training session", note:"One cue at a time. Tiny treats."});
+    ev.push({t: bed - 90, kind:"meal", what:"Water bowl up", note:"Pick up water 1–2 hours before bed if your vet agrees."});
+    ev.push({t: bed - 20, kind:"potty", what:"Last potty", note:"Wait quietly 3–5 minutes. Reward."});
+    ev.push({t: bed, kind:"potty", what:"Into the crate — lights low", note:"Treat + chew toy. No long goodbyes."});
+    // dedupe by time+kind roughly, sort
+    ev.sort(function(a,b){ return a.t - b.t; });
+    var out = [];
+    ev.forEach(function(e){
+      var last = out[out.length-1];
+      if (last && last.t === e.t && last.kind === e.kind) return;
+      if (e.t >= bed + 10) return;
+      out.push(e);
+    });
+    // night trips
+    var nightHours = (((24*60 - (bed % 1440) + wake) % 1440) || 0) / 60;
+    var nt = nightTrips(nightHours, c.maxHold);
+    var nights = [];
+    for (var i = 1; i <= nt; i++){
+      var tm = (bed + i * c.maxHold * 60);
+      nights.push({t: tm, what:"Night potty trip " + i, note:"Boring: low light, low voice, no play. Then straight back in the crate."});
+    }
+    return {events: out, nights: nights, c: c, nightHours: nightHours, wake: wake, bed: bed};
+  }
+
+  // ---------- rendering ----------
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[ch]; }); }
+
+  function render(){
+    var bday = $("birthday").value;
+    var ageRaw = parseFloat($("ageweeks").value);
+    var now = new Date();
+    var age = null, note = "";
+    if (bday){
+      age = ageFromBirthday(bday, now);
+    }
+    if (age === null && !isNaN(ageRaw) && ageRaw > 0){
+      age = ageRaw;
+    }
+    var wrap = $("scheduleWrap"), nightWrap = $("nightWrap"), stats = $("stats"), title = $("resultTitle");
+    if (age === null || isNaN(age)){
+      title.textContent = "Your schedule will appear here";
+      stats.innerHTML = ""; wrap.innerHTML = ""; nightWrap.innerHTML = "";
+      return;
+    }
+    var o = {ageWeeks: age, wake: $("wake").value || "06:30", bed: $("bed").value || "22:00",
+             m1: $("m1").value || "07:00", m2: $("m2").value || "12:00", m3: $("m3").value || "17:30"};
+    var r = buildEvents(o);
+    var name = $("name").value.trim();
+    title.textContent = name ? name + "'s day & night plan" : "Your puppy's day & night plan";
+
+    var deadline = bday ? week16Date(bday) : null;
+    var weeksLeft = deadline ? Math.max(0, Math.ceil((deadline - now) / (7*86400000))) : null;
+    var html = "";
+    html += '<div class="stat"><span>AGE TODAY</span><b>' + age.toFixed(1) + ' wk</b><span>' + r.c.months.toFixed(1) + ' months</span></div>';
+    html += '<div class="stat"><span>MAX HOLD (GUIDE)</span><b>' + r.c.maxHold + ' h</b><span>age in months + 1</span></div>';
+    html += '<div class="stat"><span>POTTY DAYTIME</span><b>every ' + r.c.dayInterval + ' h</b><span>plus after meals &amp; naps</span></div>';
+    if (deadline){
+      html += '<div class="stat hot"><span>16-WEEK SOCIALIZATION DATE</span><b>' + fmtDate(deadline) + '</b><span>' + (weeksLeft > 0 ? weeksLeft + ' weeks left' : 'window has passed — keep going gently') + '</span></div>';
+    } else {
+      html += '<div class="stat hot"><span>16-WEEK DATE</span><b>add birthday</b><span>to see your socialization deadline</span></div>';
+    }
+    stats.innerHTML = html;
+
+    var rows = '<table><thead><tr><th style="width:92px">Time</th><th>What</th><th>Cue / note</th></tr></thead><tbody>';
+    r.events.forEach(function(e){
+      rows += '<tr class="kind-' + e.kind + '"><td><b>' + fmt(e.t) + '</b></td><td>' + esc(e.what) + '</td><td class="muted">' + esc(e.note) + '</td></tr>';
+    });
+    rows += '</tbody></table>';
+    wrap.innerHTML = rows;
+
+    var nh = "";
+    nh += '<h2 style="margin-top:16px">Night plan (bedtime ' + fmt(r.bed) + ' → wake ' + fmt(r.wake) + ', ' + r.nightHours.toFixed(1) + ' h)</h2>';
+    if (r.nights.length === 0){
+      nh += '<p class="note" style="margin-top:0">No planned night trip for this age. Still take the puppy out if it wakes and seems to need to go — and keep night visits boring.</p>';
+    } else {
+      nh += '<table><thead><tr><th style="width:92px">Time</th><th>What</th><th>How</th></tr></thead><tbody>';
+      r.nights.forEach(function(n){
+        nh += '<tr class="kind-night"><td><b>' + fmt(n.t) + '</b></td><td>' + esc(n.what) + '</td><td class="muted">' + esc(n.note) + '</td></tr>';
+      });
+      nh += '</tbody></table>';
+    }
+    nh += '<p class="note">Times are a starting guide, rounded to about ' + r.c.maxHold + ' hours between trips at night. Adjust to your puppy — if it wakes sooner, take it out; if it sleeps longer, enjoy it.</p>';
+    nightWrap.innerHTML = nh;
+  }
+
+  // ---------- storage ----------
+  function save(){
+    try {
+      var o = {};
+      ids.forEach(function(id){ o[id] = $(id).value; });
+      localStorage.setItem(LS_KEY, JSON.stringify(o));
+    } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      ids.forEach(function(id){ if (typeof o[id] === "string") $(id).value = o[id]; });
+    } catch(e){}
+  }
+
+  // ---------- init ----------
+  load();
+  if ($("birthday").value || $("ageweeks").value) render();
+  $("buildBtn").addEventListener("click", function(){ save(); render(); });
+  $("printBtn").addEventListener("click", function(){ save(); render(); window.print(); });
+  $("clearBtn").addEventListener("click", function(){
+    if (!window.confirm("Clear all entries on this page?")) return;
+    ids.forEach(function(id){ $(id).value = ""; });
+    $("wake").value = "06:30"; $("bed").value = "22:00";
+    $("m1").value = "07:00"; $("m2").value = "12:00"; $("m3").value = "17:30";
+    try { localStorage.removeItem(LS_KEY); } catch(e){}
+    render();
+  });
+  ids.forEach(function(id){ $(id).addEventListener("change", function(){ save(); render(); }); });
+
+  // expose pure functions for tests
+  window.__puppyBuilder = {toMin:toMin, fmt:fmt, calc:calc, nightTrips:nightTrips, buildEvents:buildEvents, ageFromBirthday:ageFromBirthday, week16Date:week16Date};
+})();
+</script>
+</body>
+</html>
