@@ -262,6 +262,12 @@
   .badge.cn{background:#b91c1c; color:#fff}
   .badge.warn{background:var(--warn-bg); color:var(--warn-ink)}
   .src{margin:12px 0 0; font-size:13px; line-height:1.6; color:var(--muted)}
+  .toolcard{display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px}
+  .toolcard div{flex:1 1 300px}
+  .toolcard p{margin:4px 0 0; font-size:14.5px; color:var(--muted)}
+  .affbtn{display:inline-block; padding:11px 18px; border-radius:11px; background:var(--brand); color:var(--card); font-weight:700; text-decoration:none; white-space:nowrap}
+  .affbtn small{margin-left:6px; font-weight:500; font-size:11px; opacity:.85}
+  .aff-note{margin:10px 2px 0; font-size:12.5px; color:var(--muted)}
   @media (max-width:640px){
     .top .wrap{gap:8px} .top b{font-size:15.5px} .top .seg button{padding:6px 8px; font-size:12.5px}
     .chart{padding:14px 12px 12px}
@@ -419,6 +425,19 @@
     </div>
   </section>
 
+  <section id="toolSec" hidden>
+    <h2 data-i18n="toolH">Creator tools for YouTube</h2>
+    <p class="sub2" data-i18n="toolP">Tools that help you grow a channel. This is not a ranking, and it does not change any number on this page.</p>
+    <div class="card pad toolcard">
+      <div>
+        <h3 data-i18n="tool1h">vidIQ: YouTube analytics, keywords and ideas</h3>
+        <p data-i18n="tool1p">A browser extension and dashboard for YouTube keyword research, channel stats and daily video ideas. It has a free plan, and paid plans are optional.</p>
+      </div>
+      <a class="affbtn" id="affVidiq" href="https://vidiq.com/" target="_blank" rel="sponsored nofollow noopener">vidIQ ↗<small data-i18n="affLabel">affiliate link</small></a>
+    </div>
+    <p class="aff-note" id="affNote" data-i18n="affNote" hidden>This link is an affiliate link. If you sign up, the site owner may earn a commission at no extra cost to you. Prices and numbers on this page are never affected.</p>
+  </section>
+
   <section>
     <h2 style="margin-bottom:14px" data-i18n="faqH">Questions creators ask</h2>
     <div class="card">
@@ -476,6 +495,24 @@ function breakEven(cost, rpm){ return rpm > 0 ? Math.ceil(cost / rpm * 1000 - 1e
   const $ = id => document.getElementById(id), all = s => Array.from(document.querySelectorAll(s));
   const FX = 1338;                                              // 1 USD = 1,338 KRW, Dec 24, 2026
   const HOME = "https://rjansrh-lee.github.io/";
+
+  /* ---------- AFFILIATE SLOTS ----------
+     Paste the program's referral link between the quotes (https:// only). "" keeps the block hidden.
+     Filled → the "Creator tools" card shows a labelled link with rel="sponsored nofollow noopener"
+     and the disclosure turns on. Numbers on this page never depend on it. */
+  const AFFILIATE = {
+    vidiq: ""   // vidIQ affiliate link → ViewRate "Creator tools" card
+  };
+  function affiliateHref(url){
+    try{ const u = new URL(url); return u.protocol === "https:" ? u.href.replace(/"/g, "%22") : ""; }
+    catch(err){ return ""; }
+  }
+  function applyAffiliates(){
+    const link = affiliateHref(AFFILIATE.vidiq);
+    $("toolSec").hidden = !link;
+    $("affNote").hidden = !link;
+    if(link) $("affVidiq").href = link;
+  }
 
   const T = {
     en:{
@@ -591,7 +628,13 @@ function breakEven(cost, rpm){ return rpm > 0 ? Math.ceil(cost / rpm * 1000 - 1e
     a5:"아니요. CPM은 광고주가 광고 노출 1,000회에 내는 금액이며 유튜브 몫을 빼기 전입니다. RPM은 그 몫을 뺀 뒤 조회수 1,000회당 내가 받는 금액이고, 광고가 나오지 않은 조회도 포함합니다. 여기에는 RPM을 넣으세요. CPM을 넣으면 결과가 실제보다 훨씬 크게 나옵니다.",
     q6:"영상 길이에 따라 수익이 달라지나요?",
     a6:"네, 8분이 가장 큰 기준입니다. 중간 광고는 수익 창출 중인 8분 이상 영상에만 넣을 수 있습니다. 길이는 형식도 결정합니다. 3분 이하의 세로·정사각 영상은 쇼츠로 분류됩니다. 유튜브가 차이를 수치로 공개하지 않으므로, 이 페이지는 RPM을 바꾸지 않고 안내만 표시합니다.",
-    foot1:"ViewRate는 브라우저 안에서만 계산합니다. 추적도 가입도 없습니다. 입력값은 공유 링크에만 남습니다."
+    foot1:"ViewRate는 브라우저 안에서만 계산합니다. 추적도 가입도 없습니다. 입력값은 공유 링크에만 남습니다.",
+    toolH:"유튜브를 키우는 크리에이터 도구",
+    toolP:"채널을 키우는 데 쓰는 도구입니다. 순위가 아니며, 이 페이지의 어떤 숫자도 바꾸지 않습니다.",
+    tool1h:"vidIQ: 유튜브 분석, 키워드, 아이디어",
+    tool1p:"유튜브 키워드 조사, 채널 통계, 매일 아이디어를 보여 주는 브라우저 확장 프로그램과 대시보드입니다. 무료 요금제가 있고, 유료 요금제는 선택입니다.",
+    affLabel:"제휴 링크",
+    affNote:"이 링크는 제휴 링크입니다. 가입하면 추가 비용 없이 운영자가 수수료를 받을 수 있습니다. 이 페이지의 가격과 숫자에는 영향을 주지 않습니다."
   }, ja:{
     xClip:"AI動画1分の費用をモデル別に比較します。",
     xVoice:"AIナレーションの費用をサービス別に比較します。",
@@ -668,7 +711,13 @@ function breakEven(cost, rpm){ return rpm > 0 ? Math.ceil(cost / rpm * 1000 - 1e
     a5:"いいえ。CPMは広告主が広告表示1,000回に支払う金額で、YouTubeの取り分を引く前です。RPMはその取り分を引いた後に再生1,000回あたりで受け取る金額で、広告が出なかった再生も含みます。ここにはRPMを入力してください。CPMを入れると、結果が実際よりずっと大きくなります。",
     q6:"動画の長さで収益は変わりますか？",
     a6:"はい、特に8分が境目です。ミッドロール広告は、収益化している8分以上の動画にだけ入れられます。長さは形式も決めます。3分以内の縦長・正方形の動画はショートとして扱われます。YouTubeは差を数値で公表していないため、このページはRPMを変えずに注意だけを表示します。",
-    foot1:"ViewRateはブラウザの中だけで計算します。追跡も登録もありません。入力値は共有リンクにだけ残ります。"
+    foot1:"ViewRateはブラウザの中だけで計算します。追跡も登録もありません。入力値は共有リンクにだけ残ります。",
+    toolH:"YouTubeを伸ばすクリエイター向けツール",
+    toolP:"チャンネルを伸ばすためのツールです。順位ではなく、このページの数字を変えることはありません。",
+    tool1h:"vidIQ：YouTubeの分析、キーワード、アイデア",
+    tool1p:"YouTubeのキーワード調査、チャンネル統計、毎日の動画アイデアを表示するブラウザ拡張機能とダッシュボードです。無料プランがあり、有料プランは任意です。",
+    affLabel:"アフィリエイトリンク",
+    affNote:"このリンクはアフィリエイトリンクです。登録されると、追加費用なしで運営者に報酬が入ることがあります。このページの価格や数字には影響しません。"
   } };
 
   // id -> [url key, default, min, max, is money]; RPM defaults come from the country and topic
@@ -796,7 +845,7 @@ function breakEven(cost, rpm){ return rpm > 0 ? Math.ceil(cost / rpm * 1000 - 1e
   });
   window.addEventListener("resize", draw);
 
-  setDefaults(); readUrl(); applyLang(); fill(); render();
+  setDefaults(); readUrl(); applyLang(); fill(); render(); applyAffiliates();
 })();
 </script>
 </body>

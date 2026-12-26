@@ -262,6 +262,10 @@
   .badge.cn{background:#b91c1c; color:#fff}
   .badge.warn{background:var(--warn-bg); color:var(--warn-ink)}
   .src{margin:12px 0 0; font-size:13px; line-height:1.6; color:var(--muted)}
+  .aff{display:inline-block; margin-top:6px; padding:4px 10px; border:1px solid var(--line); border-radius:8px; font-size:12.5px; font-weight:700; white-space:nowrap; text-decoration:none}
+  .aff:hover{border-color:var(--brand)}
+  .aff span{margin-left:6px; font-weight:500; font-size:11px; color:var(--muted)}
+  .aff-note{margin:10px 2px 0; font-size:12.5px; color:var(--muted)}
   @media (max-width:640px){
     .top .wrap{gap:8px} .top b{font-size:15.5px} .top .seg button{padding:6px 8px; font-size:12.5px}
     .chart{padding:14px 12px 12px}
@@ -364,6 +368,7 @@
         <tbody id="rows"></tbody>
       </table>
     </div>
+    <p class="aff-note" id="affNote" data-i18n="affNote" hidden>Some “Try it” links are affiliate links. If you sign up, the site owner may earn a commission at no extra cost to you. Prices and rankings are never affected.</p>
   </section>
 
   <section class="two">
@@ -428,31 +433,34 @@
    perM: per 1M characters | perMin: per minute of audio, converted from audio tokens | fee + credits: monthly plan, 1 credit = 1 character
    han2: a Chinese character or kanji is billed as two | next: published price change | ends: published shutdown date
    unverified: the vendor does not publish the per-minute figure */
+/* AFFILIATE: put a referral link (https:// only) in a row's affiliateUrl. "" shows nothing.
+   Filled → that row shows a "Try it" link with rel="sponsored nofollow noopener" and the
+   disclosure under the table turns on. Prices and ranking never depend on it. */
 const SERVICES = [
-  { id:"eleven-v4",    brand:"ElevenLabs",   name:"Eleven v4, v3, Multilingual v2", origin:"US", perM:80, source:"https://elevenlabs.io/pricing/api", notes:[] },
-  { id:"eleven-turbo", brand:"ElevenLabs",   name:"v4 Turbo, Flash", origin:"US", perM:40, source:"https://elevenlabs.io/pricing/api", notes:[] },
-  { id:"eleven-start", brand:"ElevenLabs",   name:"Starter plan", origin:"US", fee:6, credits:30000, source:"https://elevenlabs.io/pricing", notes:["plan"] },
-  { id:"eleven-crea",  brand:"ElevenLabs",   name:"Creator plan", origin:"US", fee:22, credits:121000, source:"https://elevenlabs.io/pricing", notes:["plan"] },
-  { id:"oa-mini",      brand:"OpenAI",       name:"gpt-4o-mini-tts", origin:"US", perMin:0.0144, unverified:true, ends:"2027-01-06", source:"https://developers.openai.com/api/docs/models/gpt-4o-mini-tts", notes:["token","ends"] },
-  { id:"oa-tts1",      brand:"OpenAI",       name:"tts-1", origin:"US", perM:15, ends:"2027-01-06", source:"https://developers.openai.com/api/docs/models/tts-1", notes:["ends"] },
-  { id:"oa-tts1hd",    brand:"OpenAI",       name:"tts-1-hd", origin:"US", perM:30, ends:"2027-01-06", source:"https://developers.openai.com/api/docs/models/tts-1-hd", notes:["ends"] },
-  { id:"oa-rt-mini",   brand:"OpenAI",       name:"gpt-realtime-2.1-mini", origin:"US", perMin:0.024, unverified:true, source:"https://developers.openai.com/api/docs/pricing", notes:["token","realtime"] },
-  { id:"g-chirp3",     brand:"Google Cloud", name:"Chirp 3 HD", origin:"US", perM:30, source:"https://cloud.google.com/text-to-speech/pricing", notes:["free1"] },
-  { id:"g-neural2",    brand:"Google Cloud", name:"Neural2", origin:"US", perM:16, source:"https://cloud.google.com/text-to-speech/pricing", notes:["free1"] },
-  { id:"g-wavenet",    brand:"Google Cloud", name:"WaveNet, Standard", origin:"US", perM:4, source:"https://cloud.google.com/text-to-speech/pricing", notes:["free4","older"] },
-  { id:"g-gem-flash",  brand:"Google Cloud", name:"Gemini 3.8 Flash TTS", origin:"US", perMin:0.0135, next:{ from:"2027-01-01", perMin:0.027 }, source:"https://cloud.google.com/text-to-speech/pricing", notes:["promo"] },
-  { id:"g-gem-lite",   brand:"Google Cloud", name:"Gemini 3.8 Flash-Lite TTS", origin:"US", perMin:0.009, next:{ from:"2027-01-01", perMin:0.018 }, source:"https://cloud.google.com/text-to-speech/pricing", notes:["promo"] },
-  { id:"az-neural",    brand:"Azure",        name:"Neural", origin:"US", perM:15, han2:true, source:"https://azure.microsoft.com/en-us/pricing/details/speech/", notes:["region","han"] },
-  { id:"az-hd",        brand:"Azure",        name:"Neural HD", origin:"US", perM:22, han2:true, source:"https://azure.microsoft.com/en-us/pricing/details/speech/", notes:["region","han"] },
-  { id:"polly-std",    brand:"Amazon Polly", name:"Standard", origin:"US", perM:4, source:"https://aws.amazon.com/polly/pricing/", notes:["older"] },
-  { id:"polly-neural", brand:"Amazon Polly", name:"Neural", origin:"US", perM:16, source:"https://aws.amazon.com/polly/pricing/", notes:[] },
-  { id:"polly-gen",    brand:"Amazon Polly", name:"Generative", origin:"US", perM:30, source:"https://aws.amazon.com/polly/pricing/", notes:[] },
-  { id:"polly-long",   brand:"Amazon Polly", name:"Long-Form", origin:"US", perM:100, source:"https://aws.amazon.com/polly/pricing/", notes:[] },
-  { id:"cart-pro",     brand:"Cartesia",     name:"Sonic 3.6, Pro plan", origin:"US", fee:5, credits:100000, source:"https://www.cartesia.ai/pricing", notes:["plan"] },
-  { id:"cart-start",   brand:"Cartesia",     name:"Sonic 3.6, Startup plan", origin:"US", fee:49, credits:1250000, source:"https://www.cartesia.ai/pricing", notes:["plan"] },
-  { id:"dg-aura2",     brand:"Deepgram",     name:"Aura-2", origin:"US", perM:30, source:"https://deepgram.com/pricing", notes:["langs"] },
-  { id:"mm-hd",        brand:"MiniMax",      name:"speech-2.8-hd", origin:"CN", perM:100, han2:true, source:"https://platform.minimax.io/docs/pricing/overview", notes:["han"] },
-  { id:"mm-turbo",     brand:"MiniMax",      name:"speech-2.8-turbo", origin:"CN", perM:60, han2:true, source:"https://platform.minimax.io/docs/pricing/overview", notes:["han"] }
+  { id:"eleven-v4",    brand:"ElevenLabs",   name:"Eleven v4, v3, Multilingual v2", origin:"US", perM:80, source:"https://elevenlabs.io/pricing/api", notes:[], affiliateUrl:"" },
+  { id:"eleven-turbo", brand:"ElevenLabs",   name:"v4 Turbo, Flash", origin:"US", perM:40, source:"https://elevenlabs.io/pricing/api", notes:[], affiliateUrl:"" },
+  { id:"eleven-start", brand:"ElevenLabs",   name:"Starter plan", origin:"US", fee:6, credits:30000, source:"https://elevenlabs.io/pricing", notes:["plan"], affiliateUrl:"" },
+  { id:"eleven-crea",  brand:"ElevenLabs",   name:"Creator plan", origin:"US", fee:22, credits:121000, source:"https://elevenlabs.io/pricing", notes:["plan"], affiliateUrl:"" },
+  { id:"oa-mini",      brand:"OpenAI",       name:"gpt-4o-mini-tts", origin:"US", perMin:0.0144, unverified:true, ends:"2027-01-06", source:"https://developers.openai.com/api/docs/models/gpt-4o-mini-tts", notes:["token","ends"], affiliateUrl:"" },
+  { id:"oa-tts1",      brand:"OpenAI",       name:"tts-1", origin:"US", perM:15, ends:"2027-01-06", source:"https://developers.openai.com/api/docs/models/tts-1", notes:["ends"], affiliateUrl:"" },
+  { id:"oa-tts1hd",    brand:"OpenAI",       name:"tts-1-hd", origin:"US", perM:30, ends:"2027-01-06", source:"https://developers.openai.com/api/docs/models/tts-1-hd", notes:["ends"], affiliateUrl:"" },
+  { id:"oa-rt-mini",   brand:"OpenAI",       name:"gpt-realtime-2.1-mini", origin:"US", perMin:0.024, unverified:true, source:"https://developers.openai.com/api/docs/pricing", notes:["token","realtime"], affiliateUrl:"" },
+  { id:"g-chirp3",     brand:"Google Cloud", name:"Chirp 3 HD", origin:"US", perM:30, source:"https://cloud.google.com/text-to-speech/pricing", notes:["free1"], affiliateUrl:"" },
+  { id:"g-neural2",    brand:"Google Cloud", name:"Neural2", origin:"US", perM:16, source:"https://cloud.google.com/text-to-speech/pricing", notes:["free1"], affiliateUrl:"" },
+  { id:"g-wavenet",    brand:"Google Cloud", name:"WaveNet, Standard", origin:"US", perM:4, source:"https://cloud.google.com/text-to-speech/pricing", notes:["free4","older"], affiliateUrl:"" },
+  { id:"g-gem-flash",  brand:"Google Cloud", name:"Gemini 3.8 Flash TTS", origin:"US", perMin:0.0135, next:{ from:"2027-01-01", perMin:0.027 }, source:"https://cloud.google.com/text-to-speech/pricing", notes:["promo"], affiliateUrl:"" },
+  { id:"g-gem-lite",   brand:"Google Cloud", name:"Gemini 3.8 Flash-Lite TTS", origin:"US", perMin:0.009, next:{ from:"2027-01-01", perMin:0.018 }, source:"https://cloud.google.com/text-to-speech/pricing", notes:["promo"], affiliateUrl:"" },
+  { id:"az-neural",    brand:"Azure",        name:"Neural", origin:"US", perM:15, han2:true, source:"https://azure.microsoft.com/en-us/pricing/details/speech/", notes:["region","han"], affiliateUrl:"" },
+  { id:"az-hd",        brand:"Azure",        name:"Neural HD", origin:"US", perM:22, han2:true, source:"https://azure.microsoft.com/en-us/pricing/details/speech/", notes:["region","han"], affiliateUrl:"" },
+  { id:"polly-std",    brand:"Amazon Polly", name:"Standard", origin:"US", perM:4, source:"https://aws.amazon.com/polly/pricing/", notes:["older"], affiliateUrl:"" },
+  { id:"polly-neural", brand:"Amazon Polly", name:"Neural", origin:"US", perM:16, source:"https://aws.amazon.com/polly/pricing/", notes:[], affiliateUrl:"" },
+  { id:"polly-gen",    brand:"Amazon Polly", name:"Generative", origin:"US", perM:30, source:"https://aws.amazon.com/polly/pricing/", notes:[], affiliateUrl:"" },
+  { id:"polly-long",   brand:"Amazon Polly", name:"Long-Form", origin:"US", perM:100, source:"https://aws.amazon.com/polly/pricing/", notes:[], affiliateUrl:"" },
+  { id:"cart-pro",     brand:"Cartesia",     name:"Sonic 3.6, Pro plan", origin:"US", fee:5, credits:100000, source:"https://www.cartesia.ai/pricing", notes:["plan"], affiliateUrl:"" },
+  { id:"cart-start",   brand:"Cartesia",     name:"Sonic 3.6, Startup plan", origin:"US", fee:49, credits:1250000, source:"https://www.cartesia.ai/pricing", notes:["plan"], affiliateUrl:"" },
+  { id:"dg-aura2",     brand:"Deepgram",     name:"Aura-2", origin:"US", perM:30, source:"https://deepgram.com/pricing", notes:["langs"], affiliateUrl:"" },
+  { id:"mm-hd",        brand:"MiniMax",      name:"speech-2.8-hd", origin:"CN", perM:100, han2:true, source:"https://platform.minimax.io/docs/pricing/overview", notes:["han"], affiliateUrl:"" },
+  { id:"mm-turbo",     brand:"MiniMax",      name:"speech-2.8-turbo", origin:"CN", perM:60, han2:true, source:"https://platform.minimax.io/docs/pricing/overview", notes:["han"], affiliateUrl:"" }
 ];
 // our assumptions: characters per minute, characters per word (space included), share of kanji
 const SPEECH = { en:{ cpm:900, cpw:6, han:0 }, ko:{ cpm:400, cpw:4, han:0 }, ja:{ cpm:320, cpw:0, han:0.3 } };
@@ -491,7 +499,7 @@ function budgetMinutes(s, budget, i){
       chartH:l => "Cost of " + l + " of narration", cost:"This script",
       us:"US company", cn:"Chinese company", yours:"Your rate", gone:"shut down", unv:"unverified", ending:"ends Jan 6", plan:"plan",
       perM:p => p + " per 1M characters", rateMin:p => "About " + p + " a minute", planRate:(f, c) => f + " a month for " + c + " credits",
-      source:"Source", copied:"Link copied", copyThis:"Copy this link:",
+      source:"Source", copied:"Link copied", copyThis:"Copy this link:", tryIt:"Try it ↗", affiliate:"affiliate link",
       notes:{ plan:"1 credit per character.", token:"Billed by audio token. The per-minute figure is our conversion.", ends:"OpenAI shuts this model down on January 6, 2027.",
         realtime:"OpenAI says the speech may not match your text word for word.", free1:"First 1M characters a month are free.", free4:"First 4M characters a month are free.",
         older:"Older voice model.", promo:"Preview. The launch price runs through December 31, 2026, then doubles.", region:"East US price.", han:"Kanji and Chinese characters count as two.", langs:"Check that it covers your language." }
@@ -505,7 +513,7 @@ function budgetMinutes(s, budget, i){
       chartH:l => "내레이션 " + l + "의 비용", cost:"이 대본",
       us:"미국 기업", cn:"중국 기업", yours:"내 단가", gone:"종료됨", unv:"미확인", ending:"1월 6일 종료", plan:"요금제",
       perM:p => "100만 자당 " + p, rateMin:p => "1분당 약 " + p, planRate:(f, c) => "월 " + f + ", " + c + " 크레딧",
-      source:"출처", copied:"링크를 복사했습니다", copyThis:"이 링크를 복사하세요:",
+      source:"출처", copied:"링크를 복사했습니다", copyThis:"이 링크를 복사하세요:", tryIt:"사용해 보기 ↗", affiliate:"제휴 링크",
       notes:{ plan:"1자에 1크레딧.", token:"오디오 토큰으로 과금합니다. 분당 금액은 직접 환산한 값입니다.", ends:"OpenAI가 2027년 1월 6일에 종료합니다.",
         realtime:"OpenAI는 음성이 원문과 글자 그대로 일치하지 않을 수 있다고 안내합니다.", free1:"매월 첫 100만 자는 무료입니다.", free4:"매월 첫 400만 자는 무료입니다.",
         older:"이전 세대 음성입니다.", promo:"프리뷰. 출시 가격은 2026년 12월 31일까지이며 이후 두 배가 됩니다.", region:"미국 동부 리전 가격입니다.", han:"한자는 2자로 계산합니다.", langs:"사용할 언어를 지원하는지 확인하세요." }
@@ -519,7 +527,7 @@ function budgetMinutes(s, budget, i){
       chartH:l => "ナレーション" + l + "の費用", cost:"この台本",
       us:"米国企業", cn:"中国企業", yours:"自分の単価", gone:"終了", unv:"未確認", ending:"1月6日終了", plan:"プラン",
       perM:p => "100万文字あたり " + p, rateMin:p => "1分あたり約 " + p, planRate:(f, c) => "月額 " + f + "、" + c + " クレジット",
-      source:"出典", copied:"リンクをコピーしました", copyThis:"このリンクをコピーしてください:",
+      source:"出典", copied:"リンクをコピーしました", copyThis:"このリンクをコピーしてください:", tryIt:"試してみる ↗", affiliate:"アフィリエイトリンク",
       notes:{ plan:"1文字につき1クレジット。", token:"音声トークン課金です。1分あたりの金額は当サイトの換算値です。", ends:"OpenAIが2027年1月6日に提供を終了します。",
         realtime:"OpenAIは、音声が原文と一字一句一致しない場合があると案内しています。", free1:"毎月最初の100万文字は無料です。", free4:"毎月最初の400万文字は無料です。",
         older:"旧世代の音声です。", promo:"プレビュー版。発売価格は2026年12月31日までで、その後2倍になります。", region:"米国東部リージョンの価格です。", han:"漢字は2文字として数えます。", langs:"使う言語に対応しているか確認してください。" }
@@ -565,6 +573,7 @@ function budgetMinutes(s, budget, i){
     aView:"몇 회 조회되면 본전일까요? ViewRate 열기",
     cP:"세전 정가입니다. 막대를 누르면 위 결과가 그 서비스 기준으로 바뀝니다.",
     tH:"전체 단가와 출처",
+    affNote:"“사용해 보기” 링크 중 일부는 제휴 링크입니다. 가입하면 추가 비용 없이 운영자가 수수료를 받을 수 있습니다. 가격과 순위에는 영향을 주지 않습니다.",
     tP:"2026년 12월 25일에 공식 가격 페이지에서 확인했습니다. 1 USD = 1,338 KRW (2026년 12월 24일).",
     t1:"서비스와 정가",
     m1h:"계산 방식",
@@ -624,6 +633,7 @@ function budgetMinutes(s, budget, i){
     aView:"何回再生されれば元が取れる？ ViewRateを開く",
     cP:"税抜の定価です。棒を選ぶと、上の結果がそのサービスに切り替わります。",
     tH:"全料金と出典",
+    affNote:"「試してみる」リンクの一部はアフィリエイトリンクです。登録されると、追加費用なしで運営者に報酬が入ることがあります。価格と順位には影響しません。",
     tP:"2026年12月25日に公式料金ページで確認しました。1 USD = 1,338 KRW（2026年12月24日）。",
     t1:"サービスと定価",
     m1h:"計算方法",
@@ -663,6 +673,11 @@ function budgetMinutes(s, budget, i){
   const fee = usd => v.cur === "KRW" ? money(usd) : "$" + usd;
   const label = s => s.brand ? s.brand + " " + s.name : T[lang].own;
 
+  function affiliateHref(s){
+    try{ const u = new URL(s.affiliateUrl); return u.protocol === "https:" ? u.href.replace(/"/g, "%22") : ""; }
+    catch(err){ return ""; }
+  }
+
   function list(){
     const own = v.own > 0 ? [{ id:"own", brand:"", name:"", origin:"own", perM:v.own, notes:[] }] : [];
     return SERVICES.concat(own).filter(s => v.origin === "all" || s.origin !== "CN");
@@ -690,16 +705,18 @@ function budgetMinutes(s, budget, i){
     $("chartH").textContent = t.chartH(len) + (v.re > 1 ? " (" + v.re + "x)" : "");
     $("tCost").textContent = t.cost; $("tBudget").textContent = t.budget(bud);
     $("rows").innerHTML = live.concat(gone).map(r => {
-      const s = r.s, p = rateOn(s, TODAY);
+      const s = r.s, p = rateOn(s, TODAY), aff = affiliateHref(s);
       const badge = (k, c) => ' <span class="badge ' + c + '">' + k + '</span>';
       const rate = s.fee ? t.planRate(fee(s.fee), int(s.credits)) : p.perMin ? t.rateMin(money(p.perMin, true)) : t.perM(money(p.perM).replace(/\.00$/, ""));
       const notes = s.notes.filter(n => !(n === "promo" && s.next && TODAY >= s.next.from)).map(n => t.notes[n]).join(" ");
       return '<tr' + (s.id === v.pick ? ' class="me"' : '') + '><td>' + label(s) +
         (s.origin === "CN" ? badge("CN", "cn") : s.origin === "US" ? badge("US", "") : "") + (s.fee ? badge(t.plan, "") : "") +
         (s.unverified ? badge(t.unv, "warn") : "") + (s.ends ? badge(r.gone ? t.gone : t.ending, "warn") : "") +
-        '<small>' + rate + (lang === "ja" ? "。" : ". ") + notes + (s.source ? ' <a href="' + s.source + '" target="_blank" rel="nofollow noopener">' + t.source + '</a>' : '') + '</small></td><td>' +
+        '<small>' + rate + (lang === "ja" ? "。" : ". ") + notes + (s.source ? ' <a href="' + s.source + '" target="_blank" rel="nofollow noopener">' + t.source + '</a>' : '') + '</small>' +
+        (aff ? '<a class="aff" href="' + aff + '" target="_blank" rel="sponsored nofollow noopener">' + t.tryIt + '<span>' + t.affiliate + '</span></a>' : '') + '</td><td>' +
         (r.gone ? "–" : money(r.cost)) + '</td><td>' + (r.gone ? "–" : minText(r)) + '</td></tr>';
     }).join("");
+    $("affNote").hidden = !rows.some(r => affiliateHref(r.s));
 
     all("[data-unit]").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.unit === v.unit)); b.hidden = b.dataset.unit === "words" && !SPEECH[v.slang].cpw; });
     all("[data-re]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.re === v.re)));
