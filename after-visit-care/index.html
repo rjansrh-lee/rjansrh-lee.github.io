@@ -13,6 +13,9 @@
 <link rel="canonical" href="https://rjansrh-lee.github.io/after-visit-care/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f3b4d'/%3E%3Crect x='14' y='18' width='36' height='6' fill='%23ffffff'/%3E%3Crect x='14' y='30' width='36' height='6' fill='%23ffffff'/%3E%3Crect x='14' y='42' width='24' height='6' fill='%23ffffff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"The After-Visit Care Binder","description":"36 printable & fillable pages for the adult child who just became the caregiver.","brand":{"@type":"Brand","name":"Cozy Loop Studio"},"offers":{"@type":"Offer","price":"14","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://cozyloopstudios.gumroad.com/l/after-visit-care-binder/EARLY14"}}
+</script>
 <style>
   :root{
     --ink:#1c2a33; --primary:#1f3b4d; --accent:#2e6e63; --sand:#f5f0e6; --sand2:#eee7d8;
@@ -97,6 +100,19 @@
   .pins{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   @media (max-width:800px){.pins{grid-template-columns:repeat(2,1fr)}}
   .pins img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+  /* funnel patch 2026-12-26: sample gallery, mobile nav, mobile sticky CTA */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}
+  @media (max-width:700px){.gallery{grid-template-columns:1fr}}
+  .gallery figure{margin:0;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px}
+  .gallery img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+  .gallery figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+  .msticky{display:none}
+  @media (max-width:640px){
+    header.site nav a:not(.btn){display:none}
+    header.site .brand{font-size:17px}
+    .msticky{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;text-align:center;background:#1f3b4d;color:#fff;font-weight:700;font-size:14px;padding:11px 12px;border-radius:8px;text-decoration:none;box-shadow:0 6px 18px rgba(31,59,77,.35)}
+    body{padding-bottom:64px}
+  }
 </style>
 </head>
 <body>
@@ -156,7 +172,10 @@
           <a class="btn" href="free-mini/After-Visit_ER-Fridge-Sheet_Free-Mini_A4.pdf" download>A4</a>
           <a class="btn accent" href="builder.html">Type it in the browser</a>
         </div>
+        <p class="micro" style="margin:0 0 6px">Got the free pages? The full <a href="https://cozyloopstudios.gumroad.com/l/after-visit-care-binder/EARLY14">36-page After-Visit Care Binder is $14 early bird</a> (first 25 copies, then $19) — medications, visits, hospital &amp; discharge, family handovers.</p>
         <p class="micro">PDF with real text fields — open in free Adobe Acrobat Reader to type, or print and write by hand. Large print, black-and-white friendly.</p>
+        <p class="micro" style="margin-top:4px">On a phone? Open the PDF in the free Adobe Acrobat Reader app to type, or print it from a computer and write by hand.</p>
+        <p class="micro" style="margin-top:4px">Rather get it by email? <a href="https://cozyloopstudios.gumroad.com/l/er-fridge-sheet-free-mini">Get the same free mini on Gumroad (free, $0+)</a> — I'll send one update when the 2027 edition is out. No subscription.</p>
       </div>
       <div>
         <ul class="checklist">
@@ -175,6 +194,12 @@
     <p class="eyebrow">The full binder · 36 pages · printable &amp; fillable</p>
     <h2>What's in The After-Visit Care Binder</h2>
     <p class="sub">Ten sections, each a page you can use on its own. Print it into a 3-ring binder, or open the PDF on a computer and type into the fields. Finally, a monthly check-in for the person doing the caring.</p>
+    <div class="gallery">
+      <figure><a href="preview/full-p07.png"><img src="preview/full-p07.png" width="935" height="1210" loading="lazy" alt="Sample page from The After-Visit Care Binder showing the ER Fridge Sheet with fields for main conditions, allergies and what happened, important medicines, DNR/POLST, proxy, insurance last four digits, pharmacy and who to call first."></a><figcaption>ER Fridge Sheet — page 7 of 36</figcaption></figure>
+      <figure><a href="preview/full-p14.png"><img src="preview/full-p14.png" width="935" height="1210" loading="lazy" alt="Sample page from The After-Visit Care Binder showing the Medication Change Log with 12 rows for date, medicine, what changed, who changed it, why and whether the list was updated."></a><figcaption>Medication Change Log — page 14 of 36</figcaption></figure>
+      <figure><a href="preview/full-p27.png"><img src="preview/full-p27.png" width="935" height="1210" loading="lazy" alt="Sample page from The After-Visit Care Binder showing Before Anyone Is Sent Home — 8 Questions, a discharge checklist plus discharge date, follow-up appointments and medicines changed at discharge."></a><figcaption>Before Anyone Is Sent Home — 8 Questions · page 27 of 36</figcaption></figure>
+    </div>
+    <p class="micro" style="margin:0 0 22px">3 of the 36 pages — ER Fridge Sheet, Medication Change Log, 8 Questions Before Discharge. <a href="preview/contact-full-36-web.png" target="_blank" rel="noopener">See all 36 pages →</a></p>
     <div class="cards">
       <div class="card"><span class="n">Start Here · 4 pages</span><h3>The After-Visit Map</h3><p>First 72 hours, week 1, month 1 — a short checklist. Plus "What I Noticed": observations, not answers, and three questions for the doctor.</p></div>
       <div class="card"><span class="n">At a Glance · 3 pages</span><h3>Handover, fridge sheet, wallet cards</h3><p>One page for anyone who steps in today, the large-print ER sheet, and cut-out cards for a wallet and a car.</p></div>
@@ -203,7 +228,8 @@
           <li>The free mini (ER Fridge Sheet, Medication List, wallet cards)</li>
           <li>Update patches free for the 2027 editions</li>
         </ul>
-        <a class="btn" href="https://cozyloopstudios.gumroad.com/l/after-visit-care-binder/EARLY14">Get the binder on Gumroad →</a>
+        <a class="btn" href="https://cozyloopstudios.gumroad.com/l/after-visit-care-binder/EARLY14">Get the binder · $14 (code applied at checkout) →</a>
+        <p class="micro" style="color:#c9dbd5;margin-top:6px">Regular price $19 after the first 25. One-time download.</p>
         <p class="micro" style="color:#c9dbd5;margin-top:10px">Secure checkout and sales tax handled by Gumroad. Instant download after purchase.</p>
       </div>
       <div class="included">
@@ -222,6 +248,7 @@
         </ul>
       </div>
     </div>
+    <p class="micro" style="margin-top:14px">Independent project by Cozy Loop Studio · one-time payment, no subscription · I read every reply.</p>
   </div>
 </section>
 
@@ -234,6 +261,8 @@
     <details><summary>I live in another state — does it still work?</summary><p>Yes. It is a general organizer, not tied to one hospital, insurer or state. The "8 questions before discharge" and "who may be told what" pages work anywhere in the US.</p></details>
     <details><summary>Is there a refund?</summary><p>Because it's an instant digital download I can't offer refunds — but if a file won't open or a page is wrong, message me and I'll fix it or send a corrected file.</p></details>
     <details><summary>Does the free mini really require nothing?</summary><p>Nothing. Download it directly here, or type the ER sheet in your browser. Your entries in the browser tool stay on your device and are never sent anywhere.</p></details>
+    <details><summary>Will it work on a phone or tablet?</summary><p>The fillable fields work in the free Adobe Acrobat Reader app or on a computer. On a phone they can be fiddly — every page also works printed and filled by hand.</p></details>
+    <details><summary>Is A4 included?</summary><p>Yes — US Letter and A4, 36 pages each, plus the 4-page free mini in both sizes.</p></details>
   </div>
 </section>
 
@@ -256,6 +285,8 @@
     <div><a href="#free">Free mini</a> · <a href="builder.html">ER sheet builder</a> · <a href="#price">Get the binder</a></div>
   </div>
 </footer>
+
+<a class="msticky" href="https://cozyloopstudios.gumroad.com/l/after-visit-care-binder/EARLY14">Get the 36-page binder · $14 early bird →</a>
 
 </body>
 </html>
